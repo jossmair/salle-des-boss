@@ -128,6 +128,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     }
   }, { threshold: 0.14 });
 
-  const sections = document.querySelectorAll(".detail-title, .card, .teacher-heading, .scenario, .features > div");
+  const sections = document.querySelectorAll(".detail-title, .card, .audience, .scenario, .features > div");
   for (const section of sections) observer.observe(section);
 }
