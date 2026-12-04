@@ -10,11 +10,12 @@
   <meta property="og:title" content="La Salle des Boss · Logiciels TICE">
   <meta property="og:description" content="Cinq logiciels Windows pour les profs et les élèves.">
   <meta property="og:url" content="https://jossmair.github.io/salle-des-boss/">
-  <meta property="og:image" content="https://jossmair.github.io/salle-des-boss/assets/salle-2099.webp">
+  <meta property="og:image" content="https://jossmair.github.io/salle-des-boss/assets/labo-tice.webp">
   <title>La Salle des Boss · Logiciels TICE</title>
   <link rel="canonical" href="https://jossmair.github.io/salle-des-boss/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
   <script src="site.js" defer></script>
 </head>
 <body id="haut">
@@ -28,7 +29,7 @@
       <nav aria-label="Navigation principale">
         <a href="#logiciels">Logiciels</a>
         <a href="#apercus">Aperçus</a>
-        <a href="#enseignants">Ressources</a>
+        <a href="#enseignants">Espace enseignants</a>
       </nav>
       <a class="top-link" href="https://github.com/jossmair">GitHub</a>
     </div>
@@ -37,8 +38,8 @@
   <main>
     <section class="hero" aria-labelledby="titre">
       <picture aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="assets/salle-2099-mobile.webp">
-        <img class="hero-image" src="assets/salle-2099.webp" alt="" width="2172" height="724" fetchpriority="high">
+        <source media="(max-width: 700px)" srcset="assets/labo-mobile.webp">
+        <img class="hero-image" src="assets/labo-tice.webp" alt="" width="2172" height="724" fetchpriority="high">
       </picture>
       <div class="wrap hero-content">
         <p class="eyebrow hero-label"><span aria-hidden="true"></span> Logiciels TICE pour les profs et les élèves</p>
@@ -46,8 +47,102 @@
         <p class="hero-intro">Préparer un cours, projeter une copie, rédiger ou dicter. Cinq logiciels pour la classe et le travail à la maison.</p>
         <div class="hero-actions">
           <a class="button button-lime" href="#logiciels">Explorer les logiciels</a>
-          <a class="button button-outline" href="#apercus">Voir les aperçus</a>
+          <a class="button button-outline" href="#enseignants">Idées pour la classe</a>
         </div>
+      </div>
+    </section>
+
+    <section class="programs wrap" id="logiciels" aria-labelledby="titre-logiciels">
+      <div class="section-head">
+        <div><p class="eyebrow">La boîte à outils TICE</p><h2 id="titre-logiciels">Quel est le programme ?</h2><p>Windows 64 bits · Utilisables hors ligne</p></div>
+        <div class="filters" role="group" aria-label="Filtrer les logiciels par usage" hidden>
+          <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes">Tous</button>
+          <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes">Préparer</button>
+          <button type="button" aria-pressed="false" data-filter="classe" aria-controls="catalogue-cartes">Projeter</button>
+          <button type="button" aria-pressed="false" data-filter="ecrire" aria-controls="catalogue-cartes">Écrire et dicter</button>
+        </div>
+      </div>
+      <p class="sr-only" id="resultats" aria-live="polite"></p>
+      <div class="cards" id="catalogue-cartes">
+        <article class="card pdf" id="pdfnorris" data-uses="supports">
+          <div class="app-name">
+            <img src="assets/pdfnorris-icone.webp" width="64" height="64" alt="">
+            <div><h3><a href="logiciels/pdfnorris/">PDFnorris</a></h3><p>Éditeur PDF</p></div>
+          </div>
+          <a class="capture" href="assets/pdfnorris-capture.webp" aria-label="Agrandir la capture de PDFnorris">
+            <img src="assets/pdfnorris-capture.webp" width="1279" height="718" decoding="async" alt="Un bloc de texte sélectionné et ses réglages dans le mode Modifier de PDFnorris">
+            <span>Agrandir</span>
+          </a>
+          <p class="app-copy">Corrigez une consigne, annotez une fiche ou réorganisez ses pages. L’OCR récupère le texte d’un scan.</p>
+          <div class="app-links">
+            <a class="button button-download" href="logiciels/pdfnorris/" aria-label="Découvrir PDFnorris, fiche et captures">Fiche et captures</a>
+            <a href="https://github.com/jossmair/PDFnorris/releases/download/v1.11/PDFnorris-1.0.11-Setup.exe" aria-label="Télécharger PDFnorris">Télécharger</a>
+          </div>
+        </article>
+
+        <article class="card tbi" id="tbi-wan" data-uses="classe">
+          <div class="app-name">
+            <img src="assets/tbi-wan-icone.webp" width="64" height="64" alt="">
+            <div><h3><a href="logiciels/tbi-wan/">TBI-Wan</a></h3><p>Tableau interactif</p></div>
+          </div>
+          <a class="capture" href="assets/tbi-wan-capture.webp" aria-label="Agrandir la capture de TBI-Wan">
+            <img src="assets/tbi-wan-capture.webp" width="1280" height="720" decoding="async" alt="Le tableau de TBI-Wan avec règle, équerre, rapporteur et compas">
+            <span>Agrandir</span>
+          </a>
+          <p class="app-copy">Annotez un PDF au tableau ou construisez une figure avec la règle, l’équerre et le compas.</p>
+          <div class="app-links">
+            <a class="button button-download" href="logiciels/tbi-wan/" aria-label="Découvrir TBI-Wan, fiche et captures">Fiche et captures</a>
+            <a href="https://github.com/jossmair/TBI-Wan/releases/download/v0.31.3/TBI-Wan-0.31.3-Windows-x64-portable.zip" aria-label="Télécharger TBI-Wan">Télécharger</a>
+          </div>
+        </article>
+
+        <article class="card manda" id="mandalens" data-uses="classe">
+          <div class="app-name">
+            <img src="assets/mandalens-icone.webp" width="64" height="64" alt="">
+            <div><h3><a href="logiciels/mandalens/">MandaLens</a></h3><p>Visualiseur de documents</p></div>
+          </div>
+          <a class="capture" href="assets/mandalens-capture.webp" aria-label="Agrandir la capture de MandaLens">
+            <img src="assets/mandalens-capture.webp" width="1300" height="731" decoding="async" alt="Une feuille sous la caméra dans MandaLens, avec un détail de formule agrandi">
+            <span>Agrandir</span>
+          </a>
+          <p class="app-copy">Projetez une copie avec une webcam USB ou un téléphone Android. Zoomez, annotez et exportez le résultat en PDF.</p>
+          <div class="app-links">
+            <a class="button button-download" href="logiciels/mandalens/" aria-label="Découvrir MandaLens, fiche et captures">Fiche et captures</a>
+            <a href="https://github.com/jossmair/MandaLens/releases/latest/download/MandaLens-Windows-x64.zip" aria-label="Télécharger MandaLens">Télécharger</a>
+          </div>
+        </article>
+
+        <article class="card ecri" id="ecrinator" data-uses="supports ecrire">
+          <div class="app-name">
+            <img src="assets/ecrinator-icone.webp" width="64" height="64" alt="">
+            <div><h3><a href="logiciels/ecrinator/">Écrinator</a></h3><p>Rédaction de cours</p></div>
+          </div>
+          <a class="capture" href="assets/ecrinator-capture.webp" aria-label="Agrandir la capture d’Écrinator">
+            <img src="assets/ecrinator-capture.webp" width="1300" height="731" decoding="async" alt="Une page de cours ouverte dans Écrinator avec sa barre d’outils">
+            <span>Agrandir</span>
+          </a>
+          <p class="app-copy">Rédigez un cours par matière avec des titres, des encadrés et des formules. Écrinator est inclus dans Ergonatus.</p>
+          <div class="app-links">
+            <a class="button button-download" href="logiciels/ecrinator/" aria-label="Découvrir Écrinator, fiche et captures">Fiche et captures</a>
+            <a href="https://github.com/jossmair/Ergonatus/releases/latest" aria-label="Télécharger la suite Ergonatus pour utiliser Écrinator">Télécharger la suite</a>
+          </div>
+        </article>
+
+        <article class="card vox" id="voxcalibur" data-uses="ecrire">
+          <div class="app-name">
+            <img src="assets/voxcalibur-icone.webp" width="64" height="64" alt="">
+            <div><h3><a href="logiciels/voxcalibur/">Voxcalibur</a></h3><p>Dictée vocale</p></div>
+          </div>
+          <a class="capture capture-vox" href="assets/voxcalibur-capture.webp" aria-label="Agrandir la capture de Voxcalibur">
+            <img src="assets/voxcalibur-capture.webp" width="760" height="688" decoding="async" alt="Les réglages du raccourci de dictée, de la langue et du dictionnaire dans Voxcalibur">
+            <span>Agrandir</span>
+          </a>
+          <p class="app-copy">Parlez au micro. Voxcalibur écrit dans la fenêtre active et s’adapte à votre vocabulaire avec un dictionnaire personnel.</p>
+          <div class="app-links">
+            <a class="button button-download" href="logiciels/voxcalibur/" aria-label="Découvrir Voxcalibur, fiche et captures">Fiche et captures</a>
+            <a href="https://github.com/jossmair/Voxcalibur/releases/download/v1.2.0/Voxcalibur-1.2.0-Installation.zip" aria-label="Télécharger Voxcalibur">Télécharger</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -94,100 +189,6 @@
       </div>
     </section>
 
-    <section class="programs wrap" id="logiciels" aria-labelledby="titre-logiciels">
-      <div class="section-head">
-        <div><h2 id="titre-logiciels">Les logiciels</h2><p>Windows 64 bits · Utilisables hors ligne</p></div>
-        <div class="filters" role="group" aria-label="Filtrer les logiciels par usage" hidden>
-          <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes">Tous</button>
-          <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes">Préparer</button>
-          <button type="button" aria-pressed="false" data-filter="classe" aria-controls="catalogue-cartes">Projeter</button>
-          <button type="button" aria-pressed="false" data-filter="ecrire" aria-controls="catalogue-cartes">Écrire et dicter</button>
-        </div>
-      </div>
-      <p class="sr-only" id="resultats" aria-live="polite"></p>
-      <div class="cards" id="catalogue-cartes">
-        <article class="card pdf" id="pdfnorris" data-uses="supports">
-          <a class="capture" href="assets/pdfnorris-capture.webp" aria-label="Agrandir la capture de PDFnorris">
-            <img src="assets/pdfnorris-capture.webp" width="1279" height="718" decoding="async" alt="Un bloc de texte sélectionné et ses réglages dans le mode Modifier de PDFnorris">
-            <span>Agrandir</span>
-          </a>
-          <div class="app-name">
-            <img src="assets/pdfnorris-icone.webp" width="64" height="64" alt="">
-            <div><h3><a href="logiciels/pdfnorris/">PDFnorris</a></h3><p>Éditeur PDF</p></div>
-          </div>
-          <p class="app-copy">Corrigez une consigne, annotez une fiche ou réorganisez ses pages. L’OCR récupère le texte d’un scan.</p>
-          <div class="app-links">
-            <a class="button button-download" href="logiciels/pdfnorris/" aria-label="Découvrir PDFnorris, fiche et captures">Fiche et captures</a>
-            <a href="https://github.com/jossmair/PDFnorris/releases/download/v1.11/PDFnorris-1.0.11-Setup.exe" aria-label="Télécharger PDFnorris">Télécharger</a>
-          </div>
-        </article>
-
-        <article class="card tbi" id="tbi-wan" data-uses="classe">
-          <a class="capture" href="assets/tbi-wan-capture.webp" aria-label="Agrandir la capture de TBI-Wan">
-            <img src="assets/tbi-wan-capture.webp" width="1280" height="720" decoding="async" alt="Le tableau de TBI-Wan avec règle, équerre, rapporteur et compas">
-            <span>Agrandir</span>
-          </a>
-          <div class="app-name">
-            <img src="assets/tbi-wan-icone.webp" width="64" height="64" alt="">
-            <div><h3><a href="logiciels/tbi-wan/">TBI-Wan</a></h3><p>Tableau interactif</p></div>
-          </div>
-          <p class="app-copy">Annotez un PDF au tableau ou construisez une figure avec la règle, l’équerre et le compas.</p>
-          <div class="app-links">
-            <a class="button button-download" href="logiciels/tbi-wan/" aria-label="Découvrir TBI-Wan, fiche et captures">Fiche et captures</a>
-            <a href="https://github.com/jossmair/TBI-Wan/releases/download/v0.31.3/TBI-Wan-0.31.3-Windows-x64-portable.zip" aria-label="Télécharger TBI-Wan">Télécharger</a>
-          </div>
-        </article>
-
-        <article class="card manda" id="mandalens" data-uses="classe">
-          <a class="capture" href="assets/mandalens-capture.webp" aria-label="Agrandir la capture de MandaLens">
-            <img src="assets/mandalens-capture.webp" width="1300" height="731" decoding="async" alt="Une feuille sous la caméra dans MandaLens, avec un détail de formule agrandi">
-            <span>Agrandir</span>
-          </a>
-          <div class="app-name">
-            <img src="assets/mandalens-icone.webp" width="64" height="64" alt="">
-            <div><h3><a href="logiciels/mandalens/">MandaLens</a></h3><p>Visualiseur de documents</p></div>
-          </div>
-          <p class="app-copy">Projetez une copie avec une webcam USB ou un téléphone Android. Zoomez, annotez et exportez le résultat en PDF.</p>
-          <div class="app-links">
-            <a class="button button-download" href="logiciels/mandalens/" aria-label="Découvrir MandaLens, fiche et captures">Fiche et captures</a>
-            <a href="https://github.com/jossmair/MandaLens/releases/latest/download/MandaLens-Windows-x64.zip" aria-label="Télécharger MandaLens">Télécharger</a>
-          </div>
-        </article>
-
-        <article class="card ecri" id="ecrinator" data-uses="supports ecrire">
-          <a class="capture" href="assets/ecrinator-capture.webp" aria-label="Agrandir la capture d’Écrinator">
-            <img src="assets/ecrinator-capture.webp" width="1300" height="731" decoding="async" alt="Une page de cours ouverte dans Écrinator avec sa barre d’outils">
-            <span>Agrandir</span>
-          </a>
-          <div class="app-name">
-            <img src="assets/ecrinator-icone.webp" width="64" height="64" alt="">
-            <div><h3><a href="logiciels/ecrinator/">Écrinator</a></h3><p>Rédaction de cours</p></div>
-          </div>
-          <p class="app-copy">Rédigez un cours par matière avec des titres, des encadrés et des formules. Écrinator est inclus dans Ergonatus.</p>
-          <div class="app-links">
-            <a class="button button-download" href="logiciels/ecrinator/" aria-label="Découvrir Écrinator, fiche et captures">Fiche et captures</a>
-            <a href="https://github.com/jossmair/Ergonatus/releases/latest" aria-label="Télécharger la suite Ergonatus pour utiliser Écrinator">Télécharger la suite</a>
-          </div>
-        </article>
-
-        <article class="card vox" id="voxcalibur" data-uses="ecrire">
-          <a class="capture capture-vox" href="assets/voxcalibur-capture.webp" aria-label="Agrandir la capture de Voxcalibur">
-            <img src="assets/voxcalibur-capture.webp" width="760" height="688" decoding="async" alt="Les réglages du raccourci de dictée, de la langue et du dictionnaire dans Voxcalibur">
-            <span>Agrandir</span>
-          </a>
-          <div class="app-name">
-            <img src="assets/voxcalibur-icone.webp" width="64" height="64" alt="">
-            <div><h3><a href="logiciels/voxcalibur/">Voxcalibur</a></h3><p>Dictée vocale</p></div>
-          </div>
-          <p class="app-copy">Parlez au micro. Voxcalibur écrit dans la fenêtre active et s’adapte à votre vocabulaire avec un dictionnaire personnel.</p>
-          <div class="app-links">
-            <a class="button button-download" href="logiciels/voxcalibur/" aria-label="Découvrir Voxcalibur, fiche et captures">Fiche et captures</a>
-            <a href="https://github.com/jossmair/Voxcalibur/releases/download/v1.2.0/Voxcalibur-1.2.0-Installation.zip" aria-label="Télécharger Voxcalibur">Télécharger</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section class="teachers" id="enseignants" aria-labelledby="titre-enseignants">
       <div class="wrap teachers-content">
         <div class="teacher-heading"><p class="eyebrow">Espace enseignants</p><h2 id="titre-enseignants">De la préparation<br>à la salle de classe<span>.</span></h2></div>
@@ -216,10 +217,12 @@
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <a class="brand" href="#haut"><img src="assets/favicon.png" width="27" height="27" alt=""><span>La Salle des <strong>Boss</strong></span></a>
-    <a href="https://github.com/jossmair/salle-des-boss">Code du site</a>
-    <a href="#haut">Haut de page</a>
+  <footer>
+    <div class="wrap footer">
+      <a class="brand" href="#haut"><img src="assets/favicon.png" width="27" height="27" alt=""><span>La Salle des <strong>Boss</strong></span></a>
+      <a href="https://github.com/jossmair/salle-des-boss">Code du site</a>
+      <a href="#haut">Haut de page</a>
+    </div>
   </footer>
 
   <dialog class="viewer" aria-labelledby="viewer-title">
