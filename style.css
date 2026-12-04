@@ -391,7 +391,7 @@ footer { background: #090f19; }
   display: block;
   width: min(100%, 32rem);
   height: auto;
-  filter: brightness(1.12) drop-shadow(0 2px 6px #b084cf3b);
+  filter: none;
 }
 .product.vox { --backdrop: url("assets/fond-voxcalibur.webp"); --signal: #f7e6a0; }
 .product-hero {
