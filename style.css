@@ -98,7 +98,7 @@ h2 { font-size: clamp(2.5rem, 4.3vw, 4.3rem); font-weight: 800; letter-spacing: 
 }
 .tbi { --tag: #185383; --wash: #e8f4ff; }
 .manda { --tag: #18594d; --wash: #e4f6ed; }
-.ecri { --tag: #503496; --wash: #f1eaff; }
+.gandalfabet { --tag: #503496; --wash: #f1eaff; }
 .vox { --tag: #456116; --wash: #edf5cf; }
 .card:target { outline: 2px solid var(--tag); outline-offset: 3px; }
 .app-name { display: flex; align-items: center; gap: .55rem; min-height: 4.6rem; padding: .75rem .68rem; }
@@ -182,7 +182,7 @@ footer { border-top: 1px solid #3c495d; }
 .product { --tag: #963b2a; --wash: #fff0e8; --signal: #ffb393; }
 .product.tbi { --tag: #185383; --wash: #e8f4ff; --signal: #9fdeff; }
 .product.manda { --tag: #18594d; --wash: #e4f6ed; --signal: #a0efcf; }
-.product.ecri { --tag: #503496; --wash: #f1eaff; --signal: #e4ceff; }
+.product.gandalfabet { --tag: #503496; --wash: #f1eaff; --signal: #e4ceff; }
 .product.vox { --tag: #456116; --wash: #edf5cf; --signal: #ebf4a1; }
 .product-hero {
   color: #f9fbf4;
@@ -359,7 +359,7 @@ section[id], article[id] { scroll-margin-top: 5.2rem; }
 .card { --tag: #ffbaaa; background: linear-gradient(150deg,#192535,#111928 63%); border: 1px solid #475b71; border-radius: 1rem; box-shadow: 0 .7rem 2rem #060b1570; transition: transform .24s, border-color .24s, box-shadow .24s; }
 .card.tbi { --tag: #a4dfff; }
 .card.manda { --tag: #a5eed7; }
-.card.ecri { --tag: #e3c9ff; }
+.card.gandalfabet { --tag: #e3c9ff; }
 .card.vox { --tag: #e6eda7; }
 .card:hover, .card:focus-within { border-color: var(--tag); box-shadow: 0 1.1rem 2.7rem #040912ba; }
 .card:hover { transform: translateY(-4px); }
@@ -383,7 +383,16 @@ footer { background: #090f19; }
 .product { --signal: #ffb393; --backdrop: url("assets/fond-pdfnorris.webp"); }
 .product.tbi { --backdrop: url("assets/fond-tbi-wan.webp"); }
 .product.manda { --backdrop: url("assets/fond-mandalens.webp"); }
-.product.ecri { --backdrop: url("assets/fond-ecrinator.webp"); }
+.product.gandalfabet { --backdrop: url("assets/fond-gandalfabet.webp"); }
+.product.gandalfabet .product-hero-inner > *,
+.gandalfabet-brand > div { min-width: 0; }
+.gandalfabet-brand > div { width: 100%; }
+.gandalfabet-brand h1 img {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  filter: invert(1) hue-rotate(165deg) brightness(1.14);
+}
 .product.vox { --backdrop: url("assets/fond-voxcalibur.webp"); --signal: #f7e6a0; }
 .product-hero {
   background-image: linear-gradient(90deg,#0a1220 4%,#0a1220e0 35%,#0a12202d 81%), var(--backdrop), radial-gradient(ellipse at 68% 42%,#23364d,transparent 71%);

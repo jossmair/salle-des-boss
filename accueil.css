@@ -46,7 +46,7 @@ section[id], article[id] { scroll-margin-top: 1.5rem; }
 }
 .card.tbi { --tag: #185383; }
 .card.manda { --tag: #18594d; }
-.card.ecri { --tag: #503496; }
+.card.gandalfabet { --tag: #503496; }
 .card.vox { --tag: #456116; }
 .card:hover, .card:focus-within { border-color: var(--tag); box-shadow: 0 .65rem 1.6rem #10192817; }
 .app-name { padding: .75rem .68rem; min-height: 4.6rem; gap: .55rem; }
@@ -107,7 +107,7 @@ section[id], article[id] { scroll-margin-top: 1.5rem; }
 #apercu-pdfnorris { --apercu-fond: url("assets/carrousel-fond-pdfnorris.webp"); --apercu-accent: #ffd2a3; }
 #apercu-tbi-wan { --apercu-fond: url("assets/carrousel-fond-tbi-wan.webp"); --apercu-accent: #a7deff; }
 #apercu-mandalens { --apercu-fond: url("assets/carrousel-fond-mandalens.webp"); --apercu-accent: #a9e8d9; }
-#apercu-ecrinator { --apercu-fond: url("assets/carrousel-fond-ecrinator.webp"); --apercu-accent: #e6d5ff; }
+#apercu-gandalfabet { --apercu-fond: url("assets/carrousel-fond-gandalfabet.webp"); --apercu-accent: #e6d5ff; }
 #apercu-voxcalibur { --apercu-fond: url("assets/carrousel-fond-voxcalibur.webp"); --apercu-accent: #ffe2a7; }
 .landing-gallery .carousel-slide figcaption { padding: .1rem; }
 .landing-gallery .preview-label {
