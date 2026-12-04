@@ -448,6 +448,29 @@ footer { background: #090f19; }
 .carousel-thumb[aria-pressed="true"], .carousel-play[aria-pressed="true"] { color: var(--gallery-ink); background: #e6f4ce; border-color: #688354; box-shadow: none; }
 .carousel-thumb span { color: inherit; }
 .carousel-link { display: inline-flex; min-height: 2.75rem; align-items: center; margin-top: .6rem; color: #35582c; font-size: .94rem; font-weight: 700; }
+/* Les formes des commandes sont des masques qui prennent la couleur du libellé. */
+.carousel-prev { --pictogramme: url("assets/carrousel-icone-precedent.png"); }
+.carousel-next { --pictogramme: url("assets/carrousel-icone-suivant.png"); }
+.carousel-play { --pictogramme: url("assets/carrousel-icone-lecture.png"); }
+.carousel-play[aria-pressed="true"] { --pictogramme: url("assets/carrousel-icone-pause.png"); }
+.capture > span { --pictogramme: url("assets/carrousel-icone-agrandir.png"); }
+.viewer-bar > button { --pictogramme: url("assets/carrousel-icone-fermer.png"); }
+.carousel-prev, .carousel-next, .carousel-play, .capture > span, .viewer-bar > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+}
+.carousel-prev::before, .carousel-next::after, .carousel-play::before, .capture > span::before, .viewer-bar > button::before {
+  content: "";
+  flex: none;
+  width: .9rem;
+  height: .9rem;
+  background-color: currentColor;
+  mask: var(--pictogramme) center / contain no-repeat;
+}
+.capture > span::before { width: .8rem; height: .8rem; }
+
 .scenario-extra { margin-top: .8rem; scroll-margin-top: 6rem; }
 
 @media (max-width: 800px) {
