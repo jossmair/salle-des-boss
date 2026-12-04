@@ -389,9 +389,9 @@ footer { background: #090f19; }
 .gandalfabet-brand > div { width: 100%; }
 .gandalfabet-brand h1 img {
   display: block;
-  width: min(100%, 28rem);
+  width: min(100%, 32rem);
   height: auto;
-  filter: invert(1) hue-rotate(165deg) brightness(1.14);
+  filter: brightness(1.12) drop-shadow(0 2px 6px #b084cf3b);
 }
 .product.vox { --backdrop: url("assets/fond-voxcalibur.webp"); --signal: #f7e6a0; }
 .product-hero {
