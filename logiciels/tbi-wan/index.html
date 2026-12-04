@@ -14,19 +14,20 @@
   <title>TBI-Wan · La Salle des Boss</title>
   <link rel="canonical" href="https://jossmair.github.io/salle-des-boss/logiciels/tbi-wan/">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../../style.css?v=fonds">
-  <script src="../../site.js?v=usages" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=zones">
+  <script src="../../site.js?v=zones" defer></script>
 </head>
 <body id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="../../" aria-label="La Salle des Boss, accueil"><img src="../../assets/favicon.png" width="36" height="36" alt=""><span>La Salle des <strong>Boss</strong></span></a>
-      <nav aria-label="Navigation principale">
-        <a href="../../#logiciels">Logiciels</a>
-        <a href="../../#enseignants">Ressources</a>
+      <a class="brand" href="../../" aria-label="La Salle des Boss, accueil"><span class="brand-symbol"><span class="glyph glyph-terminal" aria-hidden="true"></span></span><span>La Salle des <strong>Boss</strong></span></a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../../#logiciels" class="nav-family"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Logiciels</span></a>
+        <a href="../../#apercus"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Aperçus</span></a>
+        <a href="../../#enseignants"><span class="glyph glyph-public" aria-hidden="true"></span><span>Profs et élèves</span></a>
       </nav>
-      <a class="top-link" href="https://github.com/jossmair">GitHub</a>
+      <a href="https://github.com/jossmair" class="top-link"><span class="glyph glyph-code" aria-hidden="true"></span><span>GitHub</span></a>
     </div>
   </header>
 
@@ -55,8 +56,12 @@
       </div>
     </section>
 
-    <nav class="product-jump wrap" aria-label="Sur cette page">
-      <a href="#fonctions">Fonctions</a><a href="#captures">Captures</a><a href="#en-classe">En classe</a><a href="#telechargements">Téléchargements</a><a href="#aide">Aide</a>
+    <nav class="product-jump wrap" aria-label="Sur cette page" data-section-nav>
+      <a href="#fonctions"><span class="glyph glyph-fonctions" aria-hidden="true"></span><span>Fonctions</span></a>
+      <a href="#captures"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Captures</span></a>
+      <a href="#en-classe"><span class="glyph glyph-classe" aria-hidden="true"></span><span>En classe</span></a>
+      <a href="#telechargements"><span class="glyph glyph-telechargement" aria-hidden="true"></span><span>Téléchargements</span></a>
+      <a href="#aide"><span class="glyph glyph-aide" aria-hidden="true"></span><span>Aide</span></a>
     </nav>
 
     <section class="wrap detail-section" id="fonctions" aria-labelledby="fonctions-titre">
@@ -149,13 +154,20 @@
     </section>
 
     <section class="wrap detail-section help" id="aide" aria-labelledby="aide-titre">
-      <div class="detail-title"><img class="section-icon" src="../../assets/pictogramme-aide.webp" width="46" height="46" loading="lazy" decoding="async" alt=""><h2 id="aide-titre">Guides et questions</h2></div>
+      <div class="detail-title help-title"><span class="glyph glyph-aide" aria-hidden="true"></span><h2 id="aide-titre">Aide et documentation</h2></div>
       <div class="help-content">
         <div class="questions">
+          <h3>Questions fréquentes</h3>
           <details><summary>Quel fichier garder pour modifier la séance plus tard ?</summary><p>Gardez le fichier .tbiwan pour retrouver vos pages et objets modifiables. Utilisez le PDF pour diffuser la trace de séance.</p></details>
           <details><summary>Le logiciel ouvre-t-il mes tableaux ActivInspire ?</summary><p>Il accepte les fichiers .flipchart. Consultez le rapport d’ouverture pour voir les éléments qui ont été reconstruits et vérifiez les pages avant de les projeter.</p></details>
         </div>
-        <ul class="official-links"><li><a href="https://github.com/jossmair/TBI-Wan/releases/latest">Téléchargements et licence</a></li><li><a href="https://github.com/jossmair/TBI-Wan">Dépôt TBI-Wan</a></li></ul>
+        <div class="help-docs">
+          <h3>Documentation</h3>
+          <ul class="official-links">
+            <li><a href="https://github.com/jossmair/TBI-Wan/releases/latest"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Téléchargements et licence</span></a></li>
+            <li><a href="https://github.com/jossmair/TBI-Wan"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Dépôt TBI-Wan</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
 

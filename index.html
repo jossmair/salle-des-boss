@@ -14,24 +14,22 @@
   <title>La Salle des Boss · Logiciels TICE</title>
   <link rel="canonical" href="https://jossmair.github.io/salle-des-boss/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=fonds">
-  <link rel="stylesheet" href="accueil.css?v=fonds">
-  <script src="site.js?v=usages" defer></script>
+  <link rel="stylesheet" href="style.css?v=zones">
+  <link rel="stylesheet" href="accueil.css?v=zones">
+  <script src="site.js?v=zones" defer></script>
 </head>
 <body id="haut">
   <a class="skip" href="#logiciels">Aller aux logiciels</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#haut" aria-label="La Salle des Boss, accueil">
-        <img src="assets/favicon.png" width="36" height="36" alt="">
-        <span>La Salle des <strong>Boss</strong></span>
+      <a class="brand" href="#haut" aria-label="La Salle des Boss, accueil"><span class="brand-symbol"><span class="glyph glyph-terminal" aria-hidden="true"></span></span><span>La Salle des <strong>Boss</strong></span>
       </a>
-      <nav aria-label="Navigation principale">
-        <a href="#logiciels">Logiciels</a>
-        <a href="#apercus">Aperçus</a>
-        <a href="#enseignants">Profs et élèves</a>
+      <nav class="site-nav" aria-label="Navigation principale" data-section-nav>
+        <a href="#logiciels"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Logiciels</span></a>
+        <a href="#apercus"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Aperçus</span></a>
+        <a href="#enseignants"><span class="glyph glyph-public" aria-hidden="true"></span><span>Profs et élèves</span></a>
       </nav>
-      <a class="top-link" href="https://github.com/jossmair">GitHub</a>
+      <a href="https://github.com/jossmair" class="top-link"><span class="glyph glyph-code" aria-hidden="true"></span><span>GitHub</span></a>
     </div>
   </header>
 
@@ -56,10 +54,10 @@
       <div class="section-head">
         <div><p class="eyebrow">La boîte à outils TICE</p><h2 id="titre-logiciels">Quel est le programme ?</h2><p>Windows 64 bits · Utilisables hors ligne</p></div>
         <div class="filters" role="group" aria-label="Filtrer les logiciels par usage" hidden>
-          <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes">Tous</button>
-          <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes">Préparer</button>
-          <button type="button" aria-pressed="false" data-filter="classe" aria-controls="catalogue-cartes">Projeter</button>
-          <button type="button" aria-pressed="false" data-filter="ecrire" aria-controls="catalogue-cartes">Écrire et dicter</button>
+          <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Tous</span></button>
+          <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes"><span class="glyph glyph-preparer" aria-hidden="true"></span><span>Préparer</span></button>
+          <button type="button" aria-pressed="false" data-filter="classe" aria-controls="catalogue-cartes"><span class="glyph glyph-classe" aria-hidden="true"></span><span>Projeter</span></button>
+          <button type="button" aria-pressed="false" data-filter="ecrire" aria-controls="catalogue-cartes"><span class="glyph glyph-ecrire" aria-hidden="true"></span><span>Écrire et dicter</span></button>
         </div>
       </div>
       <p class="sr-only" id="resultats" aria-live="polite"></p>
@@ -217,24 +215,36 @@
     <section class="audiences" id="enseignants" aria-labelledby="titre-enseignants">
       <div class="wrap audience-content">
         <h2 id="titre-enseignants">Pour les profs et les élèves</h2>
-        <div class="audience-grid">
+        <div class="audience-stories">
           <article class="audience audience-profs">
-            <h3>Côté profs</h3>
-            <p>Adaptez vos supports avec <a href="logiciels/pdfnorris/">PDFnorris</a>, reprenez vos Flipchart avec <a href="logiciels/tbi-wan/">TBI-Wan</a> et projetez une copie plus lisible avec <a href="logiciels/mandalens/">MandaLens</a>.</p>
-            <a class="audience-action" href="logiciels/voxcalibur/#en-classe"><img src="assets/voxcalibur-icone.webp" width="40" height="40" loading="lazy" alt=""><span>Dicter les appréciations dans PRONOTE</span></a>
+            <div class="audience-copy">
+              <h3>Côté profs</h3>
+              <p>Adaptez un PDF, reprenez une séance Flipchart ou rendez une copie plus lisible au tableau.</p>
+              <ul class="audience-tools" aria-label="Outils pour préparer et projeter">
+                <li><a href="logiciels/pdfnorris/">PDFnorris</a></li>
+                <li><a href="logiciels/tbi-wan/">TBI-Wan</a></li>
+                <li><a href="logiciels/mandalens/">MandaLens</a></li>
+              </ul>
+              <a class="audience-action" href="logiciels/voxcalibur/#en-classe"><img src="assets/voxcalibur-icone.webp" width="40" height="40" loading="lazy" alt=""><span>Dicter les appréciations dans PRONOTE</span></a>
+            </div>
+            <img class="audience-photo" src="assets/usage-profs.webp" width="1520" height="423" loading="lazy" decoding="async" alt="Un visualiseur éclaire une feuille sur un bureau de classe">
           </article>
           <article class="audience audience-eleves">
-            <h3>Côté élèves</h3>
-            <p>Prenez des notes, classez vos cours par matière et préparez vos révisions. Vous pouvez aussi <a href="logiciels/voxcalibur/#brouillon">dicter un premier brouillon</a>, puis le reprendre au clavier.</p>
-            <a class="audience-action" href="logiciels/ecrinator/#en-classe"><img src="assets/ecrinator-icone.webp" width="40" height="40" loading="lazy" alt=""><span>Organiser ses notes avec Écrinator</span></a>
+            <img class="audience-photo" src="assets/usage-eleves.webp" width="1520" height="429" loading="lazy" decoding="async" alt="Un cahier ouvert et une tablette sur une table de travail">
+            <div class="audience-copy">
+              <h3>Côté élèves</h3>
+              <p>Classez vos notes par matière, mettez un cours au propre ou commencez par dicter vos idées.</p>
+              <a class="audience-action" href="logiciels/ecrinator/#en-classe"><img src="assets/ecrinator-icone.webp" width="40" height="40" loading="lazy" alt=""><span>Organiser ses notes avec Écrinator</span></a>
+              <a class="audience-secondary" href="logiciels/voxcalibur/#brouillon">Dicter un brouillon avec Voxcalibur</a>
+            </div>
           </article>
         </div>
         <nav class="audience-resources" aria-label="Liens enseignants">
-          <strong>Liens enseignants</strong>
+          <h3>Liens enseignants</h3>
           <ul>
-            <li><a href="https://edubase.eduscol.education.fr/">Édubase</a></li>
-            <li><a href="https://apps.education.fr/">Apps Éducation</a></li>
-            <li><a href="https://github.com/jossmair/salle-des-boss/issues/new">Partager un retour de classe</a></li>
+            <li><a href="https://edubase.eduscol.education.fr/"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Édubase</span></a></li>
+            <li><a href="https://apps.education.fr/"><span class="glyph glyph-public" aria-hidden="true"></span><span>Apps Éducation</span></a></li>
+            <li><a href="https://github.com/jossmair/salle-des-boss/issues/new"><span class="glyph glyph-code" aria-hidden="true"></span><span>Partager un retour de classe</span></a></li>
           </ul>
         </nav>
       </div>

@@ -119,6 +119,48 @@ if (filters) {
   filters.hidden = false;
 }
 
+for (const navigation of document.querySelectorAll("[data-section-nav]")) {
+  const targets = [...navigation.querySelectorAll('a[href^="#"]')].map((link) => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  })).filter(({ section }) => section);
+  let current;
+  let frame;
+
+  function updateNavigation() {
+    frame = undefined;
+    const edge = Math.min(window.innerHeight * 0.32, 245);
+    let next;
+    for (const { link, section } of targets) {
+      if (section.getBoundingClientRect().top > edge) break;
+      next = link;
+    }
+    const last = targets.at(-1);
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom && last && last.section.getBoundingClientRect().top < window.innerHeight) next = last.link;
+
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    current = next;
+
+    if (next && navigation.scrollWidth > navigation.clientWidth) {
+      const rail = navigation.getBoundingClientRect();
+      const item = next.getBoundingClientRect();
+      if (item.left < rail.left) navigation.scrollLeft += item.left - rail.left;
+      if (item.right > rail.right) navigation.scrollLeft += item.right - rail.right;
+    }
+  }
+
+  function scheduleNavigation() {
+    if (frame === undefined) frame = requestAnimationFrame(updateNavigation);
+  }
+
+  updateNavigation();
+  window.addEventListener("scroll", scheduleNavigation, { passive: true });
+  window.addEventListener("resize", scheduleNavigation);
+}
+
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
