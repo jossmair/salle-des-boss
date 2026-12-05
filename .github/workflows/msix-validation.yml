@@ -1,0 +1,42 @@
+name: Validate large MSIX packages
+on:
+  push:
+    branches: [codex/microsoft-store-msix]
+    paths: [.github/workflows/msix-validation.yml]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Gandalfabet
+            icon: gandalfabet
+            url: https://github.com/jossmair/Gandalfabet/releases/download/v0.39.1/Gandalfabet-0.39.1-portable-windows-x64.zip
+          - app: Voxcalibur
+            icon: voxcalibur
+            url: https://github.com/jossmair/Voxcalibur/releases/download/v1.2.0/Voxcalibur-1.2.0-Portable.zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Validate Microsoft package structure
+        shell: pwsh
+        env:
+          APP: ${{ matrix.app }}
+          ICON: ${{ matrix.icon }}
+          URL: ${{ matrix.url }}
+        run: |
+          python -m pip install Pillow==12.1.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Invoke-WebRequest $env:URL -OutFile app-portable.zip
+          $sdk = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/*/x64/makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          python tools/pack_store.py $env:APP --archive app-portable.zip --icon "assets/$env:ICON-icone.webp" --output "$env:APP-dev.msix" --identity "Ergonatus.$env:APP" --publisher CN=ErgonatusDevelopment --publisher-display-name Ergonatus --makeappx $sdk.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-FileHash "$env:APP-dev.msix"
