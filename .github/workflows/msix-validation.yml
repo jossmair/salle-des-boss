@@ -2,7 +2,7 @@ name: Validate large MSIX packages
 on:
   push:
     branches: [codex/microsoft-store-msix]
-    paths: [.github/workflows/msix-validation.yml]
+    paths: [.github/workflows/msix-validation.yml, tools/pack_store.py]
 permissions:
   contents: read
 jobs:
