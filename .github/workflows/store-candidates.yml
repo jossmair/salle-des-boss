@@ -1,0 +1,144 @@
+name: Build Microsoft Store candidates
+
+on:
+  push:
+    branches: [codex/microsoft-store-msix]
+    paths: [.github/workflows/store-candidates.yml, tools/pack_store.py]
+
+permissions:
+  contents: read
+
+jobs:
+  store-candidate:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: PDFnorris
+            icon: pdfnorris
+            version: 1.0.11.0
+            url: https://github.com/jossmair/PDFnorris/releases/download/v1.11/PDFnorris-1.0.11-portable-exe-windows-x64.zip
+            sha256: 20ed1d6023f6fa2b65997b6704a1f07fc2723df251eb95add36110230f4ba6d7
+          - app: MandaLens
+            icon: mandalens
+            version: 0.17.15.0
+            url: https://github.com/jossmair/MandaLens/releases/download/v0.17.15/MandaLens-Windows-x64.zip
+            sha256: a975b499f1461d0e4c606e8e475ede05ff3fc90389ea57d826f0211c6be2d0b6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build and verify the Partner Center identity
+        shell: pwsh
+        env:
+          APP: ${{ matrix.app }}
+          ICON: ${{ matrix.icon }}
+          VERSION: ${{ matrix.version }}
+          URL: ${{ matrix.url }}
+          EXPECTED_SHA256: ${{ matrix.sha256 }}
+          # Public metadata recorded in the distributable package manifest.
+          STORE_PUBLISHER: CN=2728E0D5-AEAA-431C-B6C2-77D70B4C34FB
+          STORE_PUBLISHER_DISPLAY_NAME: JossTice
+        run: |
+          python -m pip install Pillow==12.1.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Invoke-WebRequest $env:URL -OutFile app-portable.zip
+          if ((Get-FileHash app-portable.zip -Algorithm SHA256).Hash -ne $env:EXPECTED_SHA256) {
+            throw "Release SHA-256 mismatch for $env:APP"
+          }
+          $sdk = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/*/x64/makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $sdk) { throw "MakeAppx not found in the Windows SDK" }
+          $env:STORE_IDENTITY = "JossTice.$env:APP"
+          $env:PACKAGE = "packages/$env:APP-store-candidate.msix"
+          python tools/pack_store.py $env:APP --archive app-portable.zip --icon "assets/$env:ICON-icone.webp" --output $env:PACKAGE --identity $env:STORE_IDENTITY --publisher $env:STORE_PUBLISHER --publisher-display-name $env:STORE_PUBLISHER_DISPLAY_NAME --makeappx $sdk.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @'
+          import os
+          import xml.etree.ElementTree as ET
+          import zipfile
+          with zipfile.ZipFile(os.environ["PACKAGE"]) as z:
+              root = ET.fromstring(z.read("AppxManifest.xml"))
+              ns = {"m": "http://schemas.microsoft.com/appx/manifest/foundation/windows10"}
+              expected = {"Name": os.environ["STORE_IDENTITY"], "Publisher": os.environ["STORE_PUBLISHER"],
+                          "Version": os.environ["VERSION"], "ProcessorArchitecture": "x64"}
+              actual = root.find("m:Identity", ns).attrib
+              if actual != expected:
+                  raise ValueError(f"Incorrect identity: {actual!r}")
+              props = root.find("m:Properties", ns)
+              if props.findtext("m:PublisherDisplayName", namespaces=ns) != os.environ["STORE_PUBLISHER_DISPLAY_NAME"]:
+                  raise ValueError("Incorrect PublisherDisplayName")
+              if props.findtext("m:DisplayName", namespaces=ns) != os.environ["APP"]:
+                  raise ValueError("Incorrect app DisplayName")
+              print(f"Manifest identity verified: {actual}")
+          '@ | python -
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $msix = Get-Item $env:PACKAGE
+          Write-Host "Candidate size: $($msix.Length) bytes"
+          $sha = (Get-FileHash $msix.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sha  $($msix.Name)" | Set-Content "packages/SHA256SUMS.txt" -Encoding ascii
+      - name: Upload unsigned candidate (no publication)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.app }}-store-candidate
+          path: packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  tbi-wan-runtime-test:
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      TBI_SOURCE: b180b25bd593ad03ea6c24dc424e90a4f2be97b3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jossmair/TBI-Wan
+          ref: ${{ env.TBI_SOURCE }}
+          path: tbi-source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Compile TBI-Wan with Store-safe recovery
+        shell: pwsh
+        working-directory: tbi-source
+        run: |
+          cargo +stable rustc --locked --release --config profile.release.package.tbi-wan.opt-level=0 -- -C target-feature=+crt-static -C link-arg=/STACK:134217728
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build the non-Store runtime-test package
+        shell: pwsh
+        run: |
+          python -m pip install Pillow==12.1.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Path tbi-payload, packages -Force | Out-Null
+          Copy-Item tbi-source/target/release/tbi-wan.exe tbi-payload/TBI-Wan.exe
+          Copy-Item tbi-source/LICENSE tbi-payload/LICENSE
+          Copy-Item tbi-source/README.md tbi-payload/README.md
+          $sourceUrl = "https://github.com/jossmair/TBI-Wan/archive/$env:TBI_SOURCE.zip"
+          @("Corresponding source (GPL-3.0-only):", $sourceUrl, "Build instructions: README.md") |
+            Set-Content tbi-payload/CORRESPONDING-SOURCE.txt -Encoding ascii
+          Invoke-WebRequest $sourceUrl -OutFile packages/TBI-Wan-corresponding-source.zip
+          Compress-Archive -Path "tbi-payload/*" -DestinationPath tbi-runtime.zip
+          $sdk = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/*/x64/makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $sdk) { throw "MakeAppx not found in the Windows SDK" }
+          $output = "packages/TBI-Wan-runtime-test.msix"
+          python tools/pack_store.py TBI-Wan --archive tbi-runtime.zip --icon assets/tbi-wan-icone.webp --output $output --identity Ergonatus.TBI-Wan --publisher CN=ErgonatusDevelopment --publisher-display-name Ergonatus --makeappx $sdk.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-FileHash $output, packages/TBI-Wan-corresponding-source.zip -Algorithm SHA256
+      - name: Upload TBI-Wan MSIX and corresponding source
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: TBI-Wan-runtime-test-with-source
+          path: packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
