@@ -20,6 +20,13 @@ développement**. Ne pas les téléverser dans Partner Center et ne pas les dist
 aux utilisateurs. La réussite du workflow ne confirme ni l'installation de
 l'application, ni la persistance des données, ni la certification Microsoft.
 
+Le workflow [Build Microsoft Store candidates](../.github/workflows/store-candidates.yml)
+construit uniquement PDFnorris et MandaLens avec les identités JossTice
+vérifiées dans Partner Center. Les artefacts restent des candidats de test,
+non soumis et non certifiés. Le même workflow construit TBI-Wan depuis
+le code corrigé, avec identité de développement et sources correspondantes,
+pour les essais de récupération uniquement. Les artefacts expirent après sept jours.
+
 ## Reconstruire avec l'identité officielle
 
 1. Dans [Partner Center : Applications et jeux](https://partner.microsoft.com/en-us/dashboard/apps-and-games),
@@ -32,7 +39,9 @@ l'application, ni la persistance des données, ni la certification Microsoft.
 3. Dans un terminal PowerShell sur Windows, à la racine du dépôt, disposer de
    Python 3.12 et du SDK Windows. Télécharger l'archive correspondante depuis la
    matrice du workflow et vérifier son empreinte avant de l'utiliser. Exemple
-   pour Gandalfabet avec des valeurs Partner Center à remplacer :
+   pour Gandalfabet avec des valeurs Partner Center à remplacer. Cette commande
+est à utiliser une fois les contrôles de redistribution et de fonctionnement
+terminés, pas comme autorisation de mettre en ligne :
 
 ```powershell
 python -m pip install Pillow==12.1.1
@@ -49,6 +58,7 @@ python tools/pack_store.py Gandalfabet `
     --identity "<Nom d’identité du paquet>" `
     --publisher "<Éditeur exact : CN=…>" `
     --publisher-display-name "<Nom affiché de l’éditeur>" `
+    --store `
     --makeappx $sdk.FullName
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 ```
@@ -66,14 +76,19 @@ poste du collège ou celui d'un utilisateur.
   administrateur au quotidien. Lancer également le kit de certification Windows.
 - Gandalfabet : changer une préférence, attendre la sauvegarde d'un brouillon,
   forcer la fermeture de l'application de test, puis vérifier les deux au retour.
-  Le paquet ne doit pas embarquer `portable.flag`.
+  Le paquet ne doit pas embarquer `portable.flag`. Le mode `--store` retire
+  aussi la collection distincte `INSEI-non-commercial`, adapte les notices
+  d’installation et conserve les mentions légales. Tester le logiciel et
+  la bibliothèque restante sans cette collection avant toute soumission.
 - TBI-Wan : vérifier les préférences, la récupération d'une page non enregistrée
   après fermeture forcée et l'ouverture d'un Flipchart de test.
 - PDFnorris : ouvrir un PDF fictif, l'annoter, enregistrer une copie et la rouvrir.
 - MandaLens : tester la caméra et l'enregistrement d'une capture hors du dossier
   d'installation. Tester séparément l'OCR optionnel si la fiche le présente.
 - Voxcalibur : avec un microphone de test, démarrer une dictée hors ligne, vérifier
-  le chargement du modèle et la persistance des réglages.
+  le chargement du modèle et la persistance des réglages. Le démarrage
+  automatique depuis le registre doit rester désactivé pour la fiche Store
+  tant que l’équivalent de démarrage MSIX n’a pas été vérifié.
 - Compléter chaque fiche avec une description fidèle, des captures de la vraie
   application, une adresse de support, les déclarations de confidentialité et
   les réponses à la classification par âge. Vérifier les droits de distribution
