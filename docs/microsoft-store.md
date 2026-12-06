@@ -25,7 +25,14 @@ construit uniquement PDFnorris et MandaLens avec les identités JossTice
 vérifiées dans Partner Center. Les artefacts restent des candidats de test,
 non soumis et non certifiés. Le même workflow construit TBI-Wan depuis
 le code corrigé, avec identité de développement et sources correspondantes,
-pour les essais de récupération uniquement. Les artefacts expirent après sept jours.
+pour les essais de récupération uniquement. Le workflow
+[Build filtered Gandalfabet Store candidate](../.github/workflows/store-gandalfabet.yml)
+retire la collection INSEI et vérifie que le reste de la bibliothèque et les
+sources de Syllabes sont conservés. Le workflow
+[Rebuild Voxcalibur Store candidate](../.github/workflows/store-voxcalibur.yml)
+recompile l’application sans gestion du démarrage par le registre en mode MSIX,
+puis retrouve les modèles, moteurs et mentions de la distribution publiée.
+Les artefacts expirent après sept jours.
 
 ## Reconstruire avec l'identité officielle
 
