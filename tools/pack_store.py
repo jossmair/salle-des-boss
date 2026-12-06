@@ -47,6 +47,11 @@ def pack(args):
                     executables.append(relative)
         if len(executables) != 1:
             raise ValueError(f"Exécutable attendu introuvable ou ambigu {executables}")
+        portable_marker = None
+        if args.app == "Gandalfabet":
+            # The Store build must use the installed app's writable user data folder.
+            portable_marker = executables[0].with_name("portable.flag")
+            (stage / portable_marker).unlink(missing_ok=True)
         (stage / "StoreAssets").mkdir()
         with Image.open(args.icon) as image:
             for size in (44, 50, 150):
@@ -77,7 +82,11 @@ def pack(args):
         args.output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([args.makeappx, "pack", "/d", stage, "/p", args.output, "/h", "SHA256", "/no"], check=True)
         with zipfile.ZipFile(args.output) as result:
-            assert executables[0].as_posix().casefold() in {entry.replace(chr(92), "/").casefold() for entry in result.namelist()}
+            entries = {entry.replace(chr(92), "/").casefold() for entry in result.namelist()}
+            if executables[0].as_posix().casefold() not in entries:
+                raise ValueError(f"Exécutable absent du MSIX : {executables[0]}")
+            if portable_marker is not None and portable_marker.as_posix().casefold() in entries:
+                raise ValueError("Le MSIX de Gandalfabet contient encore portable.flag.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
