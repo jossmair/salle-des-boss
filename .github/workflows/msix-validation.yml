@@ -1,10 +1,13 @@
-name: Validate large MSIX packages
+name: Validate Windows MSIX packages
+
 on:
   push:
     branches: [codex/microsoft-store-msix]
     paths: [.github/workflows/msix-validation.yml, tools/pack_store.py]
+
 permissions:
   contents: read
+
 jobs:
   package:
     runs-on: windows-2025
@@ -13,12 +16,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - app: PDFnorris
+            icon: pdfnorris
+            url: https://github.com/jossmair/PDFnorris/releases/download/v1.11/PDFnorris-1.0.11-portable-exe-windows-x64.zip
+            sha256: 20ed1d6023f6fa2b65997b6704a1f07fc2723df251eb95add36110230f4ba6d7
+          - app: TBI-Wan
+            icon: tbi-wan
+            url: https://github.com/jossmair/TBI-Wan/releases/download/v0.31.3/TBI-Wan-0.31.3-Windows-x64-portable.zip
+            sha256: 48ffacfd2f190f9f52381beee0828c3b9b1bfdeac05c7d8627dcb424f87bb4f3
+          - app: MandaLens
+            icon: mandalens
+            url: https://github.com/jossmair/MandaLens/releases/download/v0.17.15/MandaLens-Windows-x64.zip
+            sha256: a975b499f1461d0e4c606e8e475ede05ff3fc90389ea57d826f0211c6be2d0b6
           - app: Gandalfabet
             icon: gandalfabet
             url: https://github.com/jossmair/Gandalfabet/releases/download/v0.39.1/Gandalfabet-0.39.1-portable-windows-x64.zip
+            sha256: ba179187cb7662d4e27babad4de18865731110cdafb27dab62fb8b6713efd59b
           - app: Voxcalibur
             icon: voxcalibur
             url: https://github.com/jossmair/Voxcalibur/releases/download/v1.2.0/Voxcalibur-1.2.0-Portable.zip
+            sha256: f13ec4c478904e807d2e0ee12ea4cf8c6e1fc1846051b1760b9b0aec55dca01c
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -26,17 +43,31 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Validate Microsoft package structure
+      - name: Build and verify the development MSIX
         shell: pwsh
         env:
           APP: ${{ matrix.app }}
           ICON: ${{ matrix.icon }}
           URL: ${{ matrix.url }}
+          EXPECTED_SHA256: ${{ matrix.sha256 }}
         run: |
           python -m pip install Pillow==12.1.1
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Invoke-WebRequest $env:URL -OutFile app-portable.zip
+          $digest = (Get-FileHash app-portable.zip -Algorithm SHA256).Hash
+          if ($digest -ne $env:EXPECTED_SHA256) { throw "Release SHA-256 mismatch for $env:APP" }
           $sdk = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/*/x64/makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
-          python tools/pack_store.py $env:APP --archive app-portable.zip --icon "assets/$env:ICON-icone.webp" --output "$env:APP-dev.msix" --identity "Ergonatus.$env:APP" --publisher CN=ErgonatusDevelopment --publisher-display-name Ergonatus --makeappx $sdk.FullName
+          if (-not $sdk) { throw "MakeAppx not found in the Windows SDK" }
+          $output = "packages/$env:APP-dev.msix"
+          python tools/pack_store.py $env:APP --archive app-portable.zip --icon "assets/$env:ICON-icone.webp" --output $output --identity "Ergonatus.$env:APP" --publisher CN=ErgonatusDevelopment --publisher-display-name Ergonatus --makeappx $sdk.FullName
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Get-FileHash "$env:APP-dev.msix"
+          $msixDigest = (Get-FileHash $output -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$msixDigest  $env:APP-dev.msix" | Set-Content "packages/SHA256SUMS.txt" -Encoding ascii
+      - name: Upload unsigned development package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.app }}-dev-msix
+          path: packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
