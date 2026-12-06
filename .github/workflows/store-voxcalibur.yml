@@ -1,0 +1,187 @@
+name: Rebuild Voxcalibur Store candidate
+
+on:
+  push:
+    branches: [codex/microsoft-store-msix]
+    paths: [.github/workflows/store-voxcalibur.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  store-candidate:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    env:
+      VOX_SOURCE: 3ee86521aacdaf8902eaa82f1e7e2d499711668a
+      PYTHONUTF8: '1'
+      QT_QPA_PLATFORM: offscreen
+      VOXCALIBUR_DATA: ${{ github.workspace }}/vox-ci-profile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jossmair/Voxcalibur
+          ref: ${{ env.VOX_SOURCE }}
+          path: vox-source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Test packaged auto-start behavior and rebuild the application
+        working-directory: vox-source
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements-lock.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pytest -q tests/test_store_autostart.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/collect_licenses.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m PyInstaller --noconfirm Voxcalibur.spec
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -c "import pathlib,subprocess; from app import __version__; exe=pathlib.Path('dist')/('Voxcalibur-'+__version__)/'Voxcalibur.exe'; subprocess.run([str(exe.resolve()),'--help'],check=True,timeout=30)"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Preserve verified release models, runtimes and notices
+        working-directory: vox-source
+        shell: pwsh
+        run: |
+          $uri = "https://github.com/jossmair/Voxcalibur/releases/download/v1.2.0/Voxcalibur-1.2.0-Portable.zip"
+          Invoke-WebRequest $uri -OutFile release-portable.zip
+          $expected = "f13ec4c478904e807d2e0ee12ea4cf8c6e1fc1846051b1760b9b0aec55dca01c"
+          if ((Get-FileHash release-portable.zip -Algorithm SHA256).Hash -ne $expected) {
+            throw "Release bundle SHA-256 mismatch."
+          }
+          @'
+          from pathlib import Path, PurePosixPath
+          import hashlib
+          import json
+          import os
+          import zipfile
+          from app import __version__
+          from app.services.model_manager import MODELS
+
+          build = Path("dist") / f"Voxcalibur-{__version__}"
+          exe = build / "Voxcalibur.exe"
+          internal = build / "_internal"
+          if not exe.is_file() or not internal.is_dir():
+              raise ValueError("Missing complete PyInstaller onedir payload")
+          with zipfile.ZipFile("release-portable.zip") as old, zipfile.ZipFile(
+              "../voxcalibur-store-input.zip", "w", compression=zipfile.ZIP_STORED
+          ) as out:
+              all_entries = [(PurePosixPath(z.filename), z) for z in old.infolist() if not z.is_dir()]
+              exes = [p for p, _ in all_entries if p.name.casefold() == "voxcalibur.exe"]
+              if len(exes) != 1:
+                  raise ValueError("Expected one Voxcalibur.exe in the base bundle")
+              root = exes[0].parent
+              entries = {}
+              for path, info in all_entries:
+                  if path.is_absolute() or ".." in path.parts or ":" in info.filename or chr(92) in info.filename:
+                      raise ValueError(f"Unexpected release archive path: {path}")
+                  relative = path.relative_to(root)
+                  key = relative.as_posix().casefold()
+                  if key in entries:
+                      raise ValueError(f"Duplicate release archive path: {relative}")
+                  entries[key] = (relative, info)
+
+              required = [
+                  "bundle.json", "models/licences/attribution.txt",
+                  "models/licences/cc-by-4.0.txt", "models/licences/silero-mit.txt",
+                  "models/licences/nvidia-cuda-eula.txt",
+                  *(f"runtimes/parakeet/{b}/runtime.json" for b in ("cpu", "vulkan", "cuda")),
+              ]
+              if any(path not in entries for path in required):
+                  raise ValueError(f"Missing base runtime data or notices: {set(required) - entries.keys()}")
+              bundle = json.loads(old.read(entries["bundle.json"][1]))
+              if bundle["version"] != __version__:
+                  raise ValueError("Source and native bundle versions do not match")
+              models = {f"models/{model.name}".casefold(): model for model in MODELS.values()}
+              if not models.keys() <= entries.keys():
+                  raise ValueError("One or more expected native model files are missing")
+              for engine, model in MODELS.items():
+                  meta = bundle["models"][engine]
+                  if meta["file"] != model.name or meta["sha256"] != model.sha256 or meta["bytes"] != model.size:
+                      raise ValueError(f"Wrong release bundle metadata for {engine}")
+
+              for key, (relative, info) in entries.items():
+                  if key == "voxcalibur.exe" or key.startswith("_internal/"):
+                      continue
+                  model = models.get(key)
+                  digest = hashlib.sha256() if model else None
+                  with old.open(info) as inp, out.open(relative.as_posix(), "w", force_zip64=True) as dest:
+                      for chunk in iter(lambda: inp.read(4 * 1024 * 1024), b""):
+                          if digest:
+                              digest.update(chunk)
+                          dest.write(chunk)
+                  if model and (info.file_size != model.size or digest.hexdigest() != model.sha256):
+                      raise ValueError(f"Native model size/hash mismatch: {model.name}")
+              out.write(exe, "Voxcalibur.exe")
+              for path in sorted(internal.rglob("*")):
+                  if path.is_file():
+                      out.write(path, path.relative_to(build).as_posix())
+              if "license" not in entries:
+                  out.write("LICENSE", "LICENSE")
+              out.writestr(
+                  "STORE-BUILD-SOURCE.txt",
+                  f"Voxcalibur rebuilt from https://github.com/jossmair/Voxcalibur/tree/{os.environ['VOX_SOURCE']}\n"
+                  f"Verified native content from v{__version__} release.\n",
+              )
+          print("New executable and Python payload; original licensed native bundle preserved and model hashes verified")
+          '@ | python -
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Remove-Item release-portable.zip
+
+      - name: Build and verify the Partner Center MSIX
+        shell: pwsh
+        run: |
+          $sdk = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/*/x64/makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $sdk) { throw "MakeAppx not found in the Windows SDK" }
+          $env:PACKAGE = "packages/Voxcalibur-store-candidate.msix"
+          $env:STORE_IDENTITY = "JossTice.Voxcalibur"
+          $env:STORE_PUBLISHER = "CN=2728E0D5-AEAA-431C-B6C2-77D70B4C34FB"
+          $env:STORE_PUBLISHER_DISPLAY_NAME = "JossTice"
+          python tools/pack_store.py Voxcalibur --archive voxcalibur-store-input.zip --icon assets/voxcalibur-icone.webp --output $env:PACKAGE --identity $env:STORE_IDENTITY --publisher $env:STORE_PUBLISHER --publisher-display-name $env:STORE_PUBLISHER_DISPLAY_NAME --store --makeappx $sdk.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @'
+          import os
+          import xml.etree.ElementTree as ET
+          import zipfile
+          with zipfile.ZipFile(os.environ["PACKAGE"]) as z:
+              root = ET.fromstring(z.read("AppxManifest.xml"))
+              ns = {"m": "http://schemas.microsoft.com/appx/manifest/foundation/windows10"}
+              expected = {"Name": os.environ["STORE_IDENTITY"], "Publisher": os.environ["STORE_PUBLISHER"],
+                          "Version": "1.2.0.0", "ProcessorArchitecture": "x64"}
+              actual = root.find("m:Identity", ns).attrib
+              if actual != expected:
+                  raise ValueError(f"Incorrect identity: {actual!r}")
+              props = root.find("m:Properties", ns)
+              if props.findtext("m:PublisherDisplayName", namespaces=ns) != os.environ["STORE_PUBLISHER_DISPLAY_NAME"]:
+                  raise ValueError("Incorrect PublisherDisplayName")
+              if props.findtext("m:DisplayName", namespaces=ns) != "Voxcalibur":
+                  raise ValueError("Incorrect app DisplayName")
+              names = {p.replace(chr(92), "/").casefold() for p in z.namelist()}
+              required = {"app/voxcalibur.exe", "app/bundle.json", "app/license",
+                          "app/models/licences/attribution.txt", "app/store-build-source.txt",
+                          *(f"app/runtimes/parakeet/{b}/runtime.json" for b in ("cpu", "vulkan", "cuda"))}
+              if not required <= names:
+                  raise ValueError(f"Missing native bundle files: {required - names}")
+              print(f"Manifest identity verified: {actual}")
+          '@ | python -
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $msix = Get-Item $env:PACKAGE
+          Write-Host "Candidate size: $($msix.Length) bytes"
+          $sha = (Get-FileHash $msix.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sha  $($msix.Name)" | Set-Content "packages/SHA256SUMS.txt" -Encoding ascii
+      - name: Upload unsigned candidate (no publication)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Voxcalibur-store-candidate
+          path: packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
