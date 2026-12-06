@@ -1,4 +1,6 @@
 import argparse
+import hashlib
+import json
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
@@ -20,7 +22,55 @@ FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 UAP = "http://schemas.microsoft.com/appx/manifest/uap/windows10"
 RESCAP = "http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
 
+INSEI_COLLECTION = "INSEI-non-commercial"
+
+def is_insei_path(path):
+    return INSEI_COLLECTION.casefold() in (part.casefold() for part in path.parts[:-1])
+
+def update_gandalfabet_store_metadata(directory):
+    """Match the Store payload without changing the source ZIP or legal notices."""
+    manifest_path = directory / "package-manifest.json"
+    changed = {}
+    replacements = {
+        "LIRE-MOI.txt": (
+            "GANDALFABET — LA MAGIE DES MOTS\n"
+            "Édition Microsoft Store pour Windows x64.\n\n"
+            "Ouvrez Gandalfabet dans le menu Démarrer. Les préférences et la "
+            "récupération sont conservées dans le profil Windows.\n"
+            "Vous pouvez ouvrir vos documents .ecr et .odt, enregistrer en ODT "
+            "et exporter en PDF et DOCX.\n\n"
+            "La banque INSEI non commerciale n’est pas incluse. "
+            "Consultez LICENCES.txt pour les crédits et conditions des ressources incluses.\n"
+        ),
+        "INSTALLATION-LICENCES.txt": (
+            "GANDALFABET — ÉDITION MICROSOFT STORE\n\n"
+            "La banque INSEI non commerciale n’est pas incluse. Consultez LICENCES.txt "
+            "pour les crédits et conditions. L’outil Syllabes est sous GPL version 3 "
+            "ou ultérieure ; ses sources sont fournies dans tools/Syllabes-source.\n"
+        ),
+    }
+    for name, content in replacements.items():
+        path = directory / name
+        if path.is_file():
+            path.write_text(content, encoding="utf-8-sig", newline="\n")
+            changed[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+        manifest["collections"] = [
+            name for name in manifest["collections"] if name.casefold() != INSEI_COLLECTION.casefold()
+        ]
+        manifest["files"] = {
+            name: changed.get(name, digest)
+            for name, digest in manifest["files"].items()
+            if name.casefold() != "portable.flag" and not is_insei_path(PurePosixPath(name))
+        }
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 def pack(args):
+    store = getattr(args, "store", False)
+    if store and args.publisher.casefold() == "cn=ergonatusdevelopment":
+        raise ValueError("Le mode Store exige l’éditeur exact de Partner Center.")
+    exclude_insei = store and args.app == "Gandalfabet"
     version, description = APPS[args.app]
     with tempfile.TemporaryDirectory(prefix="vitrine-msix-") as directory:
         stage = Path(directory)
@@ -35,6 +85,8 @@ def pack(args):
                 if name.is_absolute() or ".." in name.parts or ":" in entry.filename or chr(92) in entry.filename:
                     raise ValueError(f"Chemin ZIP invalide {entry.filename}")
                 relative = Path("App", *name.parts[int(strip_root):])
+                if exclude_insei and is_insei_path(relative):
+                    continue
                 key = str(relative).casefold()
                 if key in targets:
                     raise ValueError(f"Chemin ZIP en double {relative}")
@@ -52,6 +104,8 @@ def pack(args):
             # The Store build must use the installed app's writable user data folder.
             portable_marker = executables[0].with_name("portable.flag")
             (stage / portable_marker).unlink(missing_ok=True)
+            if exclude_insei:
+                update_gandalfabet_store_metadata(stage / executables[0].parent)
         (stage / "StoreAssets").mkdir()
         with Image.open(args.icon) as image:
             for size in (44, 50, 150):
@@ -87,6 +141,8 @@ def pack(args):
                 raise ValueError(f"Exécutable absent du MSIX : {executables[0]}")
             if portable_marker is not None and portable_marker.as_posix().casefold() in entries:
                 raise ValueError("Le MSIX de Gandalfabet contient encore portable.flag.")
+            if exclude_insei and any(is_insei_path(PurePosixPath(entry)) for entry in entries):
+                raise ValueError("Le MSIX Store de Gandalfabet contient encore la banque INSEI.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -95,6 +151,6 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     for name in ("identity", "publisher", "publisher-display-name"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--store", action="store_true", help="Préparer le paquet avec l’identité de Partner Center")
     parser.add_argument("--makeappx", type=Path, default=SDK)
     pack(parser.parse_args())
-
