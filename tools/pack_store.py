@@ -11,7 +11,7 @@ import zipfile
 from PIL import Image, ImageOps
 
 APPS = {
-    "PDFnorris": ("1.0.11.0", "Modifier et organiser des PDF."),
+    "PDFnorris": ("1.0.12.0", "Modifier et organiser des PDF."),
     "TBI-Wan": ("0.31.3.0", "Tableau interactif compatible Flipchart."),
     "MandaLens": ("0.17.15.0", "Visualiseur de documents avec amélioration d’image."),
     "Gandalfabet": ("0.39.1.0", "Organiser ses notes et rédiger ses cours."),
@@ -20,6 +20,8 @@ APPS = {
 SDK = Path("C:/Program Files (x86)/Windows Kits/10/bin/10.0.26100.0/x64/makeappx.exe")
 FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 UAP = "http://schemas.microsoft.com/appx/manifest/uap/windows10"
+UAP3 = "http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+DESKTOP2 = "http://schemas.microsoft.com/appx/manifest/desktop/windows10/2"
 RESCAP = "http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
 
 INSEI_COLLECTION = "INSEI-non-commercial"
@@ -132,6 +134,20 @@ def pack(args):
         application = manifest.find("m:Applications/m:Application", ns)
         application.set("Executable", str(executables[0]))
         application.find("uap:VisualElements", ns).attrib.update(DisplayName=args.app, Description=description)
+        if args.app == "PDFnorris":
+            for prefix, uri in [("uap3", UAP3), ("desktop2", DESKTOP2)]:
+                ET.register_namespace(prefix, uri)
+            manifest.set("IgnorableNamespaces", "uap uap3 desktop2 rescap")
+            extensions = ET.SubElement(application, f"{{{FOUNDATION}}}Extensions")
+            extension = ET.SubElement(extensions, f"{{{UAP}}}Extension", Category="windows.fileTypeAssociation")
+            association = ET.SubElement(extension, f"{{{UAP3}}}FileTypeAssociation", {
+                "Name": "pdf",
+                "Parameters": '"%1"',
+                "MultiSelectModel": "Single",
+                f"{{{DESKTOP2}}}AllowSilentDefaultTakeOver": "true",
+            })
+            supported = ET.SubElement(association, f"{{{UAP}}}SupportedFileTypes")
+            ET.SubElement(supported, f"{{{UAP}}}FileType").text = ".pdf"
         ET.ElementTree(manifest).write(stage / "AppxManifest.xml", encoding="utf-8", xml_declaration=True)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([args.makeappx, "pack", "/d", stage, "/p", args.output, "/h", "SHA256", "/no"], check=True)
@@ -139,6 +155,19 @@ def pack(args):
             entries = {entry.replace(chr(92), "/").casefold() for entry in result.namelist()}
             if executables[0].as_posix().casefold() not in entries:
                 raise ValueError(f"Exécutable absent du MSIX : {executables[0]}")
+            if args.app == "PDFnorris":
+                packaged_manifest = ET.fromstring(result.read("AppxManifest.xml"))
+                ext_path = "m:Applications/m:Application/m:Extensions/uap:Extension"
+                associations = packaged_manifest.findall(
+                    ext_path + '[@Category="windows.fileTypeAssociation"]/uap3:FileTypeAssociation',
+                    {**ns, "uap3": UAP3},
+                )
+                if len(associations) != 1 or associations[0].findtext(
+                    "uap:SupportedFileTypes/uap:FileType", namespaces=ns
+                ) != ".pdf" or associations[0].get("Parameters") != '"%1"' or associations[0].get(
+                    f"{{{DESKTOP2}}}AllowSilentDefaultTakeOver"
+                ) != "true":
+                    raise ValueError("Association PDF manquante ou invalide dans le MSIX final.")
             if portable_marker is not None and portable_marker.as_posix().casefold() in entries:
                 raise ValueError("Le MSIX de Gandalfabet contient encore portable.flag.")
             if exclude_insei and any(is_insei_path(PurePosixPath(entry)) for entry in entries):
