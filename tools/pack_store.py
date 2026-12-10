@@ -11,7 +11,7 @@ import zipfile
 from PIL import Image, ImageOps
 
 APPS = {
-    "PDFnorris": ("1.0.12.0", "Modifier et organiser des PDF."),
+    "PDFnorris": ("1.0.13.0", "Modifier et organiser des PDF."),
     "TBI-Wan": ("0.31.3.0", "Tableau interactif compatible Flipchart."),
     "MandaLens": ("0.17.15.0", "Visualiseur de documents avec amélioration d’image."),
     "Gandalfabet": ("0.39.1.0", "Organiser ses notes et rédiger ses cours."),
@@ -135,6 +135,9 @@ def pack(args):
         application.set("Executable", str(executables[0]))
         application.find("uap:VisualElements", ns).attrib.update(DisplayName=args.app, Description=description)
         if args.app == "PDFnorris":
+            resources = manifest.find("m:Resources", ns)
+            for locale in ("en-US", "es-ES", "it-IT", "de-DE"):
+                ET.SubElement(resources, f"{{{FOUNDATION}}}Resource", Language=locale)
             for prefix, uri in [("uap3", UAP3), ("desktop2", DESKTOP2)]:
                 ET.register_namespace(prefix, uri)
             manifest.set("IgnorableNamespaces", "uap uap3 desktop2 rescap")
