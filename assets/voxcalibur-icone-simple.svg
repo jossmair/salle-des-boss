@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>Voxcalibur</title>
+<defs>
+ <linearGradient id="frame" x2="80%" y2="100%"><stop stop-color="#fff0b0"/><stop offset=".37" stop-color="#d89a39"/><stop offset=".62" stop-color="#ffdc79"/><stop offset="1" stop-color="#9e570e"/></linearGradient>
+ <linearGradient id="mark" x2="0%" y2="100%"><stop stop-color="#fff0ac"/><stop offset="1" stop-color="#f0ab37"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="url(#frame)"/>
+<rect x="4" y="4" width="56" height="56" rx="11" fill="#08080b"/>
+<path d="M22 23v4a10 10 0 0 0 20 0v-4" fill="none" stroke="#ffd170" stroke-width="4" stroke-linecap="round"/>
+<rect x="26" y="10" width="12" height="22" rx="6" fill="url(#mark)"/>
+<path d="M31 19h7m-7 5h7" stroke="#1b1108" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M32 36v7M23 43h18" stroke="#ffd170" stroke-width="4.8" stroke-linecap="round"/>
+<path d="M27.5 44h9L32 57Z" fill="url(#mark)"/>
+</svg>
