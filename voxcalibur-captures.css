@@ -27,3 +27,17 @@
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+/* Follow the screenshot itself instead of drawing a frame around a 16:9 slot. */
+#voxcalibur .capture-vox img,
+#apercu-voxcalibur .gallery-capture img,
+.product.vox .gallery-section .gallery-capture img,
+.product.vox .product-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  box-sizing: border-box;
+  border: 1px solid #a48a61;
+  border-radius: .55rem;
+}
