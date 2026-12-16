@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Gandalfabet</title>
+  <rect x="2" y="2" width="124" height="124" rx="24" fill="#FBF6EA" stroke="#E9DFC8" stroke-width="4"/>
+  <path d="M88 64c-6-7-13-10-24-10-17 0-29 11-29 27s13 27 30 27c10 0 19-4 25-10V83H69" fill="none" stroke="#412875" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 42c8-6 13-15 17-28 1-3 3-4 6-2 12 6 22 17 24 28l-24 8z" fill="#6945A6"/>
+  <path d="M42 42c15 2 32 0 46-6l1 5c-14 7-31 10-48 8z" fill="#C7923D"/>
+  <path d="M29 46c1-3 5-4 10-3 19 5 38 1 57-7 4-2 8-1 9 2 1 3-1 6-5 8-20 9-45 13-64 8-5-1-8-4-7-8z" fill="#412875"/>
+</svg>
