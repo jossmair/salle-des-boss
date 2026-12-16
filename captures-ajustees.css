@@ -1,0 +1,33 @@
+/* Cadres ajustés aux proportions réelles des captures. */
+.cards .card[id] .capture,
+.landing-gallery .carousel-slide .gallery-capture,
+.product .gallery-section .gallery-capture,
+.product .product-preview {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.cards .card[id] .capture img,
+.landing-gallery .carousel-slide .gallery-capture img,
+.product .gallery-section .gallery-capture img,
+.product .product-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  box-sizing: border-box;
+  background: transparent;
+  border: 1px solid #a48a61;
+  border-radius: .55rem;
+}
+.cards .card[id] .capture:hover img { transform: none; }
+.product .carousel-thumb img { background: transparent; }
+.cards .card[id] .capture:focus-visible,
+.landing-gallery .carousel-slide .gallery-capture:focus-visible,
+.product .gallery-section .gallery-capture:focus-visible,
+.product .product-preview:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
