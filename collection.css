@@ -336,3 +336,27 @@ body .brand img,body .footer .brand img{display:block;width:clamp(11rem,17vw,15r
 body .filters .glyph-logiciels{--badge:100% 100%}
 body .product .product-jump .glyph-aide{--badge:100% 100%}
 @media(max-width:520px){body .brand img{width:min(52vw,12rem)}}
+body .topbar,body footer{background:#030f1b}
+body .brand img,body .footer .brand img{width:clamp(12rem,20vw,17rem)}
+@media(max-width:520px){body .brand img,body .footer .brand img{width:min(54vw,13rem)}}
+#pdfnorris{--download-y:2.4%;--text-offset:3%}
+#tbi-wan{--download-y:21.7%}
+#mandalens{--download-y:40.9%;--text-offset:5%}
+#gandalfabet{--download-y:59.5%}
+#voxcalibur{--download-y:78.5%}
+#keygolas{--download-y:97.7%}
+body .cards .app-links{grid-template-columns:1.04fr 1fr;gap:.45rem}
+body .cards .app-links .button{font-size:.94rem}
+body .cards .app-links a.get-app:not(.button),
+body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible,:active){
+ background:transparent url(assets/telechargements.png) center var(--download-y)/102% 690% no-repeat;
+ color:white;border:none;box-shadow:none;border-radius:.65rem;min-height:2.85rem;
+ font:700 .9rem Space,sans-serif;text-shadow:0 1px 3px #000;
+ padding:0 0 0 var(--text-offset,13%);transition:filter .18s
+}
+body .cards .app-links a.get-app:not(.button):after{display:none}
+body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible){filter:brightness(1.17) drop-shadow(0 0 5px color-mix(in srgb,var(--tone) 35%,transparent))}
+@media(max-width:1190px) and (min-width:1021px),(max-width:780px) and (min-width:721px),(max-width:390px){
+ body .cards .app-links{grid-template-columns:1fr;justify-items:center}
+ body .cards .app-links a.get-app:not(.button){width:min(100%,16rem);min-height:3.3rem;font-size:1rem}
+}
