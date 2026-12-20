@@ -25,6 +25,18 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
   const status = carousel.querySelector(".carousel-status");
   const rail = carousel.querySelector(".carousel-thumbs");
   const play = carousel.querySelector(".carousel-play");
+  const track = document.createElement("span");
+  track.className = "gallery-steps";
+  track.setAttribute("aria-hidden", "true");
+  const steps = slides.map(() => track.appendChild(document.createElement("i")));
+  const count = document.createElement("span");
+  const description = document.createElement("span");
+  description.className = "sr-only";
+  status.replaceChildren(track, count, description);
+  for (const button of controls.querySelectorAll("button")) {
+    button.title = button.textContent.trim();
+    button.setAttribute("aria-label", button.title);
+  }
   let active = 0;
   let playback;
 
@@ -36,7 +48,9 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
     }
 
     const heading = slides[active].querySelector("h3").textContent;
-    status.textContent = `${active + 1} / ${slides.length} · ${heading}`;
+    count.textContent = `${active + 1} / ${slides.length}`;
+    description.textContent = " · " + heading;
+    steps.forEach((step, i) => step.classList.toggle("current", i === active));
     if (moveRail) {
       slides[active].animate?.(
         [{ opacity: 0.55, transform: "translateY(7px)" }, { opacity: 1, transform: "translateY(0)" }],
@@ -60,6 +74,7 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
     clearInterval(playback);
     playback = undefined;
     play.setAttribute("aria-pressed", "false");
+    play.title = "Lecture automatique";
     status.setAttribute("aria-live", "polite");
   }
 
@@ -69,6 +84,7 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
       return;
     }
     play.setAttribute("aria-pressed", "true");
+    play.title = "Mettre en pause";
     status.setAttribute("aria-live", "off");
     playback = setInterval(() => {
       if (!document.hidden && !viewer.open) show(active + 1);
@@ -93,6 +109,23 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
     if (fromSlide) slides[active].querySelector("a").focus({ preventScroll: true });
     if (fromThumb) thumbs[active].focus({ preventScroll: true });
   });
+
+  const stage = carousel.querySelector(".carousel-slides");
+  let start;
+  stage.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  stage.addEventListener("touchcancel", () => { start = null; });
+  stage.addEventListener("touchend", event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < 1.6 * Math.abs(dy)) return;
+    if (event.cancelable) event.preventDefault();
+    stopPlayback();
+    show(active + (dx < 0 ? 1 : -1));
+  }, {passive: false});
 
   show(0, false);
   controls.hidden = false;
