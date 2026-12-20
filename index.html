@@ -11,7 +11,7 @@
   <meta property="og:title" content="Logiciels Windows pour la classe | La Salle des Boss">
   <meta property="og:description" content="Des logiciels Windows pour modifier un PDF, dicter du texte hors ligne, remapper le clavier et la souris ou projeter des documents en classe.">
   <meta property="og:url" content="https://jossmair.github.io/salle-des-boss/">
-  <meta property="og:image" content="https://jossmair.github.io/salle-des-boss/assets/labo-tice.webp">
+  <meta property="og:image" content="https://jossmair.github.io/salle-des-boss/assets/sagas.png">
   <title>Logiciels Windows pour la classe | La Salle des Boss</title>
   <link rel="canonical" href="https://jossmair.github.io/salle-des-boss/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="accueil.css?v=gandalfabet">
   <script src="site.js?v=zones" defer></script>
   <link rel="stylesheet" href="captures-ajustees.css">
+  <link rel="stylesheet" href="collection.css">
 </head>
 <body id="haut">
   <a class="skip" href="#logiciels">Aller aux logiciels</a>
@@ -36,25 +37,10 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="titre">
-      <picture aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="assets/labo-mobile.webp">
-        <img class="hero-image" src="assets/labo-tice.webp" alt="" width="2172" height="724" fetchpriority="high">
-      </picture>
-      <div class="wrap hero-content">
-        <p class="eyebrow hero-label"><span aria-hidden="true"></span> Logiciels TICE pour les profs et les élèves</p>
-        <h1 id="titre">La Salle<br>des <em>Boss<span>.</span></em></h1>
-        <p class="hero-intro">Modifier un PDF, dicter du texte hors ligne, remapper le clavier et la souris ou projeter un document en classe. Choisissez votre outil Windows selon ce que vous voulez faire.</p>
-        <div class="hero-actions">
-          <a class="button button-lime" href="#logiciels">Explorer les logiciels</a>
-          <a class="button button-outline" href="#enseignants">Idées pour la classe</a>
-        </div>
-      </div>
-    </section>
-
+    <div class="mast wrap"><h1>La Salle des <span>Boss</span></h1></div>
     <section class="programs wrap" id="logiciels" aria-labelledby="titre-logiciels">
       <div class="section-head">
-        <div><p class="eyebrow">La boîte à outils TICE</p><h2 id="titre-logiciels">Choisir un logiciel par usage</h2><p>Windows 64 bits · Utilisables hors ligne</p></div>
+        <div><h2 id="titre-logiciels">6 logiciels · Windows 64 bits</h2></div>
         <div class="filters" role="group" aria-label="Filtrer les logiciels par usage" hidden>
           <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Tous</span></button>
           <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes"><span class="glyph glyph-preparer" aria-hidden="true"></span><span>Préparer</span></button>
@@ -75,7 +61,7 @@
           </a>
           <p class="app-copy">Corrigez le texte d’un PDF directement sur la page, annotez-le ou changez l’ordre des pages.</p>
           <div class="app-links">
-            <a class="button button-download" href="logiciels/pdfnorris/" aria-label="Découvrir PDFnorris, fiche et captures">Fiche et captures</a>
+            <a class="button button-download" href="logiciels/pdfnorris/" aria-label="Découvrir PDFnorris, fiche et captures">Découvrir</a>
             <a href="https://github.com/jossmair/PDFnorris/releases/download/v1.26/PDFnorris-1.0.26-Setup.exe" aria-label="Télécharger PDFnorris">Télécharger</a>
           </div>
         </article>
@@ -91,7 +77,7 @@
           </a>
           <p class="app-copy">Ouvrez vos fichiers Flipchart d’ActivInspire et animez la séance au tableau interactif.</p>
           <div class="app-links">
-            <a class="button button-download" href="logiciels/tbi-wan/" aria-label="Découvrir TBI-Wan, fiche et captures">Fiche et captures</a>
+            <a class="button button-download" href="logiciels/tbi-wan/" aria-label="Découvrir TBI-Wan, fiche et captures">Découvrir</a>
             <a href="https://github.com/jossmair/TBI-Wan/releases/download/v0.31.3/TBI-Wan-0.31.3-Windows-x64-portable.zip" aria-label="Télécharger TBI-Wan">Télécharger</a>
           </div>
         </article>
@@ -107,7 +93,7 @@
           </a>
           <p class="app-copy">Projetez un cahier ou une copie et améliorez l’image pour que la classe puisse la lire.</p>
           <div class="app-links">
-            <a class="button button-download" href="logiciels/mandalens/" aria-label="Découvrir MandaLens, fiche et captures">Fiche et captures</a>
+            <a class="button button-download" href="logiciels/mandalens/" aria-label="Découvrir MandaLens, fiche et captures">Découvrir</a>
             <a href="https://github.com/jossmair/MandaLens/releases/latest/download/MandaLens-Windows-x64.zip" aria-label="Télécharger MandaLens">Télécharger</a>
           </div>
         </article>
@@ -123,7 +109,7 @@
           </a>
           <p class="app-copy">Pour les élèves qui veulent prendre des notes, mettre leur cours au propre et mieux le relire.</p>
           <div class="app-links">
-            <a class="button button-download" href="logiciels/gandalfabet/" aria-label="Découvrir Gandalfabet, fiche et captures">Fiche et captures</a>
+            <a class="button button-download" href="logiciels/gandalfabet/" aria-label="Découvrir Gandalfabet, fiche et captures">Découvrir</a>
             <a href="logiciels/gandalfabet/#telechargements" aria-label="Télécharger Gandalfabet">Télécharger</a>
           </div>
         </article>
@@ -133,13 +119,13 @@
             <img src="assets/voxcalibur-micro-descendu.webp" width="64" height="64" alt="">
             <div><h3><a href="logiciels/voxcalibur/">Voxcalibur</a></h3><p>Dictée locale</p></div>
           </div>
-          <a class="capture capture-vox" href="https://raw.githubusercontent.com/jossmair/Voxcalibur/a47a0d96d0d8a5f0522c803f2cdda441d8a657d9/docs/media/voxcalibur-1.4.0-pret.webp" aria-label="Agrandir la capture de Voxcalibur">
-            <img src="https://raw.githubusercontent.com/jossmair/Voxcalibur/a47a0d96d0d8a5f0522c803f2cdda441d8a657d9/docs/media/voxcalibur-1.4.0-pret.webp" width="1918" height="1078" decoding="async" alt="Voxcalibur prêt à dicter">
+          <a class="capture capture-vox" href="assets/voxcalibur-1.4.0-pret.webp" aria-label="Agrandir la capture de Voxcalibur">
+            <img src="assets/voxcalibur-1.4.0-pret.webp" width="1918" height="1078" decoding="async" alt="Voxcalibur prêt à dicter">
             <span>Agrandir</span>
           </a>
           <p class="app-copy">Dictez vos textes, du premier brouillon aux appréciations de bulletin dans PRONOTE.</p>
           <div class="app-links">
-            <a class="button button-download" href="logiciels/voxcalibur/" aria-label="Découvrir Voxcalibur, fiche et captures">Fiche et captures</a>
+            <a class="button button-download" href="logiciels/voxcalibur/" aria-label="Découvrir Voxcalibur, fiche et captures">Découvrir</a>
             <a href="https://github.com/jossmair/Voxcalibur/releases/download/v1.4.0/Voxcalibur-1.4.0-Installation.zip" aria-label="Télécharger Voxcalibur">Télécharger</a>
           </div>
         </article>
@@ -154,7 +140,7 @@
             </a>
             <p class="app-copy">Adaptez vos touches et utilisez un clavier virtuel redimensionnable.</p>
             <div class="app-links">
-              <a class="button button-download" href="logiciels/keygolas/">Fiche et captures</a>
+              <a class="button button-download" href="logiciels/keygolas/">Découvrir</a>
               <a href="logiciels/keygolas/#telechargements">Télécharger</a>
             </div>
           </article>
@@ -171,6 +157,7 @@
             <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-mandalens"><img src="assets/mandalens-icone.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span>MandaLens</span></button>
             <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-gandalfabet"><img src="assets/gandalfabet-g-cadre-3d.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Gandalfabet</span></button>
             <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-voxcalibur"><img src="assets/voxcalibur-micro-descendu.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Voxcalibur</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-keygolas"><img src="assets/keygolas-icone.webp" alt="" width="36" height="36"><span>KeyGolas</span></button>
           </div>
           <div class="carousel-slides" id="apercus-diapos">
             <figure class="carousel-slide" id="apercu-pdfnorris">
@@ -216,7 +203,11 @@
                 <p>Placez le curseur dans le champ d’appréciation, dictez avec Voxcalibur, puis relisez le texte avant de le valider.</p>
                 <a class="carousel-link" href="logiciels/voxcalibur/#captures">Voir la fiche Voxcalibur</a>
               </figcaption>
-              <a class="capture gallery-capture" href="https://raw.githubusercontent.com/jossmair/Voxcalibur/a47a0d96d0d8a5f0522c803f2cdda441d8a657d9/docs/media/voxcalibur-1.4.0-pret.webp" data-viewer-title="Voxcalibur · Fenêtre principale" aria-label="Agrandir la capture de Voxcalibur"><img src="https://raw.githubusercontent.com/jossmair/Voxcalibur/a47a0d96d0d8a5f0522c803f2cdda441d8a657d9/docs/media/voxcalibur-1.4.0-pret.webp" loading="lazy" decoding="async" alt="Fenêtre des réglages de la dictée vocale Voxcalibur"><span>Agrandir</span></a>
+              <a class="capture gallery-capture" href="assets/voxcalibur-1.4.0-pret.webp" data-viewer-title="Voxcalibur · Fenêtre principale" aria-label="Agrandir la capture de Voxcalibur"><img src="assets/voxcalibur-1.4.0-pret.webp" loading="lazy" decoding="async" alt="Fenêtre des réglages de la dictée vocale Voxcalibur"><span>Agrandir</span></a>
+            </figure>
+            <figure class="carousel-slide" id="apercu-keygolas">
+              <figcaption><p class="preview-label">KeyGolas</p><h3>Adapter le clavier à chaque élève</h3><p>Réattribuez une touche ou ajustez la taille du clavier virtuel à l’écran.</p><a class="carousel-link" href="logiciels/keygolas/#captures">Voir la fiche KeyGolas</a></figcaption>
+              <a class="capture gallery-capture" data-viewer-title="Clavier virtuel KeyGolas" href="assets/keygolas-1.3.11-clavier-azerty.webp"><img src="assets/keygolas-1.3.11-clavier-azerty.webp" alt="Clavier virtuel de KeyGolas"><span>Agrandir</span></a>
             </figure>
           </div>
           <div class="carousel-controls" hidden>
@@ -244,10 +235,10 @@
               </ul>
               <a class="audience-action" href="logiciels/voxcalibur/#en-classe"><img src="assets/voxcalibur-micro-descendu.webp" width="40" height="40" loading="lazy" alt=""><span>Dicter les appréciations dans PRONOTE</span></a>
             </div>
-            <img class="audience-photo" src="assets/usage-profs.webp" width="1520" height="423" loading="lazy" decoding="async" alt="Un visualiseur éclaire une feuille sur un bureau de classe">
+
           </article>
           <article class="audience audience-eleves">
-            <img class="audience-photo" src="assets/usage-eleves.webp" width="1520" height="429" loading="lazy" decoding="async" alt="Un cahier ouvert et une tablette sur une table de travail">
+
             <div class="audience-copy">
               <h3>Côté élèves</h3>
               <p>Classez vos notes par matière, mettez un cours au propre ou commencez par dicter vos idées.</p>
