@@ -557,3 +557,5 @@ body .gallery-section :focus-visible{outline:3px solid #79ecff;outline-offset:3p
 @media(prefers-reduced-motion:reduce){
  body main .gallery-section .carousel-controls button[class]:is(:hover,:active){transform:none}
 }
+body .topbar .brand img,body .footer .brand img{width:clamp(13rem,22vw,19rem);height:3.5rem;object-fit:cover;object-position:center;margin:0}
+@media(max-width:600px){body .topbar .brand img,body .footer .brand img{width:min(59vw,14rem);height:2.65rem}}
