@@ -178,7 +178,7 @@ body .glyph-public,body .glyph-documentation,body .glyph-aide{--badge:100% 100%}
 body .site-nav .glyph-logiciels{--badge:50% 0}
 body .glyph-preparer{--badge:0 0}
 body .glyph-ecrire{--badge:0 50%}
-body .glyph:not(.glyph-code),body .app-name:before,body .product-name:before,body .audience-copy:before,body .footer .brand:before,body .preview-label:before{
+body .glyph:not(.glyph-code),body .app-name:before,body .product-name:before,body .audience-copy:before,body .footer .brand:before{
  content:"";display:inline-block;flex:none;mask:none;background:transparent url(assets/icons.png) var(--badge)/300% 300% no-repeat;
  width:var(--size,2.4rem);height:var(--size,2.4rem);vertical-align:middle;filter:drop-shadow(0 3px 4px #0006)
 }
@@ -208,7 +208,8 @@ body main .gallery-section .carousel{border:1px solid #ffffff24;background:linea
 body main .gallery-section :is(h2,h3,figcaption p,.carousel-status,.detail-section>p),#apercus-titre{color:#eef5fd}
 body main .gallery-section .carousel-thumb,body main .gallery-section .carousel-controls button{background:#0b1524;color:#edf4ff;border:1px solid #465267;border-radius:.9rem}
 body main .gallery-section .carousel-thumb[aria-pressed=true],body main .gallery-section .carousel-controls button:hover{background:#ffe0a6;color:#111927}
-body .landing-gallery .preview-label:before{--size:4rem;margin-right:.6rem}
+body .landing-gallery .preview-label{display:inline-flex;align-items:center;gap:.8rem;padding:0;background:none;font:700 1.2rem Space,sans-serif}
+body .landing-gallery .preview-label img{width:3.6rem;height:3.6rem;object-fit:contain}
 body .landing-gallery .carousel-link{margin:1.5rem 0 0;font-size:.95rem;text-align:center;padding-inline:16%}
 body .gallery-section .gallery-capture span{color:#112039}
 body main .audiences{background:linear-gradient(#071421,transparent 16vw,#060e19 34vw),url(assets/library.png) center top/100% auto no-repeat #060e19;padding:26vw 0 4rem}
