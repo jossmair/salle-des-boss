@@ -173,3 +173,20 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const sections = document.querySelectorAll(".detail-title, .card, .audience, .scenario, .features > div");
   for (const section of sections) observer.observe(section);
 }
+
+for (const link of document.querySelectorAll("[data-formats]")) {
+  const panel = document.getElementById(link.dataset.formats);
+  if (!panel?.showModal) continue;
+  link.setAttribute("aria-haspopup", "dialog");
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    panel.showModal();
+  });
+  panel.addEventListener("click", event => {
+    if (event.target !== panel) return;
+    const rect = panel.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
+  });
+}

@@ -300,3 +300,34 @@ body .cards .app-links .button:is(:hover,:focus-visible,:active){
  background:transparent url(assets/buttons.png) center var(--rail)/100% 600% no-repeat;
  color:white;transform:none;text-decoration:none;box-shadow:none
 }
+
+/* Signature de la barre de navigation */
+body .brand{font:700 clamp(1.05rem,1.55vw,1.42rem)/1 Georgia,serif;letter-spacing:.015em;gap:.65rem}
+body .brand strong{color:#ffd18a;text-transform:uppercase;letter-spacing:.055em;text-shadow:0 0 16px #f8b25c44}
+body .brand-symbol{--size:3.4rem}
+body .cards .app-links{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:.65rem}
+body .cards .app-links .button{min-height:3.25rem;font-size:1rem}
+body .cards .app-links a.get-app:not(.button){background:#07121fa6;border:1px solid #ffffff36;border-radius:.72rem;color:#edf5ff;font-size:.88rem;min-height:2.85rem;padding:.45rem;gap:.34rem;transition:background .18s,border-color .18s}
+body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible){background:color-mix(in srgb,var(--tone) 14%,#081423);border-color:var(--tone);color:white;transform:none;text-decoration:none}
+body .cards .app-links .get-app:after{color:var(--tone);width:1rem;height:1rem}
+body .cards .app-links a:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+.formats{color:#f7fbff;background:linear-gradient(135deg,#192e43,#081524);border:1px solid #51637a;border-radius:1.4rem;width:min(92vw,29rem);padding:1.6rem;box-shadow:0 24px 90px #0009}
+.formats::backdrop{background:#010a16bf;backdrop-filter:blur(6px)}
+.formats h2{font:700 1.65rem Space;letter-spacing:-.04em;margin-right:2.2rem}
+.formats p{color:#b9c9db;margin-top:.4rem}
+.formats form button{position:absolute;right:1rem;top:1rem;width:2.4rem;height:2.4rem;background:#ffffff12;border:0;color:white;border-radius:50%;font-size:1.6rem;cursor:pointer}
+.formats div{display:grid;gap:.65rem;margin:1.4rem 0}
+.formats div a{display:flex;justify-content:space-between;background:#ffffff0d;border:1px solid #ffffff38;padding:1rem;border-radius:.8rem;text-decoration:none;font-weight:650}
+.formats div a:after{content:"↗"}
+.formats div a:hover,.formats div a:focus-visible,.formats form button:hover{background:#ffdfaa;color:#081524}
+.formats>a{color:#ffdc99}
+body .viewer .viewer-bar{background:#101f31;color:white}
+body .cards #voxcalibur .capture img{transform:scale(1.52);transform-origin:54% 50%;object-position:center}
+body .cards #keygolas .capture{background:#061f18}
+body .cards #keygolas .capture img{object-fit:contain;object-position:center}
+body .cards :is(#voxcalibur,#keygolas) .capture span{z-index:3}
+@media(max-width:1180px) and (min-width:1021px),(max-width:365px){
+ body .cards .app-links{grid-template-columns:1fr}
+ body .cards .app-links a.get-app:not(.button){width:100%}
+}
+@media(max-width:530px){body .brand-symbol{--size:2.25rem}body .brand{font-size:.96rem;gap:.3rem}}
