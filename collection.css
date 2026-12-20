@@ -331,3 +331,8 @@ body .cards :is(#voxcalibur,#keygolas) .capture span{z-index:3}
  body .cards .app-links a.get-app:not(.button){width:100%}
 }
 @media(max-width:530px){body .brand-symbol{--size:2.25rem}body .brand{font-size:.96rem;gap:.3rem}}
+body .footer .brand::before{content:none}
+body .brand img,body .footer .brand img{display:block;width:clamp(11rem,17vw,15rem);height:auto;max-width:100%}
+body .filters .glyph-logiciels{--badge:100% 100%}
+body .product .product-jump .glyph-aide{--badge:100% 100%}
+@media(max-width:520px){body .brand img{width:min(52vw,12rem)}}
