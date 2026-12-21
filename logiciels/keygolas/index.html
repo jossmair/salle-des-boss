@@ -11,35 +11,23 @@
   <meta property="og:url" content="https://jossmair.github.io/salle-des-boss/logiciels/keygolas/">
   <meta property="og:image" content="https://jossmair.github.io/salle-des-boss/assets/keygolas-1.3.11-interface.webp">
   <link rel="canonical" href="https://jossmair.github.io/salle-des-boss/logiciels/keygolas/">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=zones">
   <title>KeyGolas — Remappage clavier et souris pour Windows</title>
-  <style>
-    .keygolas-captures { padding-block: 1.5rem 2rem; }
-    .keygolas-capture-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-      gap: 1.5rem;
-    }
-    .keygolas-capture-grid figure { margin: 0; min-width: 0; }
-    .keygolas-capture-grid a { display: block; width: fit-content; max-width: 100%; }
-    .keygolas-capture-grid a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .keygolas-capture-grid img {
-      display: block;
-      width: 100%;
-      height: auto;
-      box-sizing: border-box;
-      border: 1px solid #a48a61;
-      border-radius: .55rem;
-    }
-    .keygolas-capture-grid figcaption { margin-top: .6rem; }
-  </style>
+  <link rel="icon" href="../../assets/keygolas-icone.webp" type="image/webp">
+  <link rel="stylesheet" href="../../captures-ajustees.css">
   <link rel="stylesheet" href="../../collection.css?v=duo">
   <link rel="stylesheet" href="../../navigation-compacte.css?v=hauteur-reduite">
 <script src="../../assets/navigation.js?v=ordre-logiciels" defer></script>
   <script src="../../site.js?v=image-entiere" defer></script>
   <link rel="stylesheet" href="../../capture-viewer.css?v=sans-bandeau">
+  <style>
+    body[data-film="keygolas"] .downloads { display: grid; }
+    .product .gallery-section .capture-portrait { justify-self: center; width: fit-content; max-width: 100%; }
+    .product .gallery-section .capture-portrait img { width: auto; max-width: 100%; max-height: 34rem; }
+  </style>
 </head>
-<body id="haut" data-film="keygolas">
+<body data-film="keygolas" id="haut">
+  <a class="skip" href="#fiche">Aller à la fiche</a>
   <header class="topbar topbar-compact">
     <div class="wrap topbar-inner">
       <a class="brand" href="../../" aria-label="La Salle des Boss, accueil"><img src="../../assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
@@ -48,115 +36,182 @@
       </nav>
     </div>
   </header>
-  <main class="product">
+
+  <main id="fiche" class="product">
     <section class="product-hero" aria-labelledby="titre">
-      <div class="wrap detail-section">
-        <div class="product-name">
-          <img src="../../assets/keygolas-icone.webp" width="64" height="64" alt="">
-          <div><h1 id="titre" class="film-title"><span>KeyGolas</span></h1><span class="stable">Version stable</span></div>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../../#logiciels">Logiciels</a><span aria-hidden="true">/</span><span aria-current="page">KeyGolas</span></nav>
+        <div class="product-hero-inner">
+          <div class="product-heading">
+            <div class="product-name">
+              <img src="../../assets/keygolas-icone.webp" width="76" height="76" alt="">
+              <div><p class="eyebrow">Remappage clavier et souris</p><h1 id="titre" class="film-title"><span>KeyGolas</span></h1><span class="stable">Version stable</span></div>
+            </div>
+            <p class="product-intro">Si un clic ou la molette est difficile à utiliser, attribuez le geste à une touche plus facile à atteindre. Essayez aussi le clavier virtuel AZERTY. Les profils restent sur le PC.</p>
+            <a class="store-link" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
+            <div class="hero-actions">
+              <a class="button button-lime" href="#telechargements">Télécharger</a>
+              <a class="button button-outline" href="#captures">Voir les captures</a>
+            </div>
+          </div>
+          <a class="product-preview" href="#captures" aria-label="Voir les captures de KeyGolas">
+            <img src="../../assets/keygolas-1.3.11-clavier-azerty.webp" width="1380" height="491" alt="Clavier virtuel KeyGolas avec son bandeau vert et or" fetchpriority="high">
+          </a>
         </div>
-        <p>Si un clic ou la molette est difficile à utiliser, attribuez le geste à une touche plus facile à atteindre. Essayez aussi le clavier virtuel AZERTY. Les profils restent sur le PC.</p>
-        <a class="store-link" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
-            <div class="hero-actions"><a class="button button-lime" href="#telechargements">Télécharger</a><a class="button button-outline" href="#captures">Voir les captures</a></div>
-        <img src="../../assets/keygolas-1.3.11-clavier-azerty.webp" width="1380" height="491" alt="Clavier virtuel KeyGolas avec son bandeau vert et or">
       </div>
     </section>
+
+    <nav class="product-jump wrap" aria-label="Sur cette page" data-section-nav>
+      <a href="#fonctions"><span class="glyph glyph-fonctions" aria-hidden="true"></span><span>Fonctions</span></a>
+      <a href="#captures"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Captures</span></a>
+      <a href="#en-classe"><span class="glyph glyph-classe" aria-hidden="true"></span><span>Usages</span></a>
+      <a href="#telechargements"><span class="glyph glyph-telechargement" aria-hidden="true"></span><span>Téléchargements</span></a>
+      <a href="#aide"><span class="glyph glyph-aide" aria-hidden="true"></span><span>Aide</span></a>
+    </nav>
+
+    <section class="wrap detail-section" id="fonctions" aria-labelledby="fonctions-titre">
+      <div class="detail-title"><span aria-hidden="true" class="glyph glyph-fonctions"></span><h2 id="fonctions-titre">Ce que vous pouvez faire</h2></div>
+      <div class="features">
+        <div><h3>Remapper le clavier</h3><p>Attribuez un raccourci à une touche plus facile à atteindre.</p></div>
+        <div><h3>Adapter la souris</h3><p>Déclenchez un clic, maintenez-le ou faites défiler la page depuis une touche.</p></div>
+        <div><h3>Clavier virtuel AZERTY</h3><p>Saisissez des accents et des symboles depuis le clavier à l’écran.</p></div>
+        <div><h3>Enchaîner des actions</h3><p>Lancez une suite de raccourcis avec une seule touche.</p></div>
+        <div><h3>Aides de frappe</h3><p>Saisissez les raccourcis une touche à la fois ou filtrez les appuis involontaires.</p></div>
+        <div><h3>Profils locaux</h3><p>Enregistrez plusieurs réglages sur le PC. F12 met les adaptations en pause.</p></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="captures" aria-labelledby="captures-titre">
+      <div class="wrap detail-section">
+        <div class="detail-title"><span aria-hidden="true" class="glyph glyph-captures"></span><h2 id="captures-titre">Le logiciel à l’écran</h2></div>
+        <p class="gallery-note">Captures de KeyGolas 1.3.11 sous Windows.</p>
+        <div class="carousel" data-carousel>
+          <div class="carousel-slides" id="diapositives">
+            <figure class="carousel-slide" id="capture-1">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-profil-bureautique.webp" data-viewer-title="Un clavier adapté à votre usage" aria-label="Agrandir : Un clavier adapté à votre usage"><img src="../../assets/keygolas-1.3.11-profil-bureautique.webp" width="1410" height="1035" loading="lazy" decoding="async" alt="Un clavier adapté à votre usage"><span>Agrandir</span></a>
+              <figcaption><h3>Un clavier adapté à votre usage</h3><p>Retrouvez vos raccourcis et les commandes de souris dans un même profil.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-2">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-accents-et-symboles.webp" data-viewer-title="Écrire avec le clavier à l’écran" aria-label="Agrandir : Écrire avec le clavier à l’écran"><img src="../../assets/keygolas-1.3.11-accents-et-symboles.webp" width="1320" height="375" loading="lazy" decoding="async" alt="Écrire avec le clavier à l’écran"><span>Agrandir</span></a>
+              <figcaption><h3>Écrire avec le clavier à l’écran</h3><p>Saisissez des accents et des symboles avant d’insérer le texte dans votre document.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-3">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-defiler-sans-molette.webp" data-viewer-title="Faire défiler sans molette" aria-label="Agrandir : Faire défiler sans molette"><img src="../../assets/keygolas-1.3.11-defiler-sans-molette.webp" width="1185" height="728" loading="lazy" decoding="async" alt="Faire défiler sans molette"><span>Agrandir</span></a>
+              <figcaption><h3>Faire défiler sans molette</h3><p>Dans cet exemple, F10 fait défiler la page vers le bas d’un cran.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-4">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-maintenir-un-clic.webp" data-viewer-title="Glisser-déposer avec une touche" aria-label="Agrandir : Glisser-déposer avec une touche"><img src="../../assets/keygolas-1.3.11-maintenir-un-clic.webp" width="1185" height="464" loading="lazy" decoding="async" alt="Glisser-déposer avec une touche"><span>Agrandir</span></a>
+              <figcaption><h3>Glisser-déposer avec une touche</h3><p>Gardez F8 enfoncée pour maintenir le clic gauche, puis relâchez pour déposer.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-5">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-enchainement.webp" data-viewer-title="Enchaîner des raccourcis" aria-label="Agrandir : Enchaîner des raccourcis"><img src="../../assets/keygolas-1.3.11-enchainement.webp" width="1185" height="795" loading="lazy" decoding="async" alt="Enchaîner des raccourcis"><span>Agrandir</span></a>
+              <figcaption><h3>Enchaîner des raccourcis</h3><p>Un seul appui sur F9 lance plusieurs actions dans l’ordre choisi.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-6">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-claviers-enregistres.webp" data-viewer-title="Changer de profil selon l’activité" aria-label="Agrandir : Changer de profil selon l’activité"><img src="../../assets/keygolas-1.3.11-claviers-enregistres.webp" width="990" height="533" loading="lazy" decoding="async" alt="Changer de profil selon l’activité"><span>Agrandir</span></a>
+              <figcaption><h3>Changer de profil selon l’activité</h3><p>Conservez des réglages différents pour écrire, lire ou présenter.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-7">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-interface.webp" data-viewer-title="Mes touches" aria-label="Agrandir : Mes touches"><img src="../../assets/keygolas-1.3.11-interface.webp" width="1380" height="954" loading="lazy" decoding="async" alt="Fenêtre principale de KeyGolas : raccourcis et actions de souris"><span>Agrandir</span></a>
+              <figcaption><h3>Mes touches</h3><p>Retrouvez les raccourcis et les actions de souris dans la même liste.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-8">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-raccourcis.webp" data-viewer-title="Associer une touche à un raccourci" aria-label="Agrandir : Associer une touche à un raccourci"><img src="../../assets/keygolas-1.3.11-raccourcis.webp" width="1380" height="1073" loading="lazy" decoding="async" alt="Associer une touche à un raccourci"><span>Agrandir</span></a>
+              <figcaption><h3>Associer une touche à un raccourci</h3><p>F6 déclenche Ctrl + S dans cet exemple.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-9">
+              <a class="capture gallery-capture" href="../../assets/keygolas-1.3.11-souris.webp" data-viewer-title="Commander la souris au clavier" aria-label="Agrandir : Commander la souris au clavier"><img src="../../assets/keygolas-1.3.11-souris.webp" width="1380" height="579" loading="lazy" decoding="async" alt="Commander la souris au clavier"><span>Agrandir</span></a>
+              <figcaption><h3>Commander la souris au clavier</h3><p>Ici, F8 effectue un double-clic gauche.</p></figcaption>
+            </figure>
+            <figure class="carousel-slide" id="capture-10">
+              <a class="capture gallery-capture capture-portrait" href="../../assets/keygolas-1.3.11-options.webp" data-viewer-title="Aides de frappe" aria-label="Agrandir : Aides de frappe"><img src="../../assets/keygolas-1.3.11-options.webp" width="937" height="1100" loading="lazy" decoding="async" alt="Aides de frappe"><span>Agrandir</span></a>
+              <figcaption><h3>Aides de frappe</h3><p>Saisissez les raccourcis une touche après l’autre ou filtrez les appuis involontaires.</p></figcaption>
+            </figure>
+          </div>
+          <div class="carousel-controls" hidden>
+            <button type="button" class="carousel-prev" aria-controls="diapositives">Précédente</button>
+            <p class="carousel-status" aria-live="polite" aria-atomic="true"></p>
+            <button type="button" class="carousel-next" aria-controls="diapositives">Suivante</button>
+          </div>
+          <div class="carousel-thumbs" role="group" aria-label="Choisir une capture" hidden>
+            <button type="button" class="carousel-thumb" aria-pressed="true" aria-controls="capture-1"><img src="../../assets/keygolas-1.3.11-profil-bureautique.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Un clavier adapté à votre usage</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-2"><img src="../../assets/keygolas-1.3.11-accents-et-symboles.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Écrire avec le clavier à l’écran</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-3"><img src="../../assets/keygolas-1.3.11-defiler-sans-molette.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Faire défiler sans molette</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-4"><img src="../../assets/keygolas-1.3.11-maintenir-un-clic.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Glisser-déposer avec une touche</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-5"><img src="../../assets/keygolas-1.3.11-enchainement.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Enchaîner des raccourcis</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-6"><img src="../../assets/keygolas-1.3.11-claviers-enregistres.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Changer de profil selon l’activité</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-7"><img src="../../assets/keygolas-1.3.11-interface.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Mes touches</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-8"><img src="../../assets/keygolas-1.3.11-raccourcis.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Associer une touche à un raccourci</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-9"><img src="../../assets/keygolas-1.3.11-souris.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Commander la souris au clavier</span></button>
+            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="capture-10"><img src="../../assets/keygolas-1.3.11-options.webp" alt="" width="148" height="83" loading="lazy" decoding="async"><span>Aides de frappe</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap detail-section" id="en-classe" aria-labelledby="classe-titre">
+      <div class="detail-title"><span aria-hidden="true" class="glyph glyph-classe"></span><h2 id="classe-titre">KeyGolas en pratique</h2></div>
+      <div class="scenario">
+        <div><h3>Enseignants : adapter un poste à un élève</h3><p>Partez du geste qui le gêne, plutôt que de modifier tout le clavier.</p></div>
+        <ol><li>Repérez une action difficile, par exemple faire défiler un document à la molette.</li><li>Associez-la à une touche que l’élève atteint facilement.</li><li>Essayez le réglage ensemble sur un document, puis enregistrez le profil si cela lui convient.</li></ol>
+      </div>
+      <div class="scenario scenario-extra">
+        <div><h3>Élèves : écrire avec le clavier à l’écran</h3><p>Utilise le clavier virtuel pour retrouver les accents et les symboles dont tu as besoin.</p></div>
+        <ol><li>Place le curseur dans ton document.</li><li>Clique sur l’orbe pour ouvrir le clavier AZERTY.</li><li>Saisis les caractères et ajuste la taille du clavier si nécessaire.</li></ol>
+      </div>
+    </section>
+
     <section class="download-section" id="telechargements" aria-labelledby="telechargements-titre">
       <div class="wrap detail-section downloads">
         <div>
-          <h2 id="telechargements-titre">Télécharger KeyGolas 1.3.11</h2>
+          <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger KeyGolas 1.3.11</h2></div>
           <p>Windows 64 bits</p>
           <div class="download-links"><a class="store-link" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
             <a class="button button-download" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/KeyGolas-1.3.11-Setup.exe">Installateur Windows</a>
             <a class="button button-neutral" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/KeyGolas-1.3.11-portable-windows-x64.zip">ZIP portable</a>
           </div>
-          <p>Pour la version portable, extrayez le ZIP et ouvrez <strong>Lancer KeyGolas portable.cmd</strong>.</p>
-          <p><a href="https://github.com/jossmair/KeyGolas">Code source sur GitHub</a> · <a href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/SHA256SUMS-1.3.11.txt">Empreintes SHA-256</a> · <a href="confidentialite.html">Confidentialité</a></p>
+        </div>
+        <div><h3>Premier lancement</h3><ol><li>Installez KeyGolas depuis le Store ou ouvrez l’installateur Windows. Pour la version portable, extrayez le ZIP et ouvrez <strong>Lancer KeyGolas portable.cmd</strong>.</li><li>Essayez d’abord une seule adaptation dans un document de test.</li><li>Appuyez sur F12 pour mettre les adaptations en pause si besoin.</li></ol></div>
+      </div>
+    </section>
+
+    <section class="wrap detail-section help" id="aide" aria-labelledby="aide-titre">
+      <div class="detail-title help-title"><span class="glyph glyph-aide" aria-hidden="true"></span><h2 id="aide-titre">Aide et documentation</h2></div>
+      <div class="help-content">
+        <div class="questions">
+          <h3>Questions fréquentes</h3>
+          <details><summary>Comment redimensionner le clavier virtuel ?</summary><p>Faites glisser l’un des quatre coins de sa fenêtre.</p></details>
+          <details><summary>Comment retrouver ou déplacer le clavier ?</summary><p>Cliquez sur l’orbe pour ouvrir le clavier, ou faites glisser l’orbe verticalement pour le déplacer.</p></details>
+          <details><summary>Où sont enregistrés les profils ?</summary><p>Les profils et réglages restent sur le PC.</p></details>
+        </div>
+        <div class="help-docs">
+          <h3>Documentation</h3>
+          <ul class="official-links">
+            <li><a href="https://github.com/jossmair/KeyGolas"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Code source et documentation</span></a></li>
+            <li><a href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/SHA256SUMS-1.3.11.txt"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Empreintes SHA-256</span></a></li>
+            <li><a href="confidentialite.html"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Confidentialité</span></a></li>
+          </ul>
         </div>
       </div>
     </section>
-    <section class="wrap detail-section" aria-labelledby="fonctions">
-      <h2 id="fonctions">Utiliser KeyGolas</h2>
-      <ul>
-        <li>Redimensionnez le clavier en faisant glisser l’un de ses quatre coins.</li>
-        <li>Faites glisser l’orbe pour le déplacer verticalement. Cliquez dessus pour ouvrir le clavier.</li>
-        <li>Réaffectez des touches à des raccourcis, du texte ou des actions de souris. F12 met les adaptations en pause.</li>
-      </ul>
-    </section>
-    <section class="wrap detail-section keygolas-captures" id="captures" aria-labelledby="captures-titre">
-      <h2 id="captures-titre">KeyGolas en images</h2>
-      <p>Captures de la version 1.3.11. Cliquez sur une image pour l’ouvrir en grand.</p>
-      <div class="keygolas-capture-grid">
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-profil-bureautique.webp" aria-label="Agrandir : Un clavier adapté à votre usage">
-            <img src="../../assets/keygolas-1.3.11-profil-bureautique.webp" width="1410" height="1035" loading="lazy" decoding="async" alt="Un clavier adapté à votre usage">
-          </a>
-          <figcaption><strong>Un clavier adapté à votre usage</strong><br>Retrouvez vos raccourcis et les commandes de souris dans un même profil.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-accents-et-symboles.webp" aria-label="Agrandir : Écrire avec le clavier à l’écran">
-            <img src="../../assets/keygolas-1.3.11-accents-et-symboles.webp" width="1320" height="375" loading="lazy" decoding="async" alt="Écrire avec le clavier à l’écran">
-          </a>
-          <figcaption><strong>Écrire avec le clavier à l’écran</strong><br>Saisissez des accents et des symboles avant d’insérer le texte dans votre document.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-defiler-sans-molette.webp" aria-label="Agrandir : Faire défiler sans molette">
-            <img src="../../assets/keygolas-1.3.11-defiler-sans-molette.webp" width="1185" height="728" loading="lazy" decoding="async" alt="Faire défiler sans molette">
-          </a>
-          <figcaption><strong>Faire défiler sans molette</strong><br>Dans cet exemple, F10 fait défiler la page vers le bas d’un cran.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-maintenir-un-clic.webp" aria-label="Agrandir : Glisser-déposer avec une touche">
-            <img src="../../assets/keygolas-1.3.11-maintenir-un-clic.webp" width="1185" height="464" loading="lazy" decoding="async" alt="Glisser-déposer avec une touche">
-          </a>
-          <figcaption><strong>Glisser-déposer avec une touche</strong><br>Gardez F8 enfoncée pour maintenir le clic gauche, puis relâchez pour déposer.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-enchainement.webp" aria-label="Agrandir : Enchaîner des raccourcis">
-            <img src="../../assets/keygolas-1.3.11-enchainement.webp" width="1185" height="795" loading="lazy" decoding="async" alt="Enchaîner des raccourcis">
-          </a>
-          <figcaption><strong>Enchaîner des raccourcis</strong><br>Un seul appui sur F9 lance plusieurs actions dans l’ordre choisi.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-claviers-enregistres.webp" aria-label="Agrandir : Changer de profil selon l’activité">
-            <img src="../../assets/keygolas-1.3.11-claviers-enregistres.webp" width="990" height="533" loading="lazy" decoding="async" alt="Changer de profil selon l’activité">
-          </a>
-          <figcaption><strong>Changer de profil selon l’activité</strong><br>Conservez des réglages différents pour écrire, lire ou présenter.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-interface.webp" aria-label="Agrandir : Mes touches">
-            <img src="../../assets/keygolas-1.3.11-interface.webp" width="1380" height="954" loading="lazy" decoding="async" alt="Fenêtre principale de KeyGolas : raccourcis et actions de souris">
-          </a>
-          <figcaption><strong>Mes touches</strong><br>Retrouvez les raccourcis et les actions de souris dans la même liste.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-raccourcis.webp" aria-label="Agrandir : Associer une touche à un raccourci">
-            <img src="../../assets/keygolas-1.3.11-raccourcis.webp" width="1380" height="1073" loading="lazy" decoding="async" alt="Associer une touche à un raccourci">
-          </a>
-          <figcaption><strong>Associer une touche à un raccourci</strong><br>F6 déclenche Ctrl + S dans cet exemple.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-souris.webp" aria-label="Agrandir : Commander la souris au clavier">
-            <img src="../../assets/keygolas-1.3.11-souris.webp" width="1380" height="579" loading="lazy" decoding="async" alt="Commander la souris au clavier">
-          </a>
-          <figcaption><strong>Commander la souris au clavier</strong><br>Ici, F8 effectue un double-clic gauche.</figcaption>
-        </figure>
-        <figure>
-          <a data-capture href="../../assets/keygolas-1.3.11-options.webp" aria-label="Agrandir : Aides de frappe">
-            <img src="../../assets/keygolas-1.3.11-options.webp" width="937" height="1100" loading="lazy" decoding="async" alt="Aides de frappe">
-          </a>
-          <figcaption><strong>Aides de frappe</strong><br>Saisissez les raccourcis une touche après l’autre ou filtrez les appuis involontaires.</figcaption>
-        </figure>
+
+    <aside class="wrap detail-section related" aria-labelledby="related-titre">
+      <h2 id="related-titre">À associer avec</h2>
+      <div>
+        <a href="../gandalfabet/"><img src="../../assets/gandalfabet-g-cadre-transparent.svg" alt="" width="48" height="48" loading="lazy"><span><strong>Gandalfabet</strong><small>Rédaction de cours</small></span></a>
+        <a href="../voxcalibur/"><img src="../../assets/voxcalibur-micro-descendu.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Voxcalibur</strong><small>Dictée locale</small></span></a>
       </div>
-    </section>
+    </aside>
   </main>
-<footer>
+
+  <footer>
     <div class="wrap footer">
       <a class="brand" href="../../"><img src="../../assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
       <a href="../../#logiciels">Tous les logiciels</a>
       <a href="#haut">Haut de page</a>
     </div>
   </footer>
+
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">
       <div class="cv-label"><p>Capture d’écran</p><h2 id="viewer-title" aria-live="polite">Aperçu</h2></div>
