@@ -28,6 +28,41 @@
       background-image: linear-gradient(transparent 25%, #08152465 58%, #081524 100%), url("../../assets/legendes.png");
     }
     body[data-film="voxcalibur"] .product-hero .product-hero-inner { padding-top: 1.05rem; }
+    /* Keep the illustrated title, with its purpose immediately underneath. */
+    main.vox .product-name { align-items: center; }
+    main.vox .vox-identity-title { min-width: 0; flex: 1; }
+    main.vox .vox-purpose {
+      margin-top: .18rem; color: #a4ffea; font-weight: 650;
+      font-size: clamp(.85rem, 1.5vw, 1.08rem);
+    }
+    main.vox .vox-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+    main.vox .vox-hero-actions .vox-captures-link {
+      padding-block: .6rem; color: #e8f4fa; font-weight: 650; text-underline-offset: .27em;
+    }
+    main.vox .vox-download-lead { color: #c6d9e7; margin-top: .45rem; }
+    main.vox .vox-download-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem; margin-block: 1.2rem .85rem;
+    }
+    main.vox .vox-download-option {
+      display: grid; grid-template-rows: auto auto 1fr auto; gap: .38rem;
+      min-width: 0; padding: 1rem 1.1rem; text-decoration: none; color: #edf5fb;
+      background: #101f30e8; border: 1px solid #ffffff2a; border-radius: .85rem;
+    }
+    main.vox .vox-download-option.is-store { background: linear-gradient(140deg, #123238f5, #101f30f5 75%); border-color: #69d6c295; }
+    main.vox .vox-download-option:is(:hover, :focus-visible) { border-color: #9af9df; background-color: #162e40; }
+    main.vox .vox-download-option h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.2; }
+    main.vox .vox-download-option small { color: #add5d9; font-size: .79rem; }
+    main.vox .vox-download-option p { color: #c5d6e3; font-size: .9rem; }
+    main.vox .vox-download-action { color: #a4ffea; font-size: .9rem; font-weight: 700; margin-top: .35rem; }
+    main.vox .vox-download-option:is(:hover, :focus-visible) .vox-download-action { text-decoration: underline; text-underline-offset: .22em; }
+    main.vox .vox-first-run { max-width: 52rem; margin-top: 1.05rem; }
+    main.vox .vox-first-run summary { color: #edf5fb; cursor: pointer; font-weight: 650; }
+    main.vox .vox-first-run p { color: #c5d6e3; margin-top: .55rem; }
+    @media (max-width: 720px) {
+      main.vox .vox-download-grid { grid-template-columns: 1fr; }
+      main.vox .vox-download-option { padding: .8rem 1rem; }
+    }
   </style>
 </head>
 <body data-film="voxcalibur" id="haut">
@@ -49,14 +84,13 @@
           <div class="product-heading">
             <div class="product-name">
               <img src="../../assets/voxcalibur-icone-centree.svg" width="76" height="76" alt="">
-              <div><p class="eyebrow">Dictée locale</p><h1 id="titre" class="film-title"><span>Voxcalibur</span></h1><span class="stable">Version stable</span></div>
+              <div class="vox-identity-title"><h1 id="titre" class="film-title"><span>Voxcalibur</span></h1><p class="vox-purpose">Dictée vocale hors ligne</p></div>
             </div>
 
             <p class="product-intro">Enseignants, dictez une appréciation. Élèves, formulez vos idées à l’oral avant de retravailler votre brouillon. Voxcalibur transcrit la voix sur le PC et insère le texte là où se trouve le curseur.</p>
-            <a class="store-link" href="https://apps.microsoft.com/detail/9NH8XXKQ83ZV"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
-            <div class="hero-actions">
+            <div class="hero-actions vox-hero-actions">
               <a class="button button-lime" href="#telechargements">Télécharger</a>
-              <a class="button button-outline" href="#captures">Voir les captures</a>
+              <a class="vox-captures-link" href="#captures">Voir les captures</a>
             </div>
           </div>
           <a class="product-preview" href="#captures" aria-label="Voir les captures de Voxcalibur">
@@ -67,12 +101,37 @@
     </section>
 
     <nav class="product-jump wrap" aria-label="Sur cette page" data-section-nav>
+      <a href="#telechargements"><span class="glyph glyph-telechargement" aria-hidden="true"></span><span>Téléchargements</span></a>
       <a href="#fonctions"><span class="glyph glyph-fonctions" aria-hidden="true"></span><span>Fonctions</span></a>
       <a href="#captures"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Captures</span></a>
       <a href="#en-classe"><span class="glyph glyph-classe" aria-hidden="true"></span><span>Usages</span></a>
-      <a href="#telechargements"><span class="glyph glyph-telechargement" aria-hidden="true"></span><span>Téléchargements</span></a>
       <a href="#aide"><span class="glyph glyph-aide" aria-hidden="true"></span><span>Aide</span></a>
     </nav>
+
+    <section class="download-section vox-downloads" id="telechargements" aria-labelledby="telechargements-titre">
+      <div class="wrap detail-section">
+        <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger Voxcalibur</h2></div>
+        <p class="vox-download-lead">Pour Windows 10 et 11.</p>
+        <div class="vox-download-grid">
+          <a class="vox-download-option is-store" href="https://apps.microsoft.com/detail/9NH8XXKQ83ZV">
+            <small>Recommandé</small><h3>Microsoft Store</h3>
+            <p>Pour installer Voxcalibur et recevoir les mises à jour via le Store.</p><span class="vox-download-action">Ouvrir le Store <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="vox-download-option" href="https://github.com/jossmair/Voxcalibur/releases/download/v1.4.2/Voxcalibur-1.4.2-Installation.zip">
+            <small>GitHub · 1.4.2 · ZIP · 1,89 Go</small><h3>Installateur Windows</h3>
+            <p>Décompressez l’archive, puis ouvrez l’installateur.</p><span class="vox-download-action">Télécharger l’installateur <span aria-hidden="true">↓</span></span>
+          </a>
+          <a class="vox-download-option" href="https://github.com/jossmair/Voxcalibur/releases/download/v1.4.2/Voxcalibur-1.4.2-Portable.zip">
+            <small>GitHub · 1.4.2 · ZIP · 1,87 Go</small><h3>Version portable</h3>
+            <p>Décompressez l’archive et lancez Voxcalibur sans installation.</p><span class="vox-download-action">Télécharger le ZIP portable <span aria-hidden="true">↓</span></span>
+          </a>
+        </div>
+        <details class="vox-first-run">
+          <summary>Premier lancement</summary>
+          <p>Pour la version portable, gardez les dossiers de modèles à côté de Voxcalibur.exe. Autorisez le microphone dans Windows, puis essayez le raccourci Maj gauche dans un document de test.</p>
+        </details>
+      </div>
+    </section>
 
     <section class="wrap detail-section" id="fonctions" aria-labelledby="fonctions-titre">
       <div class="detail-title"><span aria-hidden="true" class="glyph glyph-fonctions"></span><h2 id="fonctions-titre">Ce que vous pouvez faire</h2></div>
@@ -128,16 +187,6 @@
       <div class="scenario scenario-extra" id="brouillon">
         <div><h3>Élèves : préparer un brouillon à la voix</h3><p>Si taper chaque phrase te freine, dicte d’abord une ou deux idées. Relis et corrige ensuite le texte obtenu.</p></div>
         <ol><li>Place le curseur dans ton document.</li><li>Dicte une ou deux phrases, puis arrête la dictée.</li><li>Relis le texte, corrige les mots reconnus et reprends ta rédaction.</li></ol>
-      </div>
-    </section>
-
-    <section class="download-section" id="telechargements" aria-labelledby="telechargements-titre">
-      <div class="wrap detail-section downloads">
-        <div>
-          <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger</h2></div>
-          <div class="download-links"><a class="store-link" href="https://apps.microsoft.com/detail/9NH8XXKQ83ZV"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a><a href="https://github.com/jossmair/Voxcalibur/releases/latest" class="button button-download">Installateur et ZIP portable (GitHub)</a></div>
-        </div>
-        <div><h3>Premier lancement</h3><ol><li>Choisissez la version installable ou portable et décompressez l’archive entière. Les archives pèsent environ 1,9 Go.</li><li>Ouvrez l’installateur ou Voxcalibur.exe, selon la version. Gardez les dossiers de modèles et de runtimes à côté de l’exécutable portable.</li><li>Autorisez le microphone dans Windows, puis essayez le raccourci Maj gauche dans un document de test.</li></ol></div>
       </div>
     </section>
 
