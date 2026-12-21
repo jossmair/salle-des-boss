@@ -24,7 +24,10 @@
   <style>
     body[data-film="voxcalibur"] { isolation: isolate; background: #081524; }
     body[data-film="voxcalibur"]::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      content: ""; position: fixed;
+      /* Same 3.25rem row and 1px separator as the compact header. */
+      inset: calc(3.25rem + 1px) 0 auto; height: 100vh; height: 100dvh;
+      z-index: -1; pointer-events: none;
       /* The middle third of the original artwork is Voxcalibur's scene. */
       background:
         linear-gradient(180deg, #08152465, #081524bb 57%, #081524e4),
