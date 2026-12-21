@@ -4,9 +4,9 @@ body header.topbar-compact > .topbar-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
-  min-height: 3.45rem;
+  min-height: 3.25rem;
   gap: clamp(.3rem, 1.5vw, 1.25rem);
-  padding-block: .4rem;
+  padding-block: .2rem;
 }
 body header.topbar-compact .brand {
   min-width: 0;
@@ -15,7 +15,10 @@ body header.topbar-compact .brand {
 body header.topbar-compact .brand img {
   width: clamp(8rem, 28vw, 18rem);
   max-width: 100%;
-  height: auto;
+  /* Remove the empty vertical space in the original wordmark canvas. */
+  height: clamp(1.75rem, 4vw, 2.25rem);
+  object-fit: cover;
+  object-position: center;
   margin: 0;
   display: block;
 }
