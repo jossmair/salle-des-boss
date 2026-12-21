@@ -1,22 +1,114 @@
-const viewer = document.querySelector(".viewer");
-const title = viewer.querySelector("h2");
-const closeButton = viewer.querySelector("button");
-const preview = viewer.querySelector("img");
+const viewer = document.querySelector(".capture-viewer");
 
-for (const link of document.querySelectorAll(".capture")) {
-  link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+if (viewer?.showModal) {
+  const title = viewer.querySelector("#viewer-title");
+  const stage = viewer.querySelector(".cv-stage");
+  const preview = stage.querySelector("img");
+  const error = stage.querySelector(".cv-error");
+  const closeButton = viewer.querySelector(".cv-close");
+  const zoom = viewer.querySelector(".cv-zoom");
+  const footer = viewer.querySelector(".cv-footer");
+  const navigation = viewer.querySelector(".cv-navigation");
+  const count = viewer.querySelector(".cv-count");
+  const links = [...document.querySelectorAll("a.capture, a[data-capture]")];
+  const gallerySelector = "[data-carousel], .keygolas-capture-grid";
+  let gallery = [];
+  let active = 0;
+  let opener;
+  let zoomed = false;
+  let drag;
 
-    event.preventDefault();
+  function setZoom(on) {
+    zoomed = on;
+    if (on) {
+      const fittedWidth = preview.getBoundingClientRect().width;
+      stage.style.setProperty("--cv-zoom-width", Math.ceil(Math.max(preview.naturalWidth, fittedWidth * 2)) + "px");
+      stage.tabIndex = 0;
+    } else {
+      stage.removeAttribute("tabindex");
+      stage.style.removeProperty("--cv-zoom-width");
+      drag = null;
+    }
+    stage.classList.toggle("is-zoomed", on);
+    zoom.setAttribute("aria-pressed", String(on));
+    zoom.title = on ? "Revenir à l’image entière" : "Zoomer";
+    footer.hidden = gallery.length < 2 && !on;
+    footer.querySelector(".cv-hint").hidden = !on;
+    stage.scrollTo(on ? (stage.scrollWidth - stage.clientWidth) / 2 : 0,
+                   on ? (stage.scrollHeight - stage.clientHeight) / 2 : 0);
+  }
+
+  function show(index) {
+    active = (index + gallery.length) % gallery.length;
+    const link = gallery[active];
     const image = link.querySelector("img");
-    title.textContent = link.dataset.viewerTitle || link.closest(".card").querySelector("h3").textContent;
+    title.textContent = link.dataset.viewerTitle
+      || link.closest(".card")?.querySelector("h3")?.textContent
+      || link.getAttribute("aria-label")?.replace(/^Agrandir\s*:\s*/, "")
+      || image.alt || "Aperçu";
+    navigation.hidden = gallery.length < 2;
+    count.textContent = `${active + 1} / ${gallery.length}`;
+    setZoom(false);
+    error.hidden = true;
+    preview.hidden = true;
+    zoom.disabled = true;
     preview.alt = image.alt;
     preview.src = link.href;
-    viewer.showModal();
-  });
-}
+    if (preview.complete && preview.naturalWidth) {
+      preview.hidden = false;
+      zoom.disabled = false;
+    }
+  }
 
-closeButton.addEventListener("click", () => viewer.close());
+  preview.addEventListener("load", () => {
+    error.hidden = true;
+    preview.hidden = false;
+    zoom.disabled = false;
+  });
+  preview.addEventListener("error", () => {
+    preview.hidden = true;
+    zoom.disabled = true;
+    error.hidden = false;
+  });
+
+  for (const link of links) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || viewer.open) return;
+      event.preventDefault();
+      opener = link;
+      const group = link.closest(gallerySelector);
+      gallery = group ? links.filter(item => item.closest(gallerySelector) === group) : [link];
+      show(gallery.indexOf(link));
+      viewer.showModal();
+    });
+  }
+
+  closeButton.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () => opener?.focus({preventScroll: true}));
+  zoom.addEventListener("click", () => setZoom(!zoomed));
+  viewer.querySelector(".cv-prev").addEventListener("click", () => show(active - 1));
+  viewer.querySelector(".cv-next").addEventListener("click", () => show(active + 1));
+  viewer.addEventListener("keydown", event => {
+    if (zoomed || gallery.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    show(active + (event.key === "ArrowRight" ? 1 : -1));
+  });
+
+  // Preserve native touch panning and add mouse drag for desktop zoom.
+  preview.draggable = false;
+  stage.addEventListener("pointerdown", event => {
+    if (!zoomed || event.pointerType !== "mouse" || event.button !== 0 || event.target !== preview) return;
+    drag = {x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove", event => {
+    if (!drag) return;
+    stage.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
+  });
+  stage.addEventListener("lostpointercapture", () => { drag = null; });
+}
 
 for (const carousel of document.querySelectorAll("[data-carousel]")) {
   const slides = [...carousel.querySelectorAll(".carousel-slide")];
@@ -87,7 +179,7 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
     play.title = "Mettre en pause";
     status.setAttribute("aria-live", "off");
     playback = setInterval(() => {
-      if (!document.hidden && !viewer.open) show(active + 1);
+      if (!document.hidden && !viewer?.open) show(active + 1);
     }, 5600);
   });
   carousel.addEventListener("focusin", (event) => {
