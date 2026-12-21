@@ -1,0 +1,83 @@
+/* Mise en page commune, décors et couleurs propres à chaque fiche. */
+.fiche-harmonisee { --fiche-scene: url("assets/cinema.png"); }
+.fiche-harmonisee:is([data-film="gandalfabet"], [data-film="keygolas"]) { --fiche-scene: url("assets/legendes.png"); }
+body.fiche-harmonisee[data-film] { isolation: isolate; background: #081524; }
+body.fiche-harmonisee[data-film]::before {
+content: ""; position: fixed;
+/* Same 3.25rem row and 1px separator as the compact header. */
+inset: calc(3.25rem + 1px) 0 auto;
+height: clamp(12rem, 32vw, 36rem);
+z-index: -1; pointer-events: none;
+/* Keep the original hero framing and fade, without tying it to scroll. */
+background:
+linear-gradient(transparent 46%, #081524 100%),
+var(--fiche-scene) center var(--row) / max(100%, 36.5rem) 302% no-repeat;
+}
+body.fiche-harmonisee[data-film] main.product,
+body.fiche-harmonisee[data-film] main.product :is(.product-hero, .download-section, .gallery-section) {
+background: transparent;
+}
+body.fiche-harmonisee[data-film] main.product :is(.product-hero, .download-section)::before { content: none; }
+body.fiche-harmonisee[data-film] .product-hero { padding-top: clamp(1.35rem, 3vw, 2.8rem); }
+body.fiche-harmonisee[data-film] .product-hero .product-hero-inner { padding-top: .45rem; align-items: start; }
+body.fiche-harmonisee[data-film] .product-hero .product-preview {
+justify-self: center;
+width: min(82%, 31rem);
+margin-inline: auto;
+}
+@media (max-width: 720px) {
+body.fiche-harmonisee[data-film] .product-hero .product-preview { width: min(86%, 25rem); }
+}
+body.fiche-harmonisee[data-film] main.product .fiche-hero-brand {
+display: grid; justify-items: center; gap: .35rem;
+margin-bottom: clamp(.65rem, 1.6vw, 1rem); text-align: center;
+}
+body.fiche-harmonisee[data-film] main.product .fiche-hero-brand .film-title {
+width: min(94%, 38rem); max-width: none; margin: 0;
+filter: drop-shadow(0 3px 4px #000e) drop-shadow(0 5px 16px #020d16d9);
+}
+main.product .fiche-purpose {
+display: flex; align-items: center; gap: .65rem;
+color: var(--tone, #b6fff1); font-weight: 720; text-shadow: 0 2px 6px #030e17;
+font-size: clamp(1.2rem, 2.3vw, 1.95rem); line-height: 1.18;
+margin: 0 0 .65rem;
+}
+main.product .fiche-purpose img { width: clamp(2.15rem, 4vw, 3rem); height: auto; flex: none; }
+body.fiche-harmonisee[data-film] main.product .fiche-hero-actions {
+display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+align-items: stretch; gap: .55rem;
+}
+body.fiche-harmonisee[data-film] main.product .fiche-hero-actions > .button:is(.button-lime, .button-outline) {
+width: 100%; min-width: 0; min-height: 3.75rem;
+padding-inline: clamp(1.05rem, 3vw, 2.4rem) .35rem;
+text-align: center; font-size: clamp(.85rem, 1.3vw, 1rem);
+}
+@media (max-width: 350px) {
+body.fiche-harmonisee[data-film] main.product .fiche-hero-actions { grid-template-columns: 1fr; }
+}
+body.fiche-harmonisee[data-film] main.product .product-heading > .fiche-store-hero { margin-top: .8rem; }
+main.product .fiche-download-lead { color: #c6d9e7; margin-top: .45rem; }
+main.product .fiche-download-grid {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+gap: .8rem; margin-block: 1.2rem .85rem;
+}
+main.product .fiche-download-option {
+display: grid; grid-template-rows: auto auto 1fr auto; gap: .38rem;
+min-width: 0; padding: 1rem 1.1rem; text-decoration: none; color: #edf5fb;
+background: #101f30e8; border: 1px solid #ffffff2a; border-radius: .85rem;
+}
+main.product .fiche-download-option.is-store { background: linear-gradient(140deg, #123238f5, #101f30f5 75%); border-color: #69d6c295; }
+main.product .fiche-download-option:is(:hover, :focus-visible) { border-color: #9af9df; background-color: #162e40; }
+main.product .fiche-download-option h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.2; }
+main.product .fiche-download-option small { color: #add5d9; font-size: .79rem; }
+main.product .fiche-download-option p { color: #c5d6e3; font-size: .9rem; }
+main.product .fiche-download-action { color: var(--tone, #a4ffea); font-size: .9rem; font-weight: 700; margin-top: .35rem; }
+main.product .fiche-download-option:is(:hover, :focus-visible) .fiche-download-action { text-decoration: underline; text-underline-offset: .22em; }
+main.product .fiche-first-run { max-width: 52rem; margin-top: 1.05rem; }
+main.product .fiche-first-run summary { color: #edf5fb; cursor: pointer; font-weight: 650; }
+main.product .fiche-first-run :is(p, ol) { color: #c5d6e3; margin-top: .55rem; }
+@media (max-width: 720px) {
+main.product .fiche-download-grid { grid-template-columns: 1fr; }
+main.product .fiche-download-option { padding: .8rem 1rem; }
+}
+body.fiche-harmonisee[data-film] .product-heading > .stable { display: inline-block; margin-bottom: .6rem; }

@@ -25,8 +25,9 @@
     .product .gallery-section .capture-portrait { justify-self: center; width: fit-content; max-width: 100%; }
     .product .gallery-section .capture-portrait img { width: auto; max-width: 100%; max-height: 34rem; }
   </style>
+  <link rel="stylesheet" href="../../fiches-logiciels.css?v=coherence">
 </head>
-<body data-film="keygolas" id="haut">
+<body class="fiche-harmonisee" data-film="keygolas" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
   <header class="topbar topbar-compact">
     <div class="wrap topbar-inner">
@@ -40,34 +41,48 @@
   <main id="fiche" class="product">
     <section class="product-hero" aria-labelledby="titre">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../../#logiciels">Logiciels</a><span aria-hidden="true">/</span><span aria-current="page">KeyGolas</span></nav>
+        <div class="product-name fiche-hero-brand">
+          <h1 id="titre" class="film-title"><span>KeyGolas</span></h1>
+        </div>
         <div class="product-hero-inner">
           <div class="product-heading">
-            <div class="product-name">
-              <img src="../../assets/keygolas-icone.webp" width="76" height="76" alt="">
-              <div><p class="eyebrow">Remappage clavier et souris</p><h1 id="titre" class="film-title"><span>KeyGolas</span></h1><span class="stable">Version stable</span></div>
-            </div>
+            <h2 class="fiche-purpose"><img src="../../assets/keygolas-icone.webp" width="38" height="38" alt="">Remappage clavier et souris</h2>
+            <span class="stable">Version stable</span>
             <p class="product-intro">Si un clic ou la molette est difficile à utiliser, attribuez le geste à une touche plus facile à atteindre. Essayez aussi le clavier virtuel AZERTY. Les profils restent sur le PC.</p>
-            <a class="store-link" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
-            <div class="hero-actions">
+            <a class="store-link fiche-store-hero" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
+            <div class="hero-actions fiche-hero-actions">
               <a class="button button-lime" href="#telechargements">Télécharger</a>
               <a class="button button-outline" href="#captures">Voir les captures</a>
             </div>
           </div>
           <a class="product-preview" href="#captures" aria-label="Voir les captures de KeyGolas">
-            <img src="../../assets/keygolas-1.3.11-clavier-azerty.webp" width="1380" height="491" alt="Clavier virtuel KeyGolas avec son bandeau vert et or" fetchpriority="high">
+            <img src="../../assets/keygolas-1.3.11-profil-bureautique.webp" width="1410" height="1035" fetchpriority="high" alt="Un clavier adapté à votre usage">
           </a>
         </div>
       </div>
     </section>
 
-    <nav class="product-jump wrap" aria-label="Sur cette page" data-section-nav>
-      <a href="#fonctions"><span class="glyph glyph-fonctions" aria-hidden="true"></span><span>Fonctions</span></a>
-      <a href="#captures"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Captures</span></a>
-      <a href="#en-classe"><span class="glyph glyph-classe" aria-hidden="true"></span><span>Usages</span></a>
-      <a href="#telechargements"><span class="glyph glyph-telechargement" aria-hidden="true"></span><span>Téléchargements</span></a>
-      <a href="#aide"><span class="glyph glyph-aide" aria-hidden="true"></span><span>Aide</span></a>
-    </nav>
+    <section class="download-section" id="telechargements" aria-labelledby="telechargements-titre">
+      <div class="wrap detail-section">
+        <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger KeyGolas</h2></div>
+        <p class="fiche-download-lead">Windows 64 bits</p>
+        <div class="fiche-download-grid">
+          <a class="fiche-download-option is-store" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD">
+            <small>Recommandé</small><h3>Microsoft Store</h3>
+            <p>Installez le logiciel et recevez les mises à jour via le Store.</p><span class="fiche-download-action">Ouvrir le Store <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="fiche-download-option" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/KeyGolas-1.3.11-Setup.exe">
+            <small>GitHub · EXE</small><h3>Installateur Windows</h3>
+            <p>Ouvrez le fichier et suivez l’assistant d’installation.</p><span class="fiche-download-action">Télécharger l’installateur <span aria-hidden="true">↓</span></span>
+          </a>
+          <a class="fiche-download-option" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/KeyGolas-1.3.11-portable-windows-x64.zip">
+            <small>GitHub · ZIP</small><h3>Version portable</h3>
+            <p>Décompressez l’archive pour lancer le logiciel sans installation.</p><span class="fiche-download-action">Télécharger le ZIP portable <span aria-hidden="true">↓</span></span>
+          </a>
+        </div>
+        <details class="fiche-first-run"><summary>Premier lancement</summary><ol><li>Installez KeyGolas depuis le Store ou ouvrez l’installateur Windows. Pour la version portable, extrayez le ZIP et ouvrez <strong>Lancer KeyGolas portable.cmd</strong>.</li><li>Essayez d’abord une seule adaptation dans un document de test.</li><li>Appuyez sur F12 pour mettre les adaptations en pause si besoin.</li></ol></details>
+      </div>
+    </section>
 
     <section class="wrap detail-section" id="fonctions" aria-labelledby="fonctions-titre">
       <div class="detail-title"><span aria-hidden="true" class="glyph glyph-fonctions"></span><h2 id="fonctions-titre">Ce que vous pouvez faire</h2></div>
@@ -161,19 +176,7 @@
       </div>
     </section>
 
-    <section class="download-section" id="telechargements" aria-labelledby="telechargements-titre">
-      <div class="wrap detail-section downloads">
-        <div>
-          <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger KeyGolas 1.3.11</h2></div>
-          <p>Windows 64 bits</p>
-          <div class="download-links"><a class="store-link" href="https://apps.microsoft.com/detail/9PBLJCKCP3HD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
-            <a class="button button-download" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/KeyGolas-1.3.11-Setup.exe">Installateur Windows</a>
-            <a class="button button-neutral" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/KeyGolas-1.3.11-portable-windows-x64.zip">ZIP portable</a>
-          </div>
-        </div>
-        <div><h3>Premier lancement</h3><ol><li>Installez KeyGolas depuis le Store ou ouvrez l’installateur Windows. Pour la version portable, extrayez le ZIP et ouvrez <strong>Lancer KeyGolas portable.cmd</strong>.</li><li>Essayez d’abord une seule adaptation dans un document de test.</li><li>Appuyez sur F12 pour mettre les adaptations en pause si besoin.</li></ol></div>
-      </div>
-    </section>
+    
 
     <section class="wrap detail-section help" id="aide" aria-labelledby="aide-titre">
       <div class="detail-title help-title"><span class="glyph glyph-aide" aria-hidden="true"></span><h2 id="aide-titre">Aide et documentation</h2></div>

@@ -21,8 +21,9 @@
   <link rel="stylesheet" href="../../navigation-compacte.css?v=hauteur-reduite">
 <script src="../../assets/navigation.js?v=voxcalibur-centre" defer></script>
   <link rel="stylesheet" href="../../capture-viewer.css?v=medaillons">
+  <link rel="stylesheet" href="../../fiches-logiciels.css?v=coherence">
 </head>
-<body data-film="pdfnorris" id="haut">
+<body class="fiche-harmonisee" data-film="pdfnorris" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
   <header class="topbar topbar-compact">
     <div class="wrap topbar-inner">
@@ -36,17 +37,16 @@
   <main id="fiche" class="product pdf">
     <section class="product-hero" aria-labelledby="titre">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../../#logiciels">Logiciels</a><span aria-hidden="true">/</span><span aria-current="page">PDFnorris</span></nav>
+        <div class="product-name fiche-hero-brand">
+          <h1 id="titre" class="film-title"><span>PDFnorris</span></h1>
+        </div>
         <div class="product-hero-inner">
           <div class="product-heading">
-            <div class="product-name">
-              <img src="../../assets/pdfnorris-icone.png" width="76" height="76" alt="">
-              <div><p class="eyebrow">Éditeur PDF</p><h1 id="titre" class="film-title"><span>PDFnorris</span></h1></div>
-            </div>
+            <h2 class="fiche-purpose"><img src="../../assets/pdfnorris-icone.png" width="38" height="38" alt="">Éditeur PDF</h2>
 
             <p class="product-intro">Adaptez une fiche PDF avant de la distribuer : corrigez une consigne, ajoutez une annexe ou remettez les pages dans l’ordre. Les élèves peuvent surligner l’essentiel et agrandir l’interface avec F1.</p>
-            <a class="store-link" href="https://apps.microsoft.com/detail/9NG9JCPKX2MD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
-            <div class="hero-actions">
+            <a class="store-link fiche-store-hero" href="https://apps.microsoft.com/detail/9NG9JCPKX2MD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a>
+            <div class="hero-actions fiche-hero-actions">
               <a class="button button-lime" href="#telechargements">Télécharger</a>
               <a class="button button-outline" href="#captures">Voir les captures</a>
             </div>
@@ -58,13 +58,28 @@
       </div>
     </section>
 
-    <nav class="product-jump wrap" aria-label="Sur cette page" data-section-nav>
-      <a href="#fonctions"><span class="glyph glyph-fonctions" aria-hidden="true"></span><span>Fonctions</span></a>
-      <a href="#captures"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Captures</span></a>
-      <a href="#en-classe"><span class="glyph glyph-classe" aria-hidden="true"></span><span>En classe</span></a>
-      <a href="#telechargements"><span class="glyph glyph-telechargement" aria-hidden="true"></span><span>Téléchargements</span></a>
-      <a href="#aide"><span class="glyph glyph-aide" aria-hidden="true"></span><span>Aide</span></a>
-    </nav>
+    <section class="download-section" id="telechargements" aria-labelledby="telechargements-titre">
+      <div class="wrap detail-section">
+        <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger PDFnorris</h2></div>
+        <p class="fiche-download-lead">V1.27</p>
+        <p class="fiche-download-lead">La V1.27 propose un nouvel accueil et de nouveaux pictogrammes. Après modification d’un bloc de texte, le cadre conserve les dimensions affichées pendant la saisie, même après désélection.</p>
+        <div class="fiche-download-grid">
+          <a class="fiche-download-option is-store" href="https://apps.microsoft.com/detail/9NG9JCPKX2MD">
+            <small>Recommandé</small><h3>Microsoft Store</h3>
+            <p>Installez le logiciel et recevez les mises à jour via le Store.</p><span class="fiche-download-action">Ouvrir le Store <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="fiche-download-option" href="https://github.com/jossmair/PDFnorris/releases/download/v1.27/PDFnorris-1.0.27-Setup.exe">
+            <small>GitHub · EXE</small><h3>Installateur Windows</h3>
+            <p>Ouvrez le fichier et suivez l’assistant d’installation.</p><span class="fiche-download-action">Télécharger l’installateur <span aria-hidden="true">↓</span></span>
+          </a>
+          <a class="fiche-download-option" href="https://github.com/jossmair/PDFnorris/releases/download/v1.27/PDFnorris-1.0.27-portable-exe-windows-x64.zip">
+            <small>GitHub · ZIP</small><h3>Version portable</h3>
+            <p>Décompressez l’archive pour lancer le logiciel sans installation.</p><span class="fiche-download-action">Télécharger le ZIP portable <span aria-hidden="true">↓</span></span>
+          </a>
+        </div>
+        <details class="fiche-first-run"><summary>Premier lancement</summary><ol><li>Avec l’installateur, ouvrez le fichier EXE et suivez l’assistant.</li><li>En portable, extrayez tout le ZIP, puis ouvrez PDFnorris.exe. Gardez LICENCES.txt à côté de l’exécutable.</li><li>Pour un scan, vérifiez que la langue du document est disponible dans les réglages OCR de Windows.</li></ol></details>
+      </div>
+    </section>
 
     <section class="wrap detail-section" id="fonctions" aria-labelledby="fonctions-titre">
       <div class="detail-title"><span aria-hidden="true" class="glyph glyph-fonctions"></span><h2 id="fonctions-titre">Ce que vous pouvez faire</h2></div>
@@ -124,17 +139,7 @@
       </div>
     </section>
 
-    <section class="download-section" id="telechargements" aria-labelledby="telechargements-titre">
-      <div class="wrap detail-section downloads">
-        <div>
-          <div class="detail-title"><span aria-hidden="true" class="glyph glyph-telechargement"></span><h2 id="telechargements-titre">Télécharger</h2></div>
-          <p class="release-name">V1.27</p>
-          <p>La V1.27 propose un nouvel accueil et de nouveaux pictogrammes. Après modification d’un bloc de texte, le cadre conserve les dimensions affichées pendant la saisie, même après désélection.</p>
-          <div class="download-links"><a class="store-link" href="https://apps.microsoft.com/detail/9NG9JCPKX2MD"><span aria-hidden="true"></span>Obtenir sur le Microsoft Store</a><a href="https://github.com/jossmair/PDFnorris/releases/download/v1.27/PDFnorris-1.0.27-Setup.exe" class="button button-download">Installateur Windows</a><a href="https://github.com/jossmair/PDFnorris/releases/download/v1.27/PDFnorris-1.0.27-portable-exe-windows-x64.zip" class="button button-neutral">ZIP portable</a></div>
-        </div>
-        <div><h3>Premier lancement</h3><ol><li>Avec l’installateur, ouvrez le fichier EXE et suivez l’assistant.</li><li>En portable, extrayez tout le ZIP, puis ouvrez PDFnorris.exe. Gardez LICENCES.txt à côté de l’exécutable.</li><li>Pour un scan, vérifiez que la langue du document est disponible dans les réglages OCR de Windows.</li></ol></div>
-      </div>
-    </section>
+    
 
     <section class="wrap detail-section help" id="aide" aria-labelledby="aide-titre">
       <div class="detail-title help-title"><span class="glyph glyph-aide" aria-hidden="true"></span><h2 id="aide-titre">Aide et documentation</h2></div>
