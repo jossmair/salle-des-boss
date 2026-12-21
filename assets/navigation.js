@@ -2,12 +2,12 @@ const catalogueLink = document.querySelector('.site-nav a[href$="#logiciels"]');
 if (catalogueLink) {
   const root = new URL('../', document.currentScript.src);
   const items = [
-    ['pdfnorris','PDFnorris','pdfnorris-icone.png'],
-    ['voxcalibur','Voxcalibur','voxcalibur-icone-centree.svg'],
-    ['mandalens','MandaLens','mandalens-icone.webp'],
-    ['gandalfabet','Gandalfabet','gandalfabet-g-cadre-transparent.svg'],
-    ['tbi-wan','TBI-Wan','tbi-wan-icone.webp'],
-    ['keygolas','KeyGolas','keygolas-icone.webp']
+    ['pdfnorris','PDFnorris','icones-dorees/pdfnorris.webp'],
+    ['voxcalibur','Voxcalibur','icones-dorees/voxcalibur.webp'],
+    ['mandalens','MandaLens','icones-dorees/mandalens.webp'],
+    ['gandalfabet','Gandalfabet','icones-dorees/gandalfabet.webp'],
+    ['tbi-wan','TBI-Wan','icones-dorees/tbi-wan.webp'],
+    ['keygolas','KeyGolas','icones-dorees/keygolas.webp']
   ];
   const group = document.createElement('div');
   group.className = 'software-menu';
