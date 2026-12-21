@@ -22,6 +22,82 @@
   <link rel="stylesheet" href="collection.css?v=logos">
   <link rel="stylesheet" href="navigation-compacte.css?v=sans-contours">
 <script src="assets/navigation.js?v=compacte" defer></script>
+  <style>
+    #logiciels .section-head { justify-content: center; gap: .3rem 1rem; margin-bottom: 1.15rem; }
+    #logiciels .filters.filter-sommaire:not([hidden]) {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      gap: clamp(.55rem, 3vw, 1.2rem);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    #logiciels .filter-sommaire button[data-filter] {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 2.85rem;
+      min-height: 2.85rem;
+      padding: .18rem 0 .45rem;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      cursor: pointer;
+    }
+    #logiciels .filter-sommaire .glyph {
+      --size: 1.85rem;
+      width: var(--size);
+      height: var(--size);
+      opacity: .77;
+      transition: opacity .16s ease, transform .16s ease;
+    }
+    #logiciels .filter-sommaire button:is(:hover, :focus-visible, [aria-pressed="true"]) .glyph {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    #logiciels .filter-sommaire button[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto auto .2rem;
+      width: 1.05rem;
+      height: .14rem;
+      border-radius: 1rem;
+      background: #ffcb78;
+    }
+    #logiciels .filter-sommaire button:focus-visible {
+      outline: 2px solid #ffcb78;
+      outline-offset: 2px;
+      border-radius: .35rem;
+    }
+    #logiciels .filter-sommaire .filter-tip {
+      display: none;
+      position: absolute;
+      z-index: 3;
+      top: calc(100% + .18rem);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      padding: .27rem .48rem;
+      border-radius: .27rem;
+      background: #152537;
+      color: #fff3da;
+      font: 650 .77rem/1.2 Space, system-ui, sans-serif;
+      pointer-events: none;
+    }
+    #logiciels .filter-sommaire button:focus-visible .filter-tip { display: block; }
+    @media (hover: hover) {
+      #logiciels .filter-sommaire button:hover .filter-tip { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #logiciels .filter-sommaire .glyph { transition: none; }
+    }
+  </style>
 </head>
 <body id="haut">
   <a class="skip" href="#logiciels">Aller aux logiciels</a>
@@ -40,11 +116,11 @@
     <section class="programs wrap" id="logiciels" aria-labelledby="titre-logiciels">
       <div class="section-head">
         <div><h2 id="titre-logiciels">Logiciels pour Windows 64 bits</h2></div>
-        <div class="filters" role="group" aria-label="Filtrer les logiciels par usage" hidden>
-          <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Tous</span></button>
-          <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes"><span class="glyph glyph-preparer" aria-hidden="true"></span><span>Préparer</span></button>
-          <button type="button" aria-pressed="false" data-filter="classe" aria-controls="catalogue-cartes"><span class="glyph glyph-classe" aria-hidden="true"></span><span>Projeter</span></button>
-          <button type="button" aria-pressed="false" data-filter="ecrire" aria-controls="catalogue-cartes"><span class="glyph glyph-ecrire" aria-hidden="true"></span><span>Écrire et dicter</span></button>
+        <div class="filters filter-sommaire" role="group" aria-label="Filtrer les logiciels par usage" hidden>
+          <button type="button" aria-pressed="true" data-filter="tout" aria-controls="catalogue-cartes" aria-label="Tous"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span class="filter-tip" aria-hidden="true">Tous</span></button>
+          <button type="button" aria-pressed="false" data-filter="supports" aria-controls="catalogue-cartes" aria-label="Préparer"><span class="glyph glyph-preparer" aria-hidden="true"></span><span class="filter-tip" aria-hidden="true">Préparer</span></button>
+          <button type="button" aria-pressed="false" data-filter="classe" aria-controls="catalogue-cartes" aria-label="Projeter"><span class="glyph glyph-classe" aria-hidden="true"></span><span class="filter-tip" aria-hidden="true">Projeter</span></button>
+          <button type="button" aria-pressed="false" data-filter="ecrire" aria-controls="catalogue-cartes" aria-label="Écrire et dicter"><span class="glyph glyph-ecrire" aria-hidden="true"></span><span class="filter-tip" aria-hidden="true">Écrire et dicter</span></button>
         </div>
       </div>
       <p class="sr-only" id="resultats" aria-live="polite"></p>
