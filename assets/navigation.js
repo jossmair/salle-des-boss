@@ -3,7 +3,7 @@ if (catalogueLink) {
   const root = new URL('../', document.currentScript.src);
   const items = [
     ['pdfnorris','PDFnorris','pdfnorris-icone.png'],
-    ['voxcalibur','Voxcalibur','voxcalibur-micro-descendu.webp'],
+    ['voxcalibur','Voxcalibur','voxcalibur-icone.png'],
     ['mandalens','MandaLens','mandalens-icone.webp'],
     ['gandalfabet','Gandalfabet','gandalfabet-g-cadre-transparent.svg'],
     ['tbi-wan','TBI-Wan','tbi-wan-icone.webp'],
