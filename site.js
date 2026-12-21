@@ -11,17 +11,20 @@ if (viewer?.showModal) {
   const navigation = viewer.querySelector(".cv-navigation");
   const count = viewer.querySelector(".cv-count");
   const links = [...document.querySelectorAll("a.capture, a[data-capture]")];
-  const gallerySelector = "[data-carousel], .keygolas-capture-grid";
+  const gallerySelector = "[data-carousel], .keygolas-capture-grid, .cards";
   let gallery = [];
   let active = 0;
   let opener;
   let zoomed = false;
   let drag;
+  let touchStart;
 
   function setZoom(on) {
     zoomed = on;
     if (on) {
-      const fittedWidth = preview.getBoundingClientRect().width;
+      // In fit mode the element fills the frame, but its pixels are letterboxed.
+      const fittedWidth = Math.min(preview.naturalWidth, stage.clientWidth,
+        stage.clientHeight * preview.naturalWidth / preview.naturalHeight);
       stage.style.setProperty("--cv-zoom-width", Math.ceil(Math.max(preview.naturalWidth, fittedWidth * 2)) + "px");
       stage.tabIndex = 0;
     } else {
@@ -85,6 +88,12 @@ if (viewer?.showModal) {
   }
 
   closeButton.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
   viewer.addEventListener("close", () => opener?.focus({preventScroll: true}));
   zoom.addEventListener("click", () => setZoom(!zoomed));
   viewer.querySelector(".cv-prev").addEventListener("click", () => show(active - 1));
@@ -95,6 +104,29 @@ if (viewer?.showModal) {
     event.preventDefault();
     show(active + (event.key === "ArrowRight" ? 1 : -1));
   });
+
+  stage.addEventListener("touchstart", event => {
+    if (zoomed || gallery.length < 2 || event.touches.length !== 1) {
+      touchStart = null;
+      return;
+    }
+    const {clientX: x, clientY: y} = event.touches[0];
+    touchStart = {x, y};
+  }, {passive: true});
+  stage.addEventListener("touchend", event => {
+    if (zoomed || !touchStart || event.touches.length) {
+      touchStart = null;
+      return;
+    }
+    const {clientX, clientY} = event.changedTouches[0];
+    const dx = clientX - touchStart.x;
+    const dy = clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) >= 44 && Math.abs(dx) >= 1.5 * Math.abs(dy)) {
+      show(active + (dx < 0 ? 1 : -1));
+    }
+  }, {passive: true});
+  stage.addEventListener("touchcancel", () => { touchStart = null; });
 
   // Preserve native touch panning and add mouse drag for desktop zoom.
   preview.draggable = false;
