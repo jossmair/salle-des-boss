@@ -22,19 +22,25 @@
 <script src="../../assets/navigation.js?v=voxcalibur-centre" defer></script>
   <link rel="stylesheet" href="../../capture-viewer.css?v=medaillons">
   <style>
-    /* Move the useful content up without shrinking the artwork. */
-    body[data-film="voxcalibur"] .product-hero { padding-top: clamp(6.5rem, 15.5vw, 17rem); }
+    body[data-film="voxcalibur"] .product-hero { padding-top: clamp(1.35rem, 3vw, 2.8rem); }
     body[data-film="voxcalibur"] .product-hero::before {
-      background-image: linear-gradient(transparent 25%, #08152465 58%, #081524 100%), url("../../assets/legendes.png");
+      background-image: linear-gradient(#08152457 0%, #08152454 55%, #081524 100%), url("../../assets/legendes.png");
     }
-    body[data-film="voxcalibur"] .product-hero .product-hero-inner { padding-top: 1.05rem; }
-    /* Keep the illustrated title, with its purpose immediately underneath. */
-    main.vox .product-name { align-items: center; }
-    main.vox .vox-identity-title { min-width: 0; flex: 1; }
+    body[data-film="voxcalibur"] .product-hero .product-hero-inner { padding-top: .75rem; }
+    body[data-film="voxcalibur"] main.vox .vox-hero-brand {
+      display: grid; justify-items: center; gap: .35rem;
+      margin-bottom: clamp(.85rem, 2.4vw, 1.65rem); text-align: center;
+    }
+    body[data-film="voxcalibur"] main.vox .vox-hero-brand .film-title {
+      width: min(94%, 38rem); max-width: none; margin: 0;
+      filter: drop-shadow(0 3px 4px #000e) drop-shadow(0 5px 16px #020d16d9);
+    }
     main.vox .vox-purpose {
-      margin-top: .18rem; color: #a4ffea; font-weight: 650;
-      font-size: clamp(.85rem, 1.5vw, 1.08rem);
+      display: flex; align-items: center; justify-content: center; gap: .55rem;
+      color: #b6fff1; font-weight: 680; text-shadow: 0 2px 6px #030e17;
+      font-size: clamp(.9rem, 1.55vw, 1.12rem);
     }
+    main.vox .vox-purpose img { width: clamp(1.65rem, 3.1vw, 2.35rem); height: auto; }
     body[data-film="voxcalibur"] main.vox .vox-hero-actions {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch; gap: .55rem;
@@ -87,13 +93,13 @@
   <main id="fiche" class="product vox">
     <section class="product-hero" aria-labelledby="titre">
       <div class="wrap">
+        <div class="product-name vox-hero-brand">
+          <h1 id="titre" class="film-title"><span>Voxcalibur</span></h1>
+          <p class="vox-purpose"><img src="../../assets/voxcalibur-icone-centree.svg" width="38" height="38" alt="">Dictée vocale hors ligne</p>
+        </div>
         <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span aria-hidden="true">/</span><a href="../../#logiciels">Logiciels</a><span aria-hidden="true">/</span><span aria-current="page">Voxcalibur</span></nav>
         <div class="product-hero-inner">
           <div class="product-heading">
-            <div class="product-name">
-              <img src="../../assets/voxcalibur-icone-centree.svg" width="76" height="76" alt="">
-              <div class="vox-identity-title"><h1 id="titre" class="film-title"><span>Voxcalibur</span></h1><p class="vox-purpose">Dictée vocale hors ligne</p></div>
-            </div>
 
             <p class="product-intro">Enseignants, dictez une appréciation. Élèves, formulez vos idées à l’oral avant de retravailler votre brouillon. Voxcalibur transcrit la voix sur le PC et insère le texte là où se trouve le curseur.</p>
             <div class="hero-actions vox-hero-actions">
