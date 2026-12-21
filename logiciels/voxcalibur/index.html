@@ -35,9 +35,17 @@
       margin-top: .18rem; color: #a4ffea; font-weight: 650;
       font-size: clamp(.85rem, 1.5vw, 1.08rem);
     }
-    main.vox .vox-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
-    main.vox .vox-hero-actions .vox-captures-link {
-      padding-block: .6rem; color: #e8f4fa; font-weight: 650; text-underline-offset: .27em;
+    body[data-film="voxcalibur"] main.vox .vox-hero-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch; gap: .55rem;
+    }
+    body[data-film="voxcalibur"] main.vox .vox-hero-actions > .button:is(.button-lime, .button-outline) {
+      width: 100%; min-width: 0; min-height: 3.75rem;
+      padding-inline: clamp(1.05rem, 3vw, 2.4rem) .35rem;
+      text-align: center; font-size: clamp(.85rem, 1.3vw, 1rem);
+    }
+    @media (max-width: 350px) {
+      body[data-film="voxcalibur"] main.vox .vox-hero-actions { grid-template-columns: 1fr; }
     }
     main.vox .vox-download-lead { color: #c6d9e7; margin-top: .45rem; }
     main.vox .vox-download-grid {
@@ -90,7 +98,7 @@
             <p class="product-intro">Enseignants, dictez une appréciation. Élèves, formulez vos idées à l’oral avant de retravailler votre brouillon. Voxcalibur transcrit la voix sur le PC et insère le texte là où se trouve le curseur.</p>
             <div class="hero-actions vox-hero-actions">
               <a class="button button-lime" href="#telechargements">Télécharger</a>
-              <a class="vox-captures-link" href="#captures">Voir les captures</a>
+              <a class="button button-outline" href="#captures">Voir les captures</a>
             </div>
           </div>
           <a class="product-preview" href="#captures" aria-label="Voir les captures de Voxcalibur">
