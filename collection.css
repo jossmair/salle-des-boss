@@ -560,3 +560,25 @@ body .gallery-section :focus-visible{outline:3px solid #79ecff;outline-offset:3p
 }
 body .topbar .brand img,body .footer .brand img{width:clamp(13rem,22vw,19rem);height:3.5rem;object-fit:cover;object-position:center;margin:0}
 @media(max-width:600px){body .topbar .brand img,body .footer .brand img{width:min(59vw,14rem);height:2.65rem}}
+
+/* Présentation et priorité au téléchargement */
+body .mast{display:flex;flex-direction:column;justify-content:center;align-items:center}
+body .mast h1{width:min(44vw,46rem);height:min(7vw,7.3rem);transform:translateX(-4.5vw)}
+body .mast h1 img{width:100%;height:100%;object-fit:cover}
+body .mast p{margin:.65rem 0 0;transform:translateX(-4.5vw);font:650 clamp(1rem,1.42vw,1.55rem)/1.3 Space,sans-serif;text-align:center;color:#fff;text-shadow:0 2px 6px #000,0 1px 12px #000}
+body .stable{display:flex;align-items:center;gap:.45rem;color:#82efbb;font:650 .9rem Space,sans-serif;margin-top:.3rem}
+.stable:before{content:"";width:.48rem;height:.48rem;background:currentColor;border-radius:50%}
+.cards .app-name div{display:flex;flex-direction:column}
+.cards .app-name .stable{order:1}
+body .cards .app-links{display:flex;align-items:center;flex-direction:column;gap:.2rem}
+body .cards .app-links a.get-app:not(.button),body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible,:active){width:min(100%,17rem);min-height:3.85rem;font-size:1.08rem;padding-left:var(--text-offset,13%)}
+body .cards .app-links a.button.button-download:is(:link,:visited,:hover,:active,:focus-visible){
+ width:auto;min-height:2.65rem;display:inline-flex;gap:.5rem;background:none;filter:none;color:#c5d5e5;font:600 .96rem Space,sans-serif;padding:.5rem 1rem;box-shadow:none
+}
+body .cards .app-links a.button.button-download::after{content:"→";display:inline;mask:none;background:none;width:auto;height:auto;order:1;color:var(--tone)}
+body .cards .app-links a.button.button-download:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:.24em}
+.paths img[hidden]{display:none}
+@media(max-width:720px){
+ body .mast h1{width:85vw;height:15vw;transform:none}
+ body .mast p{transform:none;max-width:29ch;font-size:1rem;margin-top:.45rem}
+}

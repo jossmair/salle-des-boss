@@ -5,7 +5,7 @@ if (catalogueLink) {
     ['pdfnorris','PDFnorris','pdfnorris-icone.png'],
     ['tbi-wan','TBI-Wan','tbi-wan-icone.webp'],
     ['mandalens','MandaLens','mandalens-icone.webp'],
-    ['gandalfabet','Gandalfabet','gandalfabet-g-cadre-3d.webp'],
+    ['gandalfabet','Gandalfabet','gandalfabet-app.png'],
     ['voxcalibur','Voxcalibur','voxcalibur-micro-descendu.webp'],
     ['keygolas','KeyGolas','keygolas-icone.webp']
   ];

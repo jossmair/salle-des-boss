@@ -223,3 +223,9 @@ for (const link of document.querySelectorAll("[data-formats]")) {
         event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
   });
 }
+
+for (const image of document.querySelectorAll('.paths img')) {
+  const hideMissing = () => { image.hidden = true; };
+  image.addEventListener('error', hideMissing, {once:true});
+  if (image.complete && !image.naturalWidth) hideMissing();
+}
