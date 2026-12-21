@@ -3,10 +3,10 @@ if (catalogueLink) {
   const root = new URL('../', document.currentScript.src);
   const items = [
     ['pdfnorris','PDFnorris','pdfnorris-icone.png'],
-    ['tbi-wan','TBI-Wan','tbi-wan-icone.webp'],
+    ['voxcalibur','Voxcalibur','voxcalibur-micro-descendu.webp'],
     ['mandalens','MandaLens','mandalens-icone.webp'],
     ['gandalfabet','Gandalfabet','gandalfabet-g-cadre-transparent.svg'],
-    ['voxcalibur','Voxcalibur','voxcalibur-micro-descendu.webp'],
+    ['tbi-wan','TBI-Wan','tbi-wan-icone.webp'],
     ['keygolas','KeyGolas','keygolas-icone.webp']
   ];
   const group = document.createElement('div');
