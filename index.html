@@ -20,19 +20,18 @@
   <script src="site.js?v=priorites" defer></script>
   <link rel="stylesheet" href="captures-ajustees.css">
   <link rel="stylesheet" href="collection.css?v=logos">
-<script src="assets/navigation.js?v=logos" defer></script>
+  <link rel="stylesheet" href="navigation-compacte.css">
+<script src="assets/navigation.js?v=compacte" defer></script>
 </head>
 <body id="haut">
   <a class="skip" href="#logiciels">Aller aux logiciels</a>
-  <header class="topbar">
+  <header class="topbar topbar-compact">
     <div class="wrap topbar-inner">
       <a class="brand" href="#haut" aria-label="La Salle des Boss, accueil"><img src="assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
-      <nav class="site-nav" aria-label="Navigation principale" data-section-nav>
-        <a href="#logiciels"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Logiciels</span></a>
-        <a href="#apercus"><span class="glyph glyph-captures" aria-hidden="true"></span><span>Aperçus</span></a>
-        <a href="#enseignants"><span class="glyph glyph-public" aria-hidden="true"></span><span>Profs et élèves</span></a>
+      <nav class="site-nav header-actions" aria-label="Navigation principale">
+        <a class="header-button header-catalogue" href="#logiciels"><span class="glyph glyph-logiciels" aria-hidden="true"></span><span>Logiciels</span></a>
+        <a href="https://github.com/jossmair" class="header-button header-github"><svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       </nav>
-      <a href="https://github.com/jossmair" class="top-link"><span class="glyph glyph-code" aria-hidden="true"></span><span>GitHub</span></a>
     </div>
   </header>
 
@@ -147,110 +146,7 @@
       </div>
     </section>
 
-    <section class="gallery-section landing-gallery" id="apercus" aria-labelledby="apercus-titre">
-      <div class="wrap detail-section">
-        <h2 id="apercus-titre">Les logiciels en action</h2>
-        <div class="carousel" data-carousel>
-          <div class="carousel-thumbs" role="group" aria-label="Choisir un logiciel à afficher" hidden>
-            <button type="button" class="carousel-thumb" aria-pressed="true" aria-controls="apercu-pdfnorris"><img src="assets/pdfnorris-icone.png" alt="" width="36" height="36" loading="lazy" decoding="async"><span>PDFnorris</span></button>
-            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-tbi-wan"><img src="assets/tbi-wan-icone.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span>TBI-Wan</span></button>
-            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-mandalens"><img src="assets/mandalens-icone.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span>MandaLens</span></button>
-            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-gandalfabet"><img src="assets/gandalfabet-g-cadre-transparent.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Gandalfabet</span></button>
-            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-voxcalibur"><img src="assets/voxcalibur-micro-descendu.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Voxcalibur</span></button>
-            <button type="button" class="carousel-thumb" aria-pressed="false" aria-controls="apercu-keygolas"><img src="assets/keygolas-icone.webp" alt="" width="36" height="36"><span>KeyGolas</span></button>
-          </div>
-          <div class="carousel-slides" id="apercus-diapos">
-            <figure class="carousel-slide" id="apercu-pdfnorris">
-              <figcaption>
-                <p class="preview-label"><img src="assets/pdfnorris-icone.png" width="64" height="64" alt="">PDFnorris</p>
-                <h3>Corriger une consigne sur la page</h3>
-                <p>Sélectionnez le bloc à modifier, remplacez le texte et vérifiez la mise en page avant d’enregistrer.</p>
-                <a class="carousel-link" href="logiciels/pdfnorris/#captures">Voir la fiche PDFnorris</a>
-              </figcaption>
-              <a class="capture gallery-capture" href="assets/pdfnorris-v127-modifier.webp" data-viewer-title="PDFnorris · Corriger une consigne sur la page" aria-label="Agrandir la capture de PDFnorris"><img src="assets/pdfnorris-v127-modifier.webp" loading="lazy" decoding="async" alt="Bloc de texte sélectionné et réglages de texte dans PDFnorris"><span>Agrandir</span></a>
-            </figure>
-            <figure class="carousel-slide" id="apercu-tbi-wan">
-              <figcaption>
-                <p class="preview-label"><img src="assets/tbi-wan-icone.webp" width="64" height="64" alt="">TBI-Wan</p>
-                <h3>Réutiliser ses Flipchart au tableau</h3>
-                <p>Ouvrez un ancien fichier de séance, contrôlez les éléments importés et reprenez le travail avec les outils du tableau.</p>
-                <a class="carousel-link" href="logiciels/tbi-wan/#captures">Voir la fiche TBI-Wan</a>
-              </figcaption>
-              <a class="capture gallery-capture" href="assets/tbi-wan-capture.webp" data-viewer-title="TBI-Wan · Réutiliser ses Flipchart au tableau" aria-label="Agrandir la capture de TBI-Wan"><img src="assets/tbi-wan-capture.webp" loading="lazy" decoding="async" alt="Règle, rapporteur, équerre et compas dans la fenêtre TBI-Wan"><span>Agrandir</span></a>
-            </figure>
-            <figure class="carousel-slide" id="apercu-mandalens">
-              <figcaption>
-                <p class="preview-label"><img src="assets/mandalens-icone.webp" width="64" height="64" alt="">MandaLens</p>
-                <h3>Comparer l’image avec l’original</h3>
-                <p>La vue partagée permet de comparer deux rendus d’une fiche manuscrite sur le même écran.</p>
-                <a class="carousel-link" href="logiciels/mandalens/#captures">Voir les huit captures de MandaLens</a>
-              </figcaption>
-              <a class="capture gallery-capture" href="assets/mandalens/comparaison.jpg" data-viewer-title="MandaLens · Comparer l’image avec l’original" aria-label="Agrandir la capture de MandaLens"><img src="assets/mandalens/comparaison.jpg" loading="lazy" decoding="async" alt="Fiche manuscrite de révision en vue partagée dans MandaLens"><span>Agrandir</span></a>
-            </figure>
-            <figure class="carousel-slide" id="apercu-gandalfabet">
-              <figcaption>
-                <p class="preview-label"><img src="assets/gandalfabet-g-cadre-transparent.svg" width="64" height="64" alt="">Gandalfabet</p>
-                <h3>Mettre ses notes au propre</h3>
-                <p>Dans une leçon, sépare le titre, la définition et l’exemple avec des encadrés adaptés.</p>
-                <a class="carousel-link" href="logiciels/gandalfabet/#captures">Voir la fiche Gandalfabet</a>
-              </figcaption>
-              <a class="capture gallery-capture" href="assets/gandalfabet-capture.webp?v=0391-original" data-viewer-title="Gandalfabet · Mettre ses notes au propre" aria-label="Agrandir la capture de Gandalfabet"><img src="assets/gandalfabet-capture.webp?v=0391-original" loading="lazy" decoding="async" alt="Leçon de mathématiques avec des encadrés dans Gandalfabet"><span>Agrandir</span></a>
-            </figure>
-            <figure class="carousel-slide" id="apercu-voxcalibur">
-              <figcaption>
-                <p class="preview-label"><img src="assets/voxcalibur-micro-descendu.webp" width="64" height="64" alt="">Voxcalibur</p>
-                <h3>Dicter une appréciation dans PRONOTE</h3>
-                <p>Placez le curseur dans le champ d’appréciation, dictez avec Voxcalibur, puis relisez le texte avant de le valider.</p>
-                <a class="carousel-link" href="logiciels/voxcalibur/#captures">Voir la fiche Voxcalibur</a>
-              </figcaption>
-              <a class="capture gallery-capture" href="assets/voxcalibur-1.4.0-pret.webp" data-viewer-title="Voxcalibur · Fenêtre principale" aria-label="Agrandir la capture de Voxcalibur"><img src="assets/voxcalibur-1.4.0-pret.webp" loading="lazy" decoding="async" alt="Fenêtre des réglages de la dictée vocale Voxcalibur"><span>Agrandir</span></a>
-            </figure>
-            <figure class="carousel-slide" id="apercu-keygolas">
-              <figcaption><p class="preview-label"><img src="assets/keygolas-icone.webp" width="64" height="64" alt="">KeyGolas</p><h3>Réattribuer une touche</h3><p>Associez F6 à la commande Copier ou F8 à un double-clic.</p><a class="carousel-link" href="logiciels/keygolas/#captures">Voir la fiche KeyGolas</a></figcaption>
-              <a class="capture gallery-capture" data-viewer-title="KeyGolas · Mes touches" href="assets/keygolas-1.3.11-interface.webp"><img src="assets/keygolas-1.3.11-interface.webp" alt="Interface de KeyGolas avec deux touches réattribuées"><span>Agrandir</span></a>
-            </figure>
-          </div>
-          <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-prev" aria-controls="apercus-diapos">Précédente</button>
-            <p class="carousel-status" aria-live="polite" aria-atomic="true"></p>
-            <button type="button" class="carousel-next" aria-controls="apercus-diapos">Suivante</button>
-            <button type="button" class="carousel-play" aria-pressed="false" aria-controls="apercus-diapos">Défilement automatique</button>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="enseignants" class="classroom" aria-labelledby="titre-enseignants">
-      <div class="wrap">
-        <h2 id="titre-enseignants">Pour les profs et les élèves</h2>
-        <div class="paths">
-          <article>
-            <img src="assets/usage-profs.webp" width="1520" height="423" loading="lazy" alt="Un visualiseur éclaire une feuille sur un bureau de classe">
-            <h3>Côté profs</h3>
-            <a href="logiciels/pdfnorris/#en-classe">Adapter une fiche PDF <small>PDFnorris</small></a>
-            <a href="logiciels/tbi-wan/#en-classe">Animer une séance au tableau <small>TBI-Wan</small></a>
-            <a href="logiciels/mandalens/#en-classe">Projeter une copie <small>MandaLens</small></a>
-            <a href="logiciels/voxcalibur/#en-classe">Dicter dans PRONOTE <small>Voxcalibur</small></a>
-          </article>
-          <article>
-            <img src="assets/usage-eleves.webp" width="1520" height="429" loading="lazy" alt="Un cahier ouvert et une tablette sur une table de travail">
-            <h3>Côté élèves</h3>
-            <a href="logiciels/gandalfabet/#en-classe">Organiser mes notes <small>Gandalfabet</small></a>
-            <a href="logiciels/voxcalibur/#brouillon">Dicter un brouillon <small>Voxcalibur</small></a>
-            <a href="logiciels/keygolas/#fonctions">Adapter mon clavier <small>KeyGolas</small></a>
-            <a href="logiciels/pdfnorris/#captures">Annoter un document <small>PDFnorris</small></a>
-          </article>
-        </div>
-        <nav class="class-links" aria-label="Liens enseignants">
-          <h3>Liens enseignants</h3>
-          <ul>
-            <li><a href="https://edubase.eduscol.education.fr/"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Édubase</span></a></li>
-            <li><a href="https://apps.education.fr/"><span class="glyph glyph-public" aria-hidden="true"></span><span>Apps Éducation</span></a></li>
-            <li><a href="https://github.com/jossmair/salle-des-boss/issues/new"><span class="glyph glyph-code" aria-hidden="true"></span><span>Partager un retour de classe</span></a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
   </main>
 
   <footer>
