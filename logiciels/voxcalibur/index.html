@@ -41,6 +41,14 @@
     body[data-film="voxcalibur"] main.vox :is(.product-hero, .download-section)::before { content: none; }
     body[data-film="voxcalibur"] .product-hero { padding-top: clamp(1.35rem, 3vw, 2.8rem); }
     body[data-film="voxcalibur"] .product-hero .product-hero-inner { padding-top: .45rem; align-items: start; }
+    body[data-film="voxcalibur"] .product-hero .product-preview {
+      justify-self: center;
+      width: min(82%, 31rem);
+      margin-inline: auto;
+    }
+    @media (max-width: 720px) {
+      body[data-film="voxcalibur"] .product-hero .product-preview { width: min(86%, 25rem); }
+    }
     body[data-film="voxcalibur"] main.vox .vox-hero-brand {
       display: grid; justify-items: center; gap: .35rem;
       margin-bottom: clamp(.65rem, 1.6vw, 1rem); text-align: center;
