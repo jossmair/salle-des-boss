@@ -1,0 +1,7 @@
+/* On recolore les reflets chauds sans retoucher les dessins d’origine. */
+img[src$="/icones-dorees/pdfnorris.webp"] { filter: url("assets/icones-dorees/teintes.svg#pdfnorris"); }
+img[src$="/icones-dorees/voxcalibur.webp"] { filter: url("assets/icones-dorees/teintes.svg#voxcalibur"); }
+img[src$="/icones-dorees/mandalens.webp"] { filter: url("assets/icones-dorees/teintes.svg#mandalens"); }
+img[src$="/icones-dorees/gandalfabet.webp"] { filter: url("assets/icones-dorees/teintes.svg#gandalfabet"); }
+img[src$="/icones-dorees/tbi-wan.webp"] { filter: url("assets/icones-dorees/teintes.svg#tbi-wan"); }
+img[src$="/icones-dorees/keygolas.webp"] { filter: url("assets/icones-dorees/teintes.svg#keygolas"); }

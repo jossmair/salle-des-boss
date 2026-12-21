@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="pdfnorris" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.45 .16 -2.61 0 -.19" result="warm"/>
+    <feComponentTransfer in="warm" result="mask"><feFuncA type="linear" slope=".88"/></feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0.47120 0.89680 0.15200 0.00000 0.00000 0.14570 0.27730 0.04700 0.00000 0.00000 0.12090 0.23010 0.03900 0.00000 0.00000 0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="mask" operator="in" result="warmTint"/>
+    <feComposite in="warmTint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+  <filter id="voxcalibur" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.45 .16 -2.61 0 -.19" result="warm"/>
+    <feComponentTransfer in="warm" result="mask"><feFuncA type="linear" slope=".88"/></feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0.12400 0.23600 0.04000 0.00000 0.00000 0.40300 0.76700 0.13000 0.00000 0.00000 0.35650 0.67850 0.11500 0.00000 0.00000 0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="mask" operator="in" result="warmTint"/>
+    <feComposite in="warmTint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+  <filter id="mandalens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.45 .16 -2.61 0 -.19" result="warm"/>
+    <feComponentTransfer in="warm" result="mask"><feFuncA type="linear" slope=".88"/></feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0.45880 0.87320 0.14800 0.00000 0.00000 0.27280 0.51920 0.08800 0.00000 0.00000 0.11160 0.21240 0.03600 0.00000 0.00000 0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="mask" operator="in" result="warmTint"/>
+    <feComposite in="warmTint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+  <filter id="gandalfabet" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.45 .16 -2.61 0 -.19" result="warm"/>
+    <feComponentTransfer in="warm" result="mask"><feFuncA type="linear" slope=".88"/></feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0.34720 0.66080 0.11200 0.00000 0.00000 0.20150 0.38350 0.06500 0.00000 0.00000 0.45880 0.87320 0.14800 0.00000 0.00000 0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="mask" operator="in" result="warmTint"/>
+    <feComposite in="warmTint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+  <filter id="tbi-wan" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.45 .16 -2.61 0 -.19" result="warm"/>
+    <feComponentTransfer in="warm" result="mask"><feFuncA type="linear" slope=".88"/></feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0.15190 0.28910 0.04900 0.00000 0.00000 0.35030 0.66670 0.11300 0.00000 0.00000 0.48360 0.92040 0.15600 0.00000 0.00000 0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="mask" operator="in" result="warmTint"/>
+    <feComposite in="warmTint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+  <filter id="keygolas" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.45 .16 -2.61 0 -.19" result="warm"/>
+    <feComponentTransfer in="warm" result="mask"><feFuncA type="linear" slope=".88"/></feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0.30690 0.58410 0.09900 0.00000 0.00000 0.40610 0.77290 0.13100 0.00000 0.00000 0.12400 0.23600 0.04000 0.00000 0.00000 0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="mask" operator="in" result="warmTint"/>
+    <feComposite in="warmTint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</svg>
