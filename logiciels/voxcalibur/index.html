@@ -26,18 +26,13 @@
     body[data-film="voxcalibur"]::before {
       content: ""; position: fixed;
       /* Same 3.25rem row and 1px separator as the compact header. */
-      --vox-scene-width: 100vw;
-      --vox-scene-height: calc(var(--vox-scene-width) / 3);
       inset: calc(3.25rem + 1px) 0 auto;
-      height: var(--vox-scene-height);
+      height: clamp(12rem, 32vw, 36rem);
       z-index: -1; pointer-events: none;
-      /* Show only the middle panel, sized by width rather than viewport height. */
+      /* Keep the original hero framing and fade, without tying it to scroll. */
       background:
-        linear-gradient(180deg, #0815244f 0%, #08152458 34%, #0815249e 66%, #081524 100%),
-        url("../../assets/legendes.png") center calc(0px - var(--vox-scene-height)) / var(--vox-scene-width) auto no-repeat;
-    }
-    @media (max-width: 720px) {
-      body[data-film="voxcalibur"]::before { --vox-scene-width: 145vw; }
+        linear-gradient(transparent 46%, #081524 100%),
+        var(--scene) center var(--row) / max(100%, 36.5rem) 302% no-repeat;
     }
     body[data-film="voxcalibur"] main.vox,
     body[data-film="voxcalibur"] main.vox :is(.product-hero, .download-section, .gallery-section) {
