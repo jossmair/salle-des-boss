@@ -23,17 +23,10 @@
   <link rel="stylesheet" href="navigation-compacte.css?v=hauteur-reduite">
 <script src="assets/navigation.js?v=compacte" defer></script>
   <style>
-    /* Keep the title and its line on one left-hand axis. */
-    body .mast { align-items: flex-start; }
+    /* Shared centreline for the wordmark and its caption. */
+    body .mast { align-items: center; }
     body .mast h1, body .mast p { transform: none; }
-    body .mast p { text-align: left; }
-    @media (min-width: 721px) {
-      body .mast { padding-inline-start: clamp(2.5rem, 11vw, 13rem); }
-      body .mast h1 { width: min(39vw, 42rem); }
-    }
-    @media (max-width: 720px) {
-      body .mast h1 { width: min(100%, 85vw); }
-    }
+    body .mast p { text-align: center; }
     #logiciels .section-head { display: grid; justify-items: center; justify-content: center; gap: .38rem; margin-bottom: 1.15rem; }
     #logiciels .section-head .platform-windows {
       display: flex;
