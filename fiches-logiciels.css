@@ -16,6 +16,7 @@ var(--fiche-scene) center var(--row) / max(100%, 36.5rem) 302% no-repeat;
 body.fiche-harmonisee[data-film] main.product,
 body.fiche-harmonisee[data-film] main.product :is(.product-hero, .download-section, .gallery-section) {
 background: transparent;
+border-block-width: 0;
 }
 body.fiche-harmonisee[data-film] main.product :is(.product-hero, .download-section)::before { content: none; }
 body.fiche-harmonisee[data-film] .product-hero { padding-top: clamp(1.35rem, 3vw, 2.8rem); }
