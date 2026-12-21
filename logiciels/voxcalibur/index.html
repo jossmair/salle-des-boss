@@ -26,13 +26,18 @@
     body[data-film="voxcalibur"]::before {
       content: ""; position: fixed;
       /* Same 3.25rem row and 1px separator as the compact header. */
-      inset: calc(3.25rem + 1px) 0 auto; height: 100vh; height: 100dvh;
+      --vox-scene-width: 100vw;
+      --vox-scene-height: calc(var(--vox-scene-width) / 3);
+      inset: calc(3.25rem + 1px) 0 auto;
+      height: var(--vox-scene-height);
       z-index: -1; pointer-events: none;
-      /* The middle third of the original artwork is Voxcalibur's scene. */
+      /* Show only the middle panel, sized by width rather than viewport height. */
       background:
-        linear-gradient(180deg, #08152465, #081524bb 57%, #081524e4),
-        url("../../assets/legendes.png") center 50% / max(100vw, 303vh) auto no-repeat;
-      background-size: cover, max(100vw, 303dvh) auto;
+        linear-gradient(180deg, #0815244f 0%, #08152458 34%, #0815249e 66%, #081524 100%),
+        url("../../assets/legendes.png") center calc(0px - var(--vox-scene-height)) / var(--vox-scene-width) auto no-repeat;
+    }
+    @media (max-width: 720px) {
+      body[data-film="voxcalibur"]::before { --vox-scene-width: 145vw; }
     }
     body[data-film="voxcalibur"] main.vox,
     body[data-film="voxcalibur"] main.vox :is(.product-hero, .download-section, .gallery-section) {
