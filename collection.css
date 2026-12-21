@@ -359,7 +359,7 @@ body .cards .app-links a.get-app:not(.button):after{display:none}
 body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible){filter:brightness(1.17) drop-shadow(0 0 5px color-mix(in srgb,var(--tone) 35%,transparent))}
 @media(max-width:1190px) and (min-width:1021px),(max-width:780px) and (min-width:721px),(max-width:390px){
  body .cards .app-links{grid-template-columns:1fr;justify-items:center}
- body .cards .app-links a.get-app:not(.button){width:min(100%,16rem);min-height:3.3rem;font-size:1rem}
+ body .cards .app-links a.get-app:not(.button),body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible,:active){width:min(100%,16rem);min-height:3.3rem;font-size:1rem}
 }
 
 /* Navigation commune */
@@ -570,13 +570,9 @@ body .stable{display:flex;align-items:center;gap:.45rem;color:#82efbb;font:650 .
 .stable:before{content:"";width:.48rem;height:.48rem;background:currentColor;border-radius:50%}
 .cards .app-name div{display:flex;flex-direction:column}
 .cards .app-name .stable{order:1}
-body .cards .app-links{display:flex;align-items:center;flex-direction:column;gap:.2rem}
-body .cards .app-links a.get-app:not(.button),body .cards .app-links a.get-app:not(.button):is(:hover,:focus-visible,:active){width:min(100%,17rem);min-height:3.85rem;font-size:1.08rem;padding-left:var(--text-offset,13%)}
-body .cards .app-links a.button.button-download:is(:link,:visited,:hover,:active,:focus-visible){
- width:auto;min-height:2.65rem;display:inline-flex;gap:.5rem;background:none;filter:none;color:#c5d5e5;font:600 .96rem Space,sans-serif;padding:.5rem 1rem;box-shadow:none
+@media(min-width:1191px),(min-width:781px) and (max-width:1020px),(min-width:391px) and (max-width:720px){
+ body .cards .app-links{grid-template-columns:1fr 1.12fr}
 }
-body .cards .app-links a.button.button-download::after{content:"→";display:inline;mask:none;background:none;width:auto;height:auto;order:1;color:var(--tone)}
-body .cards .app-links a.button.button-download:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:.24em}
 .paths img[hidden]{display:none}
 @media(max-width:720px){
  body .mast h1{width:85vw;height:15vw;transform:none}
