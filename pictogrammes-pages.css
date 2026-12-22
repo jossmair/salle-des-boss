@@ -62,3 +62,176 @@ body[data-film] main.product .features > div:hover .feature-picto {
   border-color: currentColor;
   box-shadow: inset 0 0 0 2px #07152495,0 2px 10px color-mix(in srgb,currentColor 20%,transparent);
 }
+
+/* Un titre sur deux lignes ne descend plus son pictogramme.
+   Sur les grilles multi-colonnes, la sous-grille synchronise aussi les paragraphes. */
+body[data-film] main.product .features > div h3 { align-items: flex-start; }
+body[data-film] main.product .features > div h3 > span {
+  padding-top: max(0px,calc((2.3rem - 1.22em)/2));
+  min-width: 0;
+}
+body[data-film] main.product .features .feature-picto { align-self: flex-start; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    body[data-film] main.product .features > div {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+      row-gap: .58rem;
+      align-items: start;
+    }
+    body[data-film] main.product .features > div > h3 { margin: 0; align-self: start; }
+    body[data-film] main.product .features > div > p { margin: 0; align-self: start; }
+  }
+}
+
+/* Téléchargements : trois modes d'accès identifiables d'un coup d'œil. */
+body[data-film] main.product .download-section .detail-title .glyph-telechargement {
+  background: url("assets/glyphe-download.svg") center / contain no-repeat;
+}
+body[data-film] main.product :is(.fiche-download-option,.vox-download-option) {
+  grid-template-rows: auto 1fr auto;
+  gap: .75rem;
+  padding: 1.1rem 1.15rem;
+  border-color: color-mix(in srgb,var(--action-tone,var(--tone)) 22%,#23394b);
+}
+body[data-film] main.product :is(.fiche-download-option,.vox-download-option).is-store {
+  background: linear-gradient(140deg,color-mix(in srgb,var(--action-tone,var(--tone)) 14%,#102637),#101f30f5 75%);
+  border-color: color-mix(in srgb,var(--action-tone,var(--tone)) 64%,#263849);
+}
+body[data-film] main.product :is(.fiche-download-option,.vox-download-option):is(:hover,:focus-visible) {
+  border-color: var(--action-tone,var(--tone));
+}
+body[data-film] main.product .download-card-heading {
+  display: grid; grid-template-columns: 2.85rem minmax(0,1fr);
+  align-items: start; gap: .75rem;
+}
+body[data-film] main.product .download-card-title {
+  display: grid; gap: .24rem; min-width: 0;
+}
+body[data-film] main.product .download-card-title small {
+  color: #b7c8d7; font-weight: 500; line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+body[data-film] main.product .is-store .download-card-title small {
+  color: var(--action-tone,var(--tone)); font-weight: 700;
+}
+body[data-film] main.product .download-card-title h3 {
+  overflow-wrap: normal; min-width:0;
+}
+body[data-film] main.product .download-picto {
+  display: block; flex: none; width: 2.85rem; height: 2.85rem;
+  padding: .52rem;
+  box-sizing: border-box;
+  color: var(--action-tone,var(--tone));
+  background: linear-gradient(145deg,color-mix(in srgb,currentColor 16%,#132638),#081524 85%);
+  border: 1px solid color-mix(in srgb,currentColor 50%,#263849);
+  border-radius: .75rem;
+  box-shadow: inset 0 0 0 2px #07152495,0 3px 8px #0005;
+  fill:none; stroke:currentColor; stroke-width:1.75;
+}
+body[data-film] main.product :is(.fiche-download-option,.vox-download-option) > p { align-self: start; }
+body[data-film] main.product :is(.fiche-download-action,.vox-download-action) {
+  display: flex; align-items: center; justify-content: space-between; gap: .45rem;
+  color: var(--action-tone,var(--tone)); border-top: 1px solid #ffffff20;
+  padding-top: .65rem;
+  margin-top: .1rem;
+}
+body[data-film] main.product :is(.fiche-download-action,.vox-download-action) > span {
+  font-size: 1.1rem; line-height: 1; flex: none;
+}
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) summary .first-run-picto {
+  display: inline-block; vertical-align: middle;
+  width: 1.28rem; height: 1.28rem; margin: -.1rem .42rem 0 0;
+  color: var(--action-tone,var(--tone));
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+}
+@media (max-width: 720px) {
+  body[data-film] main.product :is(.fiche-download-option,.vox-download-option) {
+    padding: .85rem 1rem; gap: .6rem;
+  }
+}
+body[data-film] main.product :is(.fiche-download-action,.vox-download-action) .download-arrow {
+  width: 1.05rem; height: 1.05rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+}
+
+/* Cas pratiques : un seul panneau, une entrée claire par public, et des étapes compactes. */
+body[data-film] main.product .scenario {
+  --practice-color: var(--action-tone,var(--tone));
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.45fr);
+  align-items: start; gap: 1.25rem 1.65rem;
+  padding: clamp(1rem,2.1vw,1.65rem);
+  margin-top: .85rem;
+  border: 1px solid color-mix(in srgb,var(--practice-color) 20%,#2d4253);
+  border-radius: 1.1rem;
+  background: linear-gradient(122deg,color-mix(in srgb,var(--practice-color) 8%,#102334),#0b1726 76%);
+}
+body[data-film] main.product .scenario > .scenario-copy {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-inline-end: 1px solid color-mix(in srgb,var(--practice-color) 24%,#233849);
+  box-shadow: none;
+  padding: .1rem 1.25rem .25rem 0;
+}
+body[data-film] main.product .scenario .scenario-role {
+  display: flex; align-items: center; gap: .55rem;
+  color: var(--practice-color);
+  font-family: var(--heading);
+  font-size: .86rem; font-weight: 690; letter-spacing: .075em;
+  text-transform: uppercase; margin-bottom: .65rem;
+}
+body[data-film] main.product .scenario .scenario-picto {
+  display: block; flex: 0 0 2.15rem; width: 2.15rem; height: 2.15rem;
+  border: 1px solid color-mix(in srgb,currentColor 48%,#263849);
+  padding: .37rem; border-radius: .62rem;
+  background: linear-gradient(145deg,color-mix(in srgb,currentColor 16%,#132638),#081524 85%);
+  color: var(--practice-color); fill:none; stroke:currentColor; stroke-width:1.75;
+}
+body[data-film] main.product .scenario h3 {
+  font-size: clamp(1.18rem,2vw,1.65rem);
+  line-height: 1.22;
+  margin-bottom: .55rem;
+}
+body[data-film] main.product .scenario p { line-height: 1.55; }
+body[data-film] main.product .scenario ol {
+  list-style: none;
+  display: grid; align-content: start; align-items: start;
+  gap: .65rem; margin: 0; padding: 0;
+  counter-reset: practice-step;
+}
+body[data-film] main.product .scenario ol > li {
+  position: relative; display: grid;
+  grid-template-columns: 1.8rem minmax(0,1fr);
+  align-items: start; gap: .6rem;
+  padding: 0; margin: 0;
+  line-height: 1.5;
+}
+body[data-film] main.product .scenario ol > li::before {
+  counter-increment: practice-step; content: counter(practice-step);
+  display: grid; place-items: center;
+  width: 1.65rem; height: 1.65rem;
+  color: var(--practice-color);
+  font: 680 .91rem/1 var(--heading);
+  border: 1px solid color-mix(in srgb,var(--practice-color) 54%,#263849);
+  border-radius: 50%;
+  background: color-mix(in srgb,var(--practice-color) 11%,#0b1726);
+}
+@media (max-width: 800px) {
+  body[data-film] main.product .scenario {
+    grid-template-columns: minmax(0,1fr);
+    gap: .95rem;
+  }
+  body[data-film] main.product .scenario > .scenario-copy {
+    padding: 0 0 .85rem;
+    border-inline-end: 0;
+    border-bottom: 1px solid color-mix(in srgb,var(--practice-color) 24%,#233849);
+  }
+}
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) {
+  max-width: none; width: 100%;
+  border-color: color-mix(in srgb,var(--action-tone,var(--tone)) 22%,#263849);
+}
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) :is(p,ol) { max-width: 76ch; }
