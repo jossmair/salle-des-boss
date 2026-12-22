@@ -56,7 +56,8 @@ html:has(.capture-viewer[open]) { overflow: hidden; }
 .cv-button:focus-visible, .cv-stage:focus-visible { outline: 2px solid #ffd08a; outline-offset: -2px; }
 .cv-button:disabled { opacity: .4; cursor: default; }
 @media (hover: hover) {
-  .cv-button:hover:not(:disabled) { background: #24354b; border-color: #506782; }
+  /* Ne pas réinitialiser l’image des médaillons avec le raccourci background. */
+  .cv-actions .cv-button:hover:not(:disabled) { background-color: #24354b; border-color: #506782; }
 }
 
 .cv-stage {
