@@ -1,0 +1,25 @@
+/* Trois états éditoriaux lisibles, sans modifier la disponibilité des logiciels. */
+body .release-status {
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  color:#82efbb;
+  font-family:var(--heading,system-ui);
+  font-size:.9rem;
+  font-weight:650;
+  line-height:1.25;
+  margin-top:.3rem;
+}
+.release-status::before {
+  content:"";
+  display:block;
+  flex:0 0 .48rem;
+  inline-size:.48rem;
+  block-size:.48rem;
+  border-radius:50%;
+  background:currentColor;
+}
+body .release-status[data-status="finition"] { color:#ffd286; }
+body .release-status[data-status="developpement"] { color:#9cc8ff; }
+body .cards .app-name .release-status { order:1; }
+body .product-heading > .release-status { display:inline-flex; margin:0 0 .6rem; }
