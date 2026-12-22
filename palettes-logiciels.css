@@ -82,3 +82,6 @@ body .cards .card[id]:not(#mandalens) .app-links > a:is(.button-download,.get-ap
 body.fiche-harmonisee[data-film="keygolas"] main.product .fiche-hero-brand .film-title {
   filter: drop-shadow(0 3px 4px #000e) drop-shadow(0 5px 16px #020d16d9);
 }
+
+/* KeyGolas conserve également son décor forestier dans ses couleurs d'origine. */
+body.fiche-harmonisee[data-film="keygolas"]::before { filter: none; }
