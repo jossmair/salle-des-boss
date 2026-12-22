@@ -1,0 +1,70 @@
+/* Une signature discrète qui reprend la marque, le projet pédagogique et les deux liens utiles. */
+body footer.boss-footer {
+  border: 0;
+  background: linear-gradient(180deg,#081524,#030e19);
+  color: #dce5ee;
+}
+body footer.boss-footer .footer {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  align-items: center; gap: 1.1rem 1.5rem;
+  padding-block: 1.05rem 1.2rem;
+  min-height: 0;
+}
+body footer.boss-footer .footer-identity {
+  min-width: 0;
+  display: grid; grid-template-columns: minmax(0,13rem) minmax(0,1fr);
+  align-items: center; gap: .75rem 1.3rem;
+}
+body footer.boss-footer .footer-identity .brand {
+  display: flex; width: 100%; max-width: 13rem;
+  align-items: center; text-decoration: none;
+}
+body footer.boss-footer .footer-identity .brand img {
+  flex: none; width: 100%; height: auto; margin: 0;
+  aspect-ratio: 2172 / 270; object-fit: cover; object-position: center;
+}
+body footer.boss-footer .footer-note {
+  display: grid; gap: .2rem;
+  min-width: 0; padding-left: 1.3rem;
+  border-left: 1px solid #53647455;
+}
+body footer.boss-footer .footer-note strong {
+  font: 650 .95rem/1.35 var(--lecture,system-ui),sans-serif;
+  color: #edf4fa;
+}
+body footer.boss-footer .footer-note small {
+  color: #b6c8d6;
+  font: 500 .81rem/1.35 var(--lecture,system-ui),sans-serif;
+}
+body footer.boss-footer .footer-links {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: .65rem 1.35rem;
+}
+body footer.boss-footer .footer-links a {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 2.5rem;
+  color: #cbd9e5;
+  font: 600 .87rem/1.25 var(--lecture,system-ui),sans-serif;
+  white-space: nowrap; text-decoration: none;
+}
+body footer.boss-footer .footer-links svg {
+  color: var(--action-tone,#e9bc75);
+  width: 1rem; height: 1rem; flex: none;
+  fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round;
+}
+body footer.boss-footer .footer-links a:is(:hover,:focus-visible) {
+  color: #fff; text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--action-tone,#e9bc75);
+}
+@media (max-width: 930px) {
+  body footer.boss-footer .footer { grid-template-columns: minmax(0,1fr); justify-items: center; gap: .65rem; }
+  body footer.boss-footer .footer-identity { justify-content: center; }
+  body footer.boss-footer .footer-links { justify-content: center; }
+}
+@media (max-width: 560px) {
+  body footer.boss-footer .footer { padding-block: 1rem .75rem; }
+  body footer.boss-footer .footer-identity { grid-template-columns: minmax(0,1fr); justify-items: center; gap: .55rem; }
+  body footer.boss-footer .footer-identity .brand { max-width: min(60vw,12rem); }
+  body footer.boss-footer .footer-note { padding-left: 0; border: 0; text-align: center; }
+  body footer.boss-footer .footer-note small { font-size: .79rem; }
+}

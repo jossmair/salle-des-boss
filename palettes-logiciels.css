@@ -1,0 +1,79 @@
+/* Identités chromatiques : la couleur des cadres et des commandes suit le décor.
+   MandaLens conserve son illustration et son traitement turquoise spécifiques. */
+body[data-film="pdfnorris"], body .cards #pdfnorris {
+  --tone:#ff963b; --action-tone:#ff963b;
+  --art-filter:url("assets/palettes-fiches.svg#orange");
+}
+body[data-film="voxcalibur"], body .cards #voxcalibur {
+  --tone:#e8bb67; --action-tone:#e8bb67;
+  --art-filter:url("assets/palettes-fiches.svg#or");
+}
+body[data-film="gandalfabet"], body .cards #gandalfabet {
+  --tone:#c4a0f1; --action-tone:#c4a0f1;
+  --art-filter:url("assets/palettes-fiches.svg#violet");
+}
+body[data-film="tbi-wan"], body .cards #tbi-wan {
+  --tone:#65ccff; --action-tone:#65ccff;
+  --art-filter:url("assets/palettes-fiches.svg#bleu");
+}
+body[data-film="keygolas"], body .cards #keygolas {
+  --tone:#a4d77c; --action-tone:#a4d77c;
+  --art-filter:url("assets/palettes-fiches.svg#vert");
+}
+/* Garder les décors authentiques de la collection, leurs cadrages exacts et le fondu,
+   mais séparer le fondu de la correction chromatique pour qu'il reste bleu nuit. */
+body.fiche-harmonisee[data-film]:not([data-film="mandalens"])::before,
+body[data-film="voxcalibur"]::before {
+  background: var(--scene) center var(--row) / max(100%,36.5rem) 302% no-repeat;
+  filter: var(--art-filter);
+}
+body[data-film]:not([data-film="mandalens"])::after {
+  content: "";
+  position: fixed;
+  inset: calc(3.25rem + 1px) 0 auto;
+  height: clamp(12rem,32vw,36rem);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,#08152429 0%,#0815245c 46%,#081524 100%);
+}
+body[data-film]:not([data-film="mandalens"]) main.product :is(.fiche-hero-brand,.vox-hero-brand) .film-title {
+  filter: var(--art-filter) brightness(1.1) drop-shadow(0 3px 4px #000e) drop-shadow(0 5px 16px #020d16d9);
+}
+body[data-film]:not([data-film="mandalens"]) main.product :is(.fiche-purpose,.vox-purpose) { color: var(--tone); }
+body[data-film]:not([data-film="mandalens"]) main.product .detail-title .glyph,
+body[data-film]:not([data-film="mandalens"]) main.product .help-docs .glyph,
+body[data-film]:not([data-film="mandalens"]) main.product :is(.fiche-hero-actions,.vox-hero-actions) > a.button:is(.button-lime,.button-outline)::before {
+  filter: var(--art-filter) drop-shadow(0 2px 3px #0009);
+}
+body[data-film]:not([data-film="mandalens"]) main.product .product-preview {
+  border-color: color-mix(in srgb,var(--tone) 42%,transparent);
+  box-shadow: 0 8px 30px #030e1b99,0 0 22px color-mix(in srgb,var(--tone) 14%,transparent);
+}
+/* La galerie reprend elle aussi l'accent, sans aucun filtre appliqué aux captures. */
+body[data-film]:not([data-film="mandalens"]) main.product .gallery-section .carousel {
+  border-color: color-mix(in srgb,var(--tone) 25%,#263849);
+  background: linear-gradient(145deg,color-mix(in srgb,var(--tone) 9%,#102334),#0b1726);
+}
+body[data-film]:not([data-film="mandalens"]) main.product .gallery-section .carousel-thumb[aria-pressed=true] {
+  color: color-mix(in srgb,var(--tone) 72%,white);
+  background: color-mix(in srgb,var(--tone) 13%,#0e2031);
+  border-color: var(--tone); box-shadow: inset 0 0 0 1px var(--tone);
+}
+body[data-film]:not([data-film="mandalens"]) main.product .gallery-section .carousel-status {
+  color: color-mix(in srgb,var(--tone) 78%,white);
+}
+body[data-film]:not([data-film="mandalens"]) .gallery-steps .current {
+  background: var(--tone); box-shadow: 0 0 9px color-mix(in srgb,var(--tone) 45%,transparent);
+}
+body[data-film]:not([data-film="mandalens"]) main .gallery-section .carousel-controls button[class],
+body[data-film]:not([data-film="mandalens"]) .cv-navigation .cv-button {
+  filter: var(--art-filter) drop-shadow(0 3px 4px #0007);
+}
+body[data-film]:not([data-film="mandalens"]) main .gallery-section .carousel-controls button[class]:hover,
+body[data-film]:not([data-film="mandalens"]) .cv-navigation .cv-button:hover:not(:disabled) {
+  filter: var(--art-filter) brightness(1.18) drop-shadow(0 0 6px color-mix(in srgb,var(--tone) 38%,transparent));
+}
+/* Même couleur pour l'icône du bouton dans la carte de départ, même fond et contour. */
+body .cards .card[id]:not(#mandalens) .app-links > a:is(.button-download,.get-app)::before {
+  filter: var(--art-filter) drop-shadow(0 1px 2px #0009);
+}

@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="../../boutons-fiches.css?v=pictos-harmonises">
   <link rel="stylesheet" href="../../typographie.css?v=oxanium-atkinson">
   <link rel="stylesheet" href="../../pictogrammes-pages.css?v=usages-et-telechargements">
+  <link rel="stylesheet" href="../../palettes-logiciels.css?v=accords">
+  <link rel="stylesheet" href="../../pied-de-page.css?v=signature">
 </head>
 <body class="fiche-harmonisee" data-film="pdfnorris" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -175,11 +177,19 @@
     </aside>
   </main>
 
-  <footer>
+  <footer class="boss-footer">
     <div class="wrap footer">
-      <a class="brand" href="../../"><img src="../../assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
-      <a href="../../#logiciels">Tous les logiciels</a>
-      <a href="#haut">Haut de page</a>
+      <div class="footer-identity">
+        <a class="brand" href="../../" aria-label="La Salle des Boss, accueil"><img src="../../assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
+        <div class="footer-note">
+          <strong>Conçus par un enseignant de collège.</strong>
+          <small>Gratuits, sans abonnement et utilisables hors ligne.</small>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Pied de page">
+        <a href="../../#logiciels"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tous les logiciels</a>
+        <a href="#haut"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>Haut de page</a>
+      </nav>
     </div>
   </footer>
 

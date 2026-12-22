@@ -95,6 +95,8 @@
   <link rel="stylesheet" href="typographie.css?v=oxanium-atkinson">
   <link rel="stylesheet" href="boutons-accueil.css?v=mandalens-turquoise">
   <link rel="stylesheet" href="pictogrammes-pages.css?v=usages-et-telechargements">
+  <link rel="stylesheet" href="palettes-logiciels.css?v=accords">
+  <link rel="stylesheet" href="pied-de-page.css?v=signature">
 </head>
 <body id="haut">
   <a class="skip" href="#logiciels">Aller aux logiciels</a>
@@ -222,12 +224,19 @@
 
   </main>
 
-  <footer>
+  <footer class="boss-footer">
     <div class="wrap footer">
-      <a class="brand" href="#haut"><img src="assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
-      <small>Conçus par un enseignant de collège. Gratuits, sans abonnement et utilisables hors ligne.</small>
-      <a href="https://github.com/jossmair/salle-des-boss">Code du site</a>
-      <a href="#haut">Haut de page</a>
+      <div class="footer-identity">
+        <a class="brand" href="#haut" aria-label="La Salle des Boss, accueil"><img src="assets/bandeau-rouge.png" alt="La Salle des Boss" width="2172" height="724"></a>
+        <div class="footer-note">
+          <strong>Conçus par un enseignant de collège.</strong>
+          <small>Gratuits, sans abonnement et utilisables hors ligne.</small>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Pied de page">
+        <a href="https://github.com/jossmair/salle-des-boss"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>Code du site</a>
+        <a href="#haut"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>Haut de page</a>
+      </nav>
     </div>
   </footer>
 
