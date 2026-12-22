@@ -44,3 +44,8 @@ body.about-page .about-contact h2 { font-size:1.48rem; color:#f7e5c4; margin:0 0
   .about-values { gap:.45rem .8rem; }
   body .mast .mast-promesse { gap:.12rem .35rem; margin-top:.3rem; }
 }
+
+/* Le décor s'évanouit vers le fond, sans bord horizontal à la fin de l'image. */
+.about-scene { background:none; }
+.about-scene::before { content:""; position:absolute; inset:0 0 auto; aspect-ratio:3/1; background:linear-gradient(90deg,#081524 0%,#081524c9 33%,#08152415 67%,transparent 100%),url("assets/a-propos-atelier.png") right top / 100% auto no-repeat; mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
+@media(max-width:850px) { .about-scene::before { aspect-ratio:auto; height:clamp(16rem,42vw,24rem); background:linear-gradient(90deg,#08152440,transparent 65%),url("assets/a-propos-atelier.png") right top / auto 100% no-repeat; mask-image:linear-gradient(to bottom,#000 0%,#000 42%,transparent 100%); } }
