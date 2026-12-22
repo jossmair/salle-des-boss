@@ -104,3 +104,57 @@ body header.topbar-compact .header-actions :is(.header-button, .software-trigger
   body header.topbar-compact .header-actions :is(.header-button, .software-trigger) { padding-inline: .06rem; }
   body header.topbar-compact .header-actions .software-trigger .glyph-logiciels { display: none; }
 }
+
+/* Le mot-symbole conserve ses proportions, mais occupe enfin sa colonne.
+   Le fichier d'origine a un large espace transparent au-dessus et dessous. */
+body header.topbar-compact .brand {
+  display: flex;
+  width: 100%;
+  justify-self: start;
+}
+body header.topbar-compact .brand img {
+  flex: none;
+  width: min(100%, 18rem);
+  height: auto;
+  aspect-ratio: 2172 / 270;
+  object-fit: cover;
+  object-position: center;
+}
+/* Menu discret : vraie icône de catalogue au lieu du sabre, texte et chevron. */
+body header.topbar-compact .header-actions :is(.header-catalogue, .software-trigger) {
+  color: #eaf0f6;
+  gap: .38rem;
+  padding-inline: .25rem;
+  letter-spacing: .01em;
+}
+body header.topbar-compact .header-actions .glyph-logiciels {
+  width: .9rem;
+  height: .9rem;
+  background: #d7b77d;
+  filter: none;
+  mask: url("assets/glyphe-catalogue-menu.svg") center / contain no-repeat;
+}
+body header.topbar-compact .header-actions .software-trigger::after {
+  border-color: #d7b77d;
+  width: .34rem;
+  height: .34rem;
+}
+body header.topbar-compact .header-actions :is(.header-catalogue, .software-trigger):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: #fff0c8;
+}
+body header.topbar-compact .header-actions :is(.header-catalogue, .software-trigger):focus-visible {
+  outline: 1px solid #e8bb67;
+  outline-offset: 1px;
+  border-radius: .25rem;
+}
+@media (max-width: 760px) {
+  body header.topbar-compact .brand img { width: min(100%, 17.5rem); }
+  body header.topbar-compact .header-actions :is(.header-catalogue, .software-trigger) {
+    font-size: .83rem;
+    gap: .32rem;
+    padding-inline: .05rem;
+  }
+}
+@media (max-width: 350px) {
+  body header.topbar-compact .header-actions :is(.header-catalogue, .software-trigger) > .glyph-logiciels { display: none; }
+}
