@@ -1,7 +1,7 @@
 /* Même famille de boutons que les fiches : cadres redimensionnables et pictogrammes autonomes. */
 body .cards #pdfnorris { --action-tone: #ff963b; }
 body .cards #voxcalibur { --action-tone: #e8bb67; }
-body .cards #mandalens { --action-tone: #53d9e3; }
+body .cards #mandalens { --tone: #53e3dc; --action-tone: #53d9e3; }
 body .cards #gandalfabet { --action-tone: #c4a0f1; }
 body .cards #tbi-wan { --action-tone: #65d8f8; }
 body .cards #keygolas { --action-tone: #a4d77c; }
