@@ -84,4 +84,4 @@ body.fiche-harmonisee[data-film="keygolas"] main.product .fiche-hero-brand .film
 }
 
 /* KeyGolas conserve également son décor forestier dans ses couleurs d'origine. */
-body.fiche-harmonisee[data-film="keygolas"]::before { filter: none; }
+body.fiche-harmonisee[data-film="keygolas"]:not([data-film="mandalens"])::before { filter: none; }
