@@ -1,0 +1,71 @@
+/* Identité de La Salle des Boss : titres de science-fiction sobres et lecture accessible.
+   Polices libres embarquées : aucun appel à un service externe. */
+@font-face {
+  font-family: "Boss Display";
+  src: url("assets/polices/oxanium.woff2") format("woff2");
+  font-style: normal; font-weight: 200 800; font-display: swap;
+}
+@font-face {
+  font-family: "Boss Lecture";
+  src: url("assets/polices/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-style: normal; font-weight: 200 800; font-display: swap;
+}
+:root:root {
+  --heading: "Boss Display", "Trebuchet MS", system-ui, sans-serif;
+  --lecture: "Boss Lecture", system-ui, sans-serif;
+  --mono: "Boss Display", system-ui, sans-serif;
+  font-family: var(--lecture);
+  line-height: 1.56;
+}
+body { font-family: var(--lecture); }
+/* Les vrais logos illustrés sont conservés : ce style concerne les titres textuels. */
+body :is(h1,h2,h3,h4), body .product-tagline,
+body .mast p, body .cards .app-name h3, body #titre-logiciels {
+  font-family: var(--heading) !important;
+  font-weight: 680;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+body .mast p { font-weight: 550; line-height: 1.35; letter-spacing: .012em; }
+body .cards .app-name h3 { font-weight: 720; letter-spacing: -.035em; }
+body #titre-logiciels { font-weight: 700; letter-spacing: .11em; }
+body main.product .detail-title h2 {
+  font-size: clamp(1.65rem, 3.15vw, 2.85rem);
+  font-weight: 690;
+  letter-spacing: -.023em;
+  line-height: 1.13;
+}
+body main.product .fiche-purpose {
+  font-weight: 680; letter-spacing: -.018em; line-height: 1.2;
+}
+body main.product .features h3,
+body main.product .fiche-download-option h3,
+body main.product .vox-download-option h3,
+body main.product .scenario h3 {
+  font-weight: 680; letter-spacing: -.016em; line-height: 1.22;
+}
+body .eyebrow, body .hero-label, body .stable {
+  font-family: var(--heading) !important;
+  font-weight: 600; letter-spacing: .035em;
+}
+/* Sur les actions et légendes, une police ouverte et nette, même à petite taille. */
+body :is(button,input,select,textarea),
+body .site-nav a, body .header-actions :is(.header-button,.software-trigger),
+body .cards .app-links a, body .cards .app-name p,
+body .product .hero-actions .button, body a.button, body a.store-link,
+body .landing-gallery .preview-label, body .landing-gallery .carousel-link,
+body .product .gallery-section .carousel-thumb span, body .gallery-section .carousel-status,
+body .paths :is(a,small), body .product-name .eyebrow, body .formats div a {
+  font-family: var(--lecture) !important;
+  letter-spacing: .005em;
+}
+body .header-actions :is(.header-button,.software-trigger) { font-weight: 700; }
+body .product .hero-actions .button, body a.store-link, body .cards .app-links a { font-weight: 700; }
+body .product-intro { line-height: 1.56; }
+body :is(.product-intro,.features p,.scenario p,.help p,.fiche-download-option p,.vox-download-option p) { letter-spacing: .005em; }
+body .product .detail-title h2 { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 520px) {
+  body main.product .detail-title h2 { font-size: clamp(1.42rem, 6.05vw, 1.85rem); }
+  body .cards .app-name h3 { font-size: clamp(1.8rem, 8vw, 2.2rem); }
+  body .mast p { font-size: clamp(.94rem,4vw,1.08rem); }
+}
