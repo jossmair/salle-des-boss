@@ -15,7 +15,7 @@ body.about-page .about-main { position:relative; isolation:isolate; display:grid
 body.about-page .about-layout { width:min(90%,77rem); align-self:center; display:grid; gap:1.55rem; }
 .about-identity { max-width:min(42rem,62%); display:grid; justify-items:start; gap:.9rem; }
 .about-kicker { display:inline-flex; align-items:center; gap:.8rem; color:#e9bc75; font:700 .88rem/1.1 var(--heading); letter-spacing:.12em; text-transform:uppercase; }
-.about-kicker svg { width:2.9rem; height:2.9rem; padding:.38rem; background:radial-gradient(circle,#e9bc752b,#122131aa); border:1px solid #e9bc7550; border-radius:.7rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.about-kicker img { width:3.45rem; height:3.45rem; flex:none; object-fit:contain; filter:drop-shadow(0 2px 6px #000b); }
 body.about-page h1 { font-size:clamp(2.85rem,5.75vw,5.5rem); color:#fff1d2; text-shadow:0 3px 20px #000b; font-weight:760; }
 .about-role { color:#e9bc75; font:650 clamp(1.03rem,2vw,1.32rem)/1.35 var(--lecture); }
 .about-copy { display:grid; gap:.7rem; max-width:39rem; color:#d5e0e9; font-size:clamp(1rem,1.4vw,1.12rem); line-height:1.62; }
@@ -40,7 +40,7 @@ body.about-page .about-contact h2 { font-size:1.48rem; color:#f7e5c4; margin:0 0
   .about-contact { padding:.9rem; gap:.7rem; grid-template-columns:2.35rem minmax(0,1fr); }
   .about-contact-icon { width:2.35rem; height:2.35rem; }
   .about-contact-icon svg { width:1.5rem; height:1.5rem; }
-  .about-kicker svg { width:2.45rem; height:2.45rem; }
+  .about-kicker img { width:2.95rem; height:2.95rem; }
   .about-values { gap:.45rem .8rem; }
   body .mast .mast-promesse { gap:.12rem .35rem; margin-top:.3rem; }
 }
@@ -49,3 +49,10 @@ body.about-page .about-contact h2 { font-size:1.48rem; color:#f7e5c4; margin:0 0
 .about-scene { background:none; }
 .about-scene::before { content:""; position:absolute; inset:0 0 auto; aspect-ratio:3/1; background:linear-gradient(90deg,#081524 0%,#081524c9 33%,#08152415 67%,transparent 100%),url("assets/a-propos-atelier.png") right top / 100% auto no-repeat; mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%); }
 @media(max-width:850px) { .about-scene::before { aspect-ratio:auto; height:clamp(16rem,42vw,24rem); background:linear-gradient(90deg,#08152440,transparent 65%),url("assets/a-propos-atelier.png") right top / auto 100% no-repeat; mask-image:linear-gradient(to bottom,#000 0%,#000 42%,transparent 100%); } }
+
+/* Le décor reste ancré au viewport juste sous le bandeau, comme sur les fiches. */
+body.about-page .about-scene { position:fixed; inset:calc(3.25rem + 1px) 0 0; }
+@media (max-width:850px) {
+  /* Le texte défile sur le décor : une ombre préserve sa lisibilité. */
+  body.about-page .about-identity { text-shadow:0 1px 5px #081524,0 1px 12px #081524; }
+}
