@@ -91,3 +91,6 @@ body.fiche-harmonisee[data-film="gandalfabet"]:not([data-film="mandalens"])::bef
 
 /* PDFnorris retrouve également son décor original. */
 body.fiche-harmonisee[data-film="pdfnorris"]:not([data-film="mandalens"])::before { filter: none; }
+
+/* TBI-Wan conserve son décor original. */
+body.fiche-harmonisee[data-film="tbi-wan"]:not([data-film="mandalens"])::before { filter: none; }
