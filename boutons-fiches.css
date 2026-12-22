@@ -69,3 +69,12 @@ body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.but
 @media (max-width: 380px) {
   body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) { grid-template-columns: 1fr; }
 }
+
+/* Fonctions et aide : même famille de pictogrammes que les usages et captures. */
+body .glyph.glyph-fonctions:not(.glyph-code) {
+  background: url("assets/glyphe-fonctionnalites.svg") center / contain no-repeat;
+}
+body .glyph.glyph-aide:not(.glyph-code),
+body .glyph.glyph-documentation:not(.glyph-code) {
+  background: url("assets/glyphe-guide.svg") center / contain no-repeat;
+}
