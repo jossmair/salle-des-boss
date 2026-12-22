@@ -1,0 +1,71 @@
+/* Des pictogrammes autonomes, sans découpe de planche ni étirement. */
+body .glyph.glyph-classe:not(.glyph-code) {
+  background: url("assets/glyphe-pratique.svg") center / contain no-repeat;
+}
+body .glyph.glyph-captures:not(.glyph-code) {
+  background: url("assets/glyphe-galerie.svg") center / contain no-repeat;
+}
+/* Chaque couleur rappelle l'identité de son application. */
+body[data-film="pdfnorris"] { --action-tone: #ff963b; }
+body[data-film="voxcalibur"] { --action-tone: #e8bb67; }
+body[data-film="mandalens"] { --action-tone: #519ae9; }
+body[data-film="gandalfabet"] { --action-tone: #c4a0f1; }
+body[data-film="tbi-wan"] { --action-tone: #65d8f8; }
+body[data-film="keygolas"] { --action-tone: #a4d77c; }
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  align-items: stretch;
+}
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button:is(.button-lime, .button-outline) {
+  --edge: color-mix(in srgb, var(--action-tone, #eac071) 60%, #b98b51);
+  --surface: color-mix(in srgb, var(--action-tone, #eac071) 16%, #071727);
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; justify-content: center;
+  gap: .45rem;
+  width: 100%; min-width: 0; min-height: 3.75rem;
+  margin: 0; padding: .65rem .6rem;
+  box-sizing: border-box;
+  background: linear-gradient(155deg, var(--surface), #071524 90%);
+  border: 1px solid var(--edge);
+  border-radius: .65rem; clip-path: none;
+  box-shadow: inset 0 0 0 2px #08111ab3, inset 0 1px 5px #fff3, 0 3px 12px #02081091;
+  color: #fff; text-shadow: 0 1px 2px #000b;
+  font: 700 clamp(.87rem, 1.35vw, 1rem)/1.22 Space, sans-serif;
+  letter-spacing: 0; text-align: center;
+  text-decoration: none; transform: none;
+  overflow-wrap: normal; word-break: normal;
+}
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button.button-outline {
+  --surface: color-mix(in srgb, var(--action-tone, #eac071) 6%, #0c1b2b);
+}
+/* Fine ornementation aux coins, indépendante du libellé et de son volume. */
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button:is(.button-lime, .button-outline)::after {
+  content: ""; pointer-events: none; position: absolute; inset: .23rem;
+  background:
+   linear-gradient(var(--edge),var(--edge)) left top/ .58rem 1px,
+   linear-gradient(var(--edge),var(--edge)) left top/ 1px .58rem,
+   linear-gradient(var(--edge),var(--edge)) right bottom/ .58rem 1px,
+   linear-gradient(var(--edge),var(--edge)) right bottom/ 1px .58rem;
+  background-repeat: no-repeat;
+  opacity: .8;
+}
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button:is(.button-lime, .button-outline)::before {
+  content: ""; display: block; flex: 0 0 1.65rem;
+  width: 1.65rem; height: 1.65rem; order: -1;
+  background: var(--action-icon) center / contain no-repeat;
+  mask: none; filter: drop-shadow(0 1px 2px #0009);
+}
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button.button-lime { --action-icon: url("assets/glyphe-download.svg"); }
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button.button-outline { --action-icon: url("assets/glyphe-galerie.svg"); }
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button:is(.button-lime, .button-outline):is(:hover, :focus-visible) {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--action-tone) 28%, #0a1a2a), #0a1a2a);
+  border-color: var(--action-tone); filter: none; transform: none;
+}
+body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) > a.button:focus-visible {
+  outline: 2px solid #fff; outline-offset: 3px;
+}
+@media (max-width: 380px) {
+  body[data-film] main.product :is(.fiche-hero-actions, .vox-hero-actions) { grid-template-columns: 1fr; }
+}
