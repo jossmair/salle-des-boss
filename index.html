@@ -60,11 +60,11 @@
       width: clamp(2.13rem, 5vw, 3rem);
       height: clamp(2.13rem, 5vw, 3rem);
       object-fit: contain;
-      transition: transform .16s ease, filter .16s ease;
+      transition: transform .16s ease;
     }
     .app-sommaire a:is(:hover, :focus-visible) img {
       transform: translateY(-2px);
-      filter: drop-shadow(0 .2rem .42rem #ffbc6744);
+      filter: var(--app-icon-tint, brightness(1)) drop-shadow(0 .2rem .42rem var(--app-icon-glow, #ffbc6744));
     }
     .app-sommaire a:focus-visible { outline: 2px solid #ffcb78; outline-offset: 2px; border-radius: .45rem; }
     .app-sommaire a span {
@@ -91,7 +91,7 @@
     @media (prefers-reduced-motion: reduce) { .app-sommaire img { transition: none; } }
   </style>
   <link rel="stylesheet" href="capture-viewer.css?v=medaillons-survol">
-  <link rel="stylesheet" href="icones-teintes.css?v=mandalens-turquoise">
+  <link rel="stylesheet" href="icones-teintes.css?v=teintes-survol">
   <link rel="stylesheet" href="typographie.css?v=oxanium-atkinson">
   <link rel="stylesheet" href="boutons-accueil.css?v=mandalens-turquoise">
   <link rel="stylesheet" href="pictogrammes-pages.css?v=usages-et-telechargements">

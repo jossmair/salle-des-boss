@@ -1,7 +1,7 @@
 /* On recolore les reflets chauds sans retoucher les dessins d’origine. */
-img[src$="/icones-dorees/pdfnorris.webp"] { filter: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#pdfnorris"); }
-img[src$="/icones-dorees/voxcalibur.webp"] { filter: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#voxcalibur"); }
-img[src$="/icones-dorees/mandalens.webp"] { filter: url("assets/mandalens/teinte-turquoise.svg#metal"); }
-img[src$="/icones-dorees/gandalfabet.webp"] { filter: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#gandalfabet"); }
-img[src$="/icones-dorees/tbi-wan.webp"] { filter: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#tbi-wan"); }
-img[src$="/icones-dorees/keygolas.webp"] { filter: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#keygolas"); }
+img[src$="/icones-dorees/pdfnorris.webp"] { --app-icon-tint: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#pdfnorris"); --app-icon-glow: #ff944c66; filter: var(--app-icon-tint); }
+img[src$="/icones-dorees/voxcalibur.webp"] { --app-icon-tint: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#voxcalibur"); --app-icon-glow: #ffcb7866; filter: var(--app-icon-tint); }
+img[src$="/icones-dorees/mandalens.webp"] { --app-icon-tint: url("assets/mandalens/teinte-turquoise.svg#metal"); --app-icon-glow: #53e3dc66; filter: var(--app-icon-tint); }
+img[src$="/icones-dorees/gandalfabet.webp"] { --app-icon-tint: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#gandalfabet"); --app-icon-glow: #d59bff66; filter: var(--app-icon-tint); }
+img[src$="/icones-dorees/tbi-wan.webp"] { --app-icon-tint: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#tbi-wan"); --app-icon-glow: #66c7ff66; filter: var(--app-icon-tint); }
+img[src$="/icones-dorees/keygolas.webp"] { --app-icon-tint: url("assets/icones-dorees/teintes.svg?v=orange-or-bleu#keygolas"); --app-icon-glow: #b9ed6266; filter: var(--app-icon-tint); }
