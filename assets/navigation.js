@@ -30,9 +30,6 @@ if (catalogueLink) {
     panel.append(link);
   }
   catalogueLink.replaceWith(group);
-  catalogueLink.textContent = 'Tous les logiciels';
-  catalogueLink.className = 'all-software';
-  panel.append(catalogueLink);
   group.append(trigger,panel);
   let closeTimer;
   function openMenu(open) {

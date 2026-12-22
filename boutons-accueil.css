@@ -1,0 +1,68 @@
+/* Même famille de boutons que les fiches : cadres redimensionnables et pictogrammes autonomes. */
+body .cards #pdfnorris { --action-tone: #ff963b; }
+body .cards #voxcalibur { --action-tone: #e8bb67; }
+body .cards #mandalens { --action-tone: #53d9e3; }
+body .cards #gandalfabet { --action-tone: #c4a0f1; }
+body .cards #tbi-wan { --action-tone: #65d8f8; }
+body .cards #keygolas { --action-tone: #a4d77c; }
+body .cards .card[id] .app-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,8.6rem),1fr));
+  align-items: stretch; justify-items: stretch;
+  gap: .55rem;
+}
+body .cards .card[id] .app-links > a:is(.button-download,.get-app) {
+  --edge: color-mix(in srgb,var(--action-tone,#eac071) 60%,#b98b51);
+  --surface: color-mix(in srgb,var(--action-tone,#eac071) 6%,#0c1b2b);
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; justify-content: center;
+  gap: .42rem; box-sizing: border-box;
+  width: 100%; min-width: 0; min-height: 3.2rem;
+  margin: 0; padding: .55rem .48rem;
+  background: linear-gradient(155deg,var(--surface),#071524 90%);
+  border: 1px solid var(--edge);
+  border-radius: .65rem; clip-path: none;
+  box-shadow: inset 0 0 0 2px #08111ab3, inset 0 1px 5px #fff3, 0 3px 12px #02081091;
+  color: #fff; text-shadow: 0 1px 2px #000b;
+  font: 700 .95rem/1.22 var(--lecture,system-ui),sans-serif;
+  letter-spacing: 0; text-align: center;
+  text-decoration: none; transform: none; filter: none;
+  overflow-wrap: normal; word-break: normal;
+  transition: background .18s,border-color .18s;
+}
+body .cards .card[id] .app-links > a.get-app {
+  --surface: color-mix(in srgb,var(--action-tone,#eac071) 16%,#071727);
+  --action-icon: url("assets/glyphe-download.svg");
+}
+body .cards .card[id] .app-links > a.button-download {
+  --action-icon: url("assets/glyphe-decouvrir.svg");
+}
+body .cards .card[id] .app-links > a:is(.button-download,.get-app)::before {
+  content: ""; display: block; flex: 0 0 1.5rem;
+  width: 1.5rem; height: 1.5rem;
+  background: var(--action-icon) center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px #0009); mask: none;
+}
+body .cards #mandalens .app-links > a:is(.button-download,.get-app)::before {
+  filter: url("assets/mandalens/teinte-turquoise.svg#metal") drop-shadow(0 1px 2px #0009);
+}
+body .cards .card[id] .app-links > a:is(.button-download,.get-app)::after {
+  content: ""; display: block; pointer-events: none; position: absolute;
+  inset: .23rem; width: auto; height: auto; mask: none;
+  background:
+    linear-gradient(var(--edge),var(--edge)) left top/.58rem 1px,
+    linear-gradient(var(--edge),var(--edge)) left top/1px .58rem,
+    linear-gradient(var(--edge),var(--edge)) right bottom/.58rem 1px,
+    linear-gradient(var(--edge),var(--edge)) right bottom/1px .58rem;
+  background-repeat: no-repeat; opacity: .8;
+}
+body .cards .card[id] .app-links > a:is(.button-download,.get-app):is(:hover,:focus-visible,:active) {
+  background: linear-gradient(155deg,color-mix(in srgb,var(--action-tone) 28%,#0a1a2a),#0a1a2a);
+  border: 1px solid var(--action-tone); filter: none; transform: none;
+  width: 100%; min-height: 3.2rem;
+  padding: .55rem .48rem; color: #fff; border-radius: .65rem;
+  font-size: .95rem;
+}
+body .cards .card[id] .app-links > a:is(.button-download,.get-app):focus-visible {
+  outline: 2px solid #fff; outline-offset: 3px;
+}
