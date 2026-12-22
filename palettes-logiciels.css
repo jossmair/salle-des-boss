@@ -88,3 +88,6 @@ body.fiche-harmonisee[data-film="keygolas"]:not([data-film="mandalens"])::before
 
 /* Gandalfabet conserve son décor original, sans filtre chromatique. */
 body.fiche-harmonisee[data-film="gandalfabet"]:not([data-film="mandalens"])::before { filter: none; }
+
+/* PDFnorris retrouve également son décor original. */
+body.fiche-harmonisee[data-film="pdfnorris"]:not([data-film="mandalens"])::before { filter: none; }
