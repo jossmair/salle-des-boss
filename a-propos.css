@@ -1,0 +1,46 @@
+/* Une signature éditoriale compacte et un espace personnel dans l'univers de La Salle des Boss. */
+body .mast .mast-promesse {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:.18rem .55rem; margin:.4rem 0 0;
+  color:#e7bc78; font:650 clamp(.78rem,2.1vw,.94rem)/1.35 var(--lecture);
+  letter-spacing:.045em; text-align:center;
+}
+body .mast .mast-promesse .promesse-dot { opacity:.56; }
+body.about-page { background:#081524; color:#f0f3f6; color-scheme:dark; }
+body.about-page .about-main { position:relative; isolation:isolate; display:grid; overflow:hidden; min-height:calc(100svh - 8rem); padding-block:clamp(2rem,4vw,4.2rem) 2.8rem; }
+.about-scene { position:absolute; inset:0; z-index:-1; pointer-events:none; background:
+  linear-gradient(90deg,#081524 0%,#081524c9 33%,#08152415 67%,#08152400 100%),
+  linear-gradient(180deg,#08152400 40%,#081524 95%),
+  url("assets/a-propos-atelier.png") right top / 100% auto no-repeat; }
+body.about-page .about-layout { width:min(90%,77rem); align-self:center; display:grid; gap:1.55rem; }
+.about-identity { max-width:min(42rem,62%); display:grid; justify-items:start; gap:.9rem; }
+.about-kicker { display:inline-flex; align-items:center; gap:.8rem; color:#e9bc75; font:700 .88rem/1.1 var(--heading); letter-spacing:.12em; text-transform:uppercase; }
+.about-kicker svg { width:2.9rem; height:2.9rem; padding:.38rem; background:radial-gradient(circle,#e9bc752b,#122131aa); border:1px solid #e9bc7550; border-radius:.7rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+body.about-page h1 { font-size:clamp(2.85rem,5.75vw,5.5rem); color:#fff1d2; text-shadow:0 3px 20px #000b; font-weight:760; }
+.about-role { color:#e9bc75; font:650 clamp(1.03rem,2vw,1.32rem)/1.35 var(--lecture); }
+.about-copy { display:grid; gap:.7rem; max-width:39rem; color:#d5e0e9; font-size:clamp(1rem,1.4vw,1.12rem); line-height:1.62; }
+.about-values { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; color:#f0d7ae; }
+.about-values span { display:inline-flex; align-items:center; gap:.4rem; font-size:.94rem; font-weight:650; }
+.about-values svg, .about-mail svg, .about-back svg { width:1.15rem; height:1.15rem; fill:none; stroke:#e9bc75; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.about-contact { max-width:min(42rem,64%); display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:start; gap:1rem; padding:1.1rem 1.3rem; background:linear-gradient(120deg,#132739dd,#101c2dbb); border:1px solid #d5a35b55; border-left:3px solid #e9bc75; border-radius:.7rem; box-shadow:0 .6rem 1.6rem #0005; }
+.about-contact-icon { display:grid; place-items:center; width:3rem; height:3rem; background:radial-gradient(circle,#e9bc7530,#162b3b); color:#efc888; border:1px solid #e9bc7540; border-radius:.55rem; }
+.about-contact-icon svg { width:1.8rem; height:1.8rem; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+body.about-page .about-contact h2 { font-size:1.48rem; color:#f7e5c4; margin:0 0 .28rem; }
+.about-contact p { color:#c6d5e3; font-size:.94rem; line-height:1.42; }
+.about-mail { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; margin-top:.12rem; font:700 clamp(.93rem,1.5vw,1.08rem)/1.4 var(--lecture); color:#ffdc9a; overflow-wrap:anywhere; text-decoration:none; }
+.about-mail:is(:hover,:focus-visible),.about-back:is(:hover,:focus-visible){ color:#fff; text-decoration:underline; text-underline-offset:.2em; }
+.about-back { display:inline-flex; justify-self:start; align-items:center; gap:.5rem; min-height:44px; font-size:.96rem; font-weight:650; color:#bfceda; text-decoration:none; }
+@media(max-width:850px) {
+  body.about-page .about-main { align-content:start; padding-block:clamp(11rem,32vw,17rem) 2rem; }
+  .about-scene { background:linear-gradient(180deg,#08152415 0%,#08152428 8%,#081524 26%),url("assets/a-propos-atelier.png") right top / auto clamp(16rem,42vw,24rem) no-repeat; }
+  .about-identity,.about-contact { max-width:100%; }
+}
+@media(max-width:480px) {
+  body.about-page .about-layout { width:min(92%,38rem); gap:1.3rem; }
+  .about-contact { padding:.9rem; gap:.7rem; grid-template-columns:2.35rem minmax(0,1fr); }
+  .about-contact-icon { width:2.35rem; height:2.35rem; }
+  .about-contact-icon svg { width:1.5rem; height:1.5rem; }
+  .about-kicker svg { width:2.45rem; height:2.45rem; }
+  .about-values { gap:.45rem .8rem; }
+  body .mast .mast-promesse { gap:.12rem .35rem; margin-top:.3rem; }
+}

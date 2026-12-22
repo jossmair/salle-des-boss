@@ -68,3 +68,7 @@ body footer.boss-footer .footer-links a:is(:hover,:focus-visible) {
   body footer.boss-footer .footer-note { padding-left: 0; border: 0; text-align: center; }
   body footer.boss-footer .footer-note small { font-size: .79rem; }
 }
+
+/* Le lien de contact se fond dans la navigation basse, y compris sur mobile. */
+body footer.boss-footer .footer-links { flex-wrap:wrap; }
+@media (max-width:560px) { body footer.boss-footer .footer-links { gap:.15rem .8rem; } }
