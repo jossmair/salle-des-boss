@@ -77,3 +77,8 @@ body[data-film]:not([data-film="mandalens"]) .cv-navigation .cv-button:hover:not
 body .cards .card[id]:not(#mandalens) .app-links > a:is(.button-download,.get-app)::before {
   filter: var(--art-filter) drop-shadow(0 1px 2px #0009);
 }
+
+/* KeyGolas conserve son lettrage original vert et or, sans filtre. */
+body.fiche-harmonisee[data-film="keygolas"] main.product .fiche-hero-brand .film-title {
+  filter: drop-shadow(0 3px 4px #000e) drop-shadow(0 5px 16px #020d16d9);
+}
