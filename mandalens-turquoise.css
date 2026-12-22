@@ -1,0 +1,59 @@
+/* Identité de MandaLens : métal, reflets cyan et turquoise, jamais les captures réelles. */
+body[data-film="mandalens"] {
+  --tone: #53e3dc;
+  --action-tone: #53d9e3;
+  --manda-highlight: url("assets/mandalens/teinte-turquoise.svg#metal");
+}
+body.fiche-harmonisee[data-film="mandalens"]::before {
+  /* Illustration panoramique autonome, la transition et le cadrage d'origine sont conservés. */
+  background:
+    linear-gradient(180deg,#08152429 0%,#0815245c 46%,#081524 100%),
+    url("assets/mandalens/scene-turquoise.webp") center top / max(100%,36.5rem) auto no-repeat;
+}
+body.fiche-harmonisee[data-film="mandalens"] main.product .fiche-hero-brand .film-title {
+  filter: var(--manda-highlight) brightness(1.13) drop-shadow(0 3px 4px #000e) drop-shadow(0 5px 16px #020d16d9);
+}
+/* L'emblème et les petits ornements restent nets et distincts, dans la nouvelle tonalité. */
+body[data-film="mandalens"] img[src$="/icones-dorees/mandalens.webp"] { filter: var(--manda-highlight); }
+body[data-film="mandalens"] main.product .detail-title .glyph,
+body[data-film="mandalens"] main.product .help-docs .glyph,
+body[data-film="mandalens"] main.product .fiche-hero-actions .button::before {
+  filter: var(--manda-highlight) drop-shadow(0 2px 3px #0009);
+}
+body[data-film="mandalens"] main.product .detail-title .glyph-telechargement {
+  background: url("assets/glyphe-download.svg") center / contain no-repeat;
+}
+/* De légers reflets turquoise dans les cadres, sans toucher à la lisibilité des contenus. */
+body[data-film="mandalens"] main.product .product-preview {
+  border-color: #53e3dc68;
+  box-shadow: 0 8px 30px #030e1b99, 0 0 22px #35b8cc24;
+}
+body[data-film="mandalens"] main.product .fiche-download-option.is-store {
+  background: linear-gradient(140deg,#10404af0,#101f30f5 75%);
+  border-color: #53e3dc95;
+}
+body[data-film="mandalens"] main.product .fiche-download-option:is(:hover,:focus-visible) {
+  border-color: #53e3dc;
+}
+body[data-film="mandalens"] main.product .gallery-section .carousel {
+  border-color: #4bc7d738;
+  background: linear-gradient(145deg,#112f43,#0b1726);
+}
+body[data-film="mandalens"] main.product .gallery-section .carousel-thumb[aria-pressed=true] {
+  color: #a4fffb; background: #193748; border-color: #53e3dc;
+  box-shadow: inset 0 0 0 1px #53e3dc;
+}
+body[data-film="mandalens"] main.product .gallery-section .carousel-status { color: #94f4ef; }
+body[data-film="mandalens"] .gallery-steps .current { background: #53e3dc; box-shadow: 0 0 9px #35c9cf66; }
+body[data-film="mandalens"] main .gallery-section .carousel-controls button[class],
+body[data-film="mandalens"] .cv-navigation .cv-button {
+  filter: var(--manda-highlight) drop-shadow(0 3px 4px #0007);
+}
+body[data-film="mandalens"] main .gallery-section .carousel-controls button[class]:hover,
+body[data-film="mandalens"] .cv-navigation .cv-button:hover:not(:disabled) {
+  filter: var(--manda-highlight) brightness(1.2) drop-shadow(0 0 6px #53e3dc60);
+}
+/* Même traitement pour les icônes des deux boutons, malgré le style commun. */
+body[data-film="mandalens"] main.product :is(.fiche-hero-actions,.vox-hero-actions) > a.button:is(.button-lime,.button-outline)::before {
+  filter: var(--manda-highlight) drop-shadow(0 1px 2px #0009);
+}

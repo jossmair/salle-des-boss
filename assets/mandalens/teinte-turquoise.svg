@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Reflets chauds vers cyan; les zones grises, bleues et la transparence restent intactes. -->
+  <filter id="metal" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.8 0 -3.8 0 -.03" result="warm"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values=".10 .19 .032 0 0  .403 .769 .13 0 0  .434 .826 .14 0 0  0 0 0 1 0" result="tint"/>
+    <feComposite in="tint" in2="warm" operator="in" result="highlight"/>
+    <feComposite in="highlight" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</svg>
