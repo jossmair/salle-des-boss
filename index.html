@@ -101,6 +101,26 @@
   <link rel="stylesheet" href="assets/statistiques.css?v=1">
   <script src="assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="statuts-logiciels.css?v=1">
+  <style>
+    /* Deux fenêtres authentiques seules, dans le même espace que les autres captures. */
+    body .cards :is(#voxcalibur,#keygolas) .capture {
+      aspect-ratio:16/9;
+      background:transparent;
+      display:grid;
+      place-items:center;
+    }
+    body .cards :is(#voxcalibur,#keygolas) .capture img {
+      width:auto;
+      height:100%;
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+      object-position:center;
+      transform:none;
+      border:0;
+      background:transparent;
+    }
+  </style>
 </head>
 <body id="haut">
   <a class="skip" href="#logiciels">Aller aux logiciels</a>
@@ -149,8 +169,8 @@
             <img src="assets/icones-dorees/voxcalibur.webp" width="64" height="64" alt="">
             <div><h3><a href="logiciels/voxcalibur/">Voxcalibur</a></h3><span class="release-status" data-status="stable">Version stable</span><p>Dictée locale</p></div>
           </div>
-          <a class="capture capture-vox" href="assets/voxcalibur-1.4.0-pret.webp" aria-label="Agrandir la capture de Voxcalibur">
-            <img src="assets/voxcalibur-1.4.0-pret.webp" width="1918" height="1078" decoding="async" alt="Voxcalibur prêt à dicter">
+          <a class="capture capture-vox" href="assets/voxcalibur-interface-seule.png" aria-label="Agrandir la capture de Voxcalibur">
+            <img src="assets/voxcalibur-interface-seule.png" width="1380" height="1035" decoding="async" alt="Voxcalibur prêt à dicter, fenêtre de l’application">
             <span>Agrandir</span>
           </a>
           <p class="app-copy">Enseignants : dictez une appréciation. Élèves : lancez un brouillon à la voix, puis relisez-le.</p>
