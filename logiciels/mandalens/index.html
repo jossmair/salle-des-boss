@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
+  <link rel="stylesheet" href="../../documentation.css?v=1">
+  <script src="../../documentation.js?v=1" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="mandalens" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -179,14 +181,13 @@
           <details><summary>Dois-je installer les extensions OCR ?</summary><p>Le portable fournit déjà la reconnaissance de texte imprimé. Choisissez un complément seulement si vous avez besoin du manuscrit ou de la reconnaissance des formules.</p></details>
           <details><summary>Les images sont-elles traitées sur le PC ?</summary><p>Le traitement de l’image et l’OCR se font localement. Les réglages sont conservés près de l’exécutable.</p></details>
         </div>
-        <div class="help-docs">
-          <h3>Documentation</h3>
-          <ul class="official-links">
-            <li><a href="https://github.com/jossmair/MandaLens/blob/main/docs/manuel.md"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Manuel MandaLens</span></a></li>
-            <li><a href="https://github.com/jossmair/MandaLens/blob/main/docs/ocr-et-photo-android.md"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Téléphone Android et OCR</span></a></li>
-            <li><a href="https://github.com/jossmair/MandaLens/releases/latest"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Versions et extensions</span></a></li>
-            <li><a href="https://github.com/jossmair/MandaLens"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Dépôt MandaLens</span></a></li>
-          </ul>
+        <div class="help-docs boss-doc-panel">
+          <h3><img src="../../assets/documentation-livre.png" alt="" width="44" height="44" loading="lazy" decoding="async">Documentation</h3>
+          <p>Les guides, directement sur cette fiche.</p>
+          <ul class="official-links doc-list"><li><a class="doc-open" data-doc-open="manuel" href="https://github.com/jossmair/MandaLens/blob/main/docs/manuel.md"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ecran"></use></svg><span class="doc-link-text"><strong>Manuel MandaLens</strong><small>Caméra, réglages d’image, projection et capture</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="ocr" href="https://github.com/jossmair/MandaLens/blob/main/docs/ocr-et-photo-android.md"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ocr"></use></svg><span class="doc-link-text"><strong>Téléphone Android et OCR</strong><small>Lecture de texte, formules et photo HD</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="versions" href="https://github.com/jossmair/MandaLens/releases/latest"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span class="doc-link-text"><strong>Versions et extensions</strong><small>Les compléments et fichiers disponibles</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="source" href="https://github.com/jossmair/MandaLens"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span class="doc-link-text"><strong>Dépôt MandaLens</strong><small>Sources et suivi du logiciel</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li></ul>
         </div>
       </div>
     </section>
@@ -217,6 +218,82 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
+    <header class="doc-banner">
+      <img class="doc-software-icon" src="../../assets/icones-dorees/mandalens.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+      <div><p>Documentation</p><h2 id="boss-doc-title">MandaLens</h2></div>
+      <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="manuel" aria-controls="doc-manuel"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ecran"></use></svg><span>Manuel MandaLens</span></button><button type="button" data-doc-chapter="ocr" aria-controls="doc-ocr"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ocr"></use></svg><span>Téléphone Android et OCR</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Versions et extensions</span></button><button type="button" data-doc-chapter="source" aria-controls="doc-source"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span>Dépôt MandaLens</span></button></nav>
+      <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-manuel" class="doc-article" >
+        <h2 tabindex="-1">Manuel MandaLens</h2><p class="doc-intro">Caméra, réglages d’image, projection et capture</p>
+        <h3>Choisir la source</h3>
+<p>Ouvrez <strong>Source</strong> via l’icône d’écran. Choisissez la caméra, la résolution, la fréquence et le format parmi les modes annoncés par le pilote. <strong>Automatique</strong> privilégie la plus grande résolution compatible. En direct, changer de mode redémarre l’acquisition sur la caméra courante. Pour changer de caméra, arrêtez la capture d’abord.</p>
+<p>Les panneaux se replient via leur icône, la croix ou <strong>Échap</strong>. L’aperçu occupe alors l’espace disponible et garde les proportions de l’image.</p>
+<h3>Améliorer les écritures</h3>
+<p>Cliquez sur l’icône <strong>Réglages d’image</strong> dans la barre du haut, puis sur <strong>Profils</strong>. Trois profils sont visibles à l’ouverture. Les autres profils sont accessibles dans les rubriques repliables. Les réglages changent sur l’image affichée au fil du flux. <strong>Crayon à papier</strong> combine correction du fond, filtre bilatéral, CLAHE et accentuation. <strong>Noir et blanc</strong> applique le seuil de Sauvola. Pour contrôler les petites écritures, comparez avec le profil <strong>Original</strong> ou ouvrez un mode de comparaison. La correction logicielle ne peut récupérer un texte masqué ou saturé.</p>
+<p>L’onglet <strong>Image</strong> du panneau <strong>Réglages</strong> contient les curseurs et les réglages experts. Le CLAHE agit localement sur la luminance. Réduisez son intensité s’il amplifie le grain du papier. Les réglages experts donnent accès au seuil et au rayon de l’accentuation, aux méthodes de seuillage, aux contrôles des couleurs et aux interpolations bicubique ou Lanczos. Un agrandissement interpole les pixels existants. Le programme limite la taille des images agrandies à environ 32 mégapixels.</p>
+<p>Les corrections automatiques utilisent l’histogramme et les pixels clairs proches du gris. Le verrouillage conserve les paramètres estimés pour cette source. Dans <strong>Perspective</strong>, vous pouvez tenter une détection d’une feuille claire sur un fond sombre. Après la détection, les coins restent fixes. Vous pouvez saisir leurs coordonnées normalisées ou rétablir la géométrie d’origine.</p>
+<h3>Afficher et projeter</h3>
+<p>Dans <strong>Paramètres → Projection</strong>, choisissez l’écran avant d’activer <strong>Projection</strong>. En classe, utilisez le mode <strong>Étendre</strong> de Windows. La fenêtre de projection affiche l’image sans commandes. Le gel et le zoom de projection sont indépendants de ceux de la fenêtre principale. Les rideaux noir et blanc masquent momentanément l’image. La commande <strong>Actualiser les écrans</strong> permet de relancer l’inventaire.</p>
+<h3>Annoter et capturer</h3>
+<p>Activez <strong>Annotations</strong>, sélectionnez l’outil puis dessinez sur l’image améliorée. Le laser est temporaire. La gomme retire les marques touchées. Les marques se superposent à l’image de sortie et peuvent être annulées ou rétablies. Effacez ou ajustez les annotations si vous modifiez ensuite la géométrie de l’image.</p>
+<p>L’icône d’appareil photo ou <strong>F8</strong> enregistre l’image. Ouvrez <strong>Options de prise de photo</strong> avec l’icône d’appareil photo avec une roue dentée pour choisir le type d’image, le format, le dossier ou la copie dans le presse-papiers.</p>
+<p>Pour photographier une partie de l’image, cliquez sur l’icône de recadrage, tracez un rectangle sur l’aperçu, puis relâchez la souris. Au relâchement de la souris, les pixels de la zone sélectionnée sont copiés dans le presse-papiers à leur résolution de sortie. Le cadre disparaît après la copie. Un double-clic dans l’aperçu copie l’image entière dans le presse-papiers. <strong>F8</strong> enregistre une photo selon les options choisies.</p>
+<h3>Clavier</h3>
+<div class="doc-table"><table><thead><tr><th scope="col">Raccourci</th><th scope="col">Action</th></tr></thead><tbody>
+<tr><td>F2</td><td>Ouvrir ou replier Source</td></tr>
+<tr><td>F3</td><td>Ouvrir ou replier Prise de photo</td></tr>
+<tr><td>F4</td><td>Sélectionner une zone</td></tr>
+<tr><td>F5</td><td>Profil automatique</td></tr>
+<tr><td>F6</td><td>Activer ou désactiver le séparateur</td></tr>
+<tr><td>F7</td><td>Ouvrir ou fermer la projection</td></tr>
+<tr><td>F8</td><td>Enregistrer une capture</td></tr>
+<tr><td>F11</td><td>Plein écran</td></tr>
+<tr><td>Échap</td><td>Quitter le plein écran ou fermer la projection</td></tr>
+<tr><td>Espace</td><td>Geler ou reprendre le flux principal</td></tr>
+<tr><td>Ctrl + molette, Ctrl + 0</td><td>Zoom et retour au cadrage initial</td></tr>
+<tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler et rétablir une annotation</td></tr>
+</tbody></table></div>
+<p>Le mode vidéo, le profil, la comparaison, le type et le format de photo, le dossier de destination et les réglages de projection sont conservés après fermeture. Les réglages sont stockés dans <code>config/mandalens.json</code>. Si le support est en lecture seule, Visualisator tente d’utiliser <code>%LOCALAPPDATA%\MandaLens</code>. Avec <code>--portable</code>, les écritures restent à côté de l’exécutable. Les profils personnels peuvent être exportés en JSON.</p>
+<p>Pour reprendre des préférences de Visualisator, placez le dossier config de la version précédente à côté de MandaLens.exe. Le fichier visualisator.json est lu en l’absence du nouveau fichier.</p>
+<p>Pour déplacer la fenêtre, faites glisser le titre ou une zone libre de la barre du haut. Survolez une icône pour afficher sa vignette avec le nom de l’action et son raccourci, si disponible.</p>
+<p>Sur une image délavée par une lumière forte, essayez le profil <strong>Éclairage difficile</strong>, puis ajustez <strong>Hautes lumières</strong> dans l’onglet <strong>Image</strong>. La correction fonctionne localement et préserve les nuances encore visibles. Une zone entièrement blanche au niveau du capteur ne contient plus de texture exploitable.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/MandaLens/blob/main/docs/manuel.md" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-ocr" class="doc-article" hidden>
+        <h2 tabindex="-1">Téléphone Android et OCR</h2><p class="doc-intro">Lecture de texte, formules et photo HD</p>
+        <p class="doc-lead">Figez l’image pour l’examiner, reconnaître le texte ou agrandir un détail.</p><p>Fige l’image avec <strong>Espace</strong> ou <strong>Pause</strong>, puis utilise la palette à droite de l’icône Pause. Le chevron sous cette icône replie ou déplie la palette sans relancer le direct. Survole une icône grisée pour savoir quel composant manque. Les dossiers <code>ocr</code> et <code>neural</code> doivent se trouver à côté de <code>MandaLens.exe</code>.</p>
+<div class="doc-table"><table><thead><tr><th scope="col">Outil</th><th scope="col">Résultat</th></tr></thead><tbody>
+<tr><td><strong>Lire et copier</strong></td><td>Reconnaît la page ou un rectangle de texte. Tu peux corriger le résultat et le copier.</td></tr>
+<tr><td><strong>Lire une formule</strong></td><td>Sélectionne une seule expression avec ses exposants et ses dénominateurs. La transcription en LaTeX conserve la structure des fractions et des racines. Relis les nombres et les symboles avant de l’utiliser.</td></tr>
+<tr><td><strong>Agrandir une zone</strong></td><td>Affiche le détail au relâchement de la souris. <strong>Agrandir ×2 · IA</strong> peut ensuite doubler sa résolution avec SPAN, dans la limite de calcul.</td></tr>
+<tr><td><strong>Améliorer une zone</strong></td><td>Recadre le détail choisi et applique le défloutage neuronal HurrDeBlur.</td></tr>
+<tr><td><strong>Annuler les retouches</strong></td><td>Revient à l’image entière.</td></tr>
+</tbody></table></div>
+<p>PP-OCRv5 mobile et PP-FormulaNet_plus-S tournent sur le PC avec ONNX Runtime. Les fichiers nécessaires sont inclus dans le dossier <code>ocr</code> du portable. La première lecture de formule prend quelques secondes. Le texte imprimé horizontal est le cas couvert par le test d’intégration. L’écriture manuscrite, les ombres fortes et les formules serrées peuvent produire des erreurs.</p>
+<h3>Écriture manuscrite</h3>
+<p>Le complément <strong>OCR manuscrit</strong> s’extrait à côté du ZIP portable. Fusionnez les dossiers <strong>MandaLens</strong>, puis relancez le logiciel. Sur une image figée, choisissez <strong>Lire l’écriture manuscrite</strong> dans la palette de pause ou le volet OCR et sélectionnez une zone d’une seule colonne. Le résultat est éditable et copiable. Les numéros des lignes incertaines correspondent aux lignes du résultat initial. Les accents sont normalisés en Unicode NFC et la transcription conserve l’orthographe reconnue.</p>
+<p>Le modèle Kraken PP-OCRv6 Small (Benjamin Kiessling, Inria) est exécuté sur le CPU via ONNX Runtime. Les fichiers ONNX et le dictionnaire proviennent de l’export SquiddleOCR sous Apache-2.0. Le détecteur de texte existant et un repérage des lignes par contraste préparent les zones manuscrites. <a href="https://zenodo.org/records/21788405" target="_blank" rel="noopener noreferrer">Modèle Kraken</a> · <a href="https://huggingface.co/storytracer/squiddleocr/tree/0e05fbe9d0a2df35871ccbe881c0c3d1380fcdd5/models/squiddle_PP-OCRv6_small_rec" target="_blank" rel="noopener noreferrer">Export SquiddleOCR</a></p>
+<h3>Téléphone Android</h3>
+<p>Dans <strong>Téléphone Android → Définition des photos</strong>, sélectionne <strong>Vidéo</strong> pour prendre ou figer une image du flux. Sélectionne <strong>Photo max</strong> pour demander un JPEG à l’appareil photo. MandaLens suspend brièvement le direct et essaie les meilleures tailles JPEG exposées par le pilote pour l’objectif choisi. La résolution est limitée à 64 mégapixels et le transfert à 48 Mio. Le pilote décide des modes accessibles et peut proposer des tailles différentes de l’application photo du constructeur.</p>
+<p><strong>Photo</strong> sauvegarde le résultat dans le format choisi puis rétablit le flux. <strong>Pause</strong> garde l’image à la définition de prise de vue jusqu’à la reprise du direct. <strong>Photo max</strong> applique le réglage manuel du flux ou bloque l’objectif à la dernière distance communiquée par l’autofocus vidéo. Sans distance exploitable, la photo utilise l’autofocus du téléphone. Si Camera2 refuse la prise ou ne répond pas à temps, la dernière image vidéo est utilisée avec un message visible. Ce choix de définition est mémorisé par le portable.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/MandaLens/blob/main/docs/ocr-et-photo-android.md" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-versions" class="doc-article" hidden>
+        <h2 tabindex="-1">Versions et extensions</h2><p class="doc-intro">Les compléments et fichiers disponibles</p>
+        <p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Les extensions</h3><p>Selon la version, les compléments ajoutent des fonctions de reconnaissance ou de traitement d’image. Vérifiez leur compatibilité et gardez les sous-dossiers nécessaires près de l’exécutable. Les versions et notices détaillent leur installation.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/MandaLens/releases/latest" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-source" class="doc-article" hidden>
+        <h2 tabindex="-1">Dépôt MandaLens</h2><p class="doc-intro">Sources et suivi du logiciel</p>
+        <p>Retrouvez le code, la documentation du moteur et les notices de ses composants dans le dépôt.</p><p>Pour signaler une difficulté, précisez votre version, la source vidéo utilisée et les étapes de reproduction, sans publier de photos de copies ou d’élèves.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/MandaLens" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article></div>
+    </div>
+  </dialog>
 
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">

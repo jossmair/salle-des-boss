@@ -112,6 +112,8 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
+  <link rel="stylesheet" href="../../documentation.css?v=1">
+  <script src="../../documentation.js?v=1" defer></script>
 </head>
 <body data-film="voxcalibur" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -240,15 +242,14 @@
           <details><summary>Puis-je changer la touche de dictée ?</summary><p>Oui. Maj gauche est la touche par défaut. Choisissez un autre raccourci dans les préférences.</p></details>
           <details><summary>Quelle configuration prévoir ?</summary><p>Windows 10 ou 11 en 64 bits, un microphone autorisé et, selon la documentation, 16 Go de mémoire conseillés. La précision dépend notamment du bruit et de la voix.</p></details>
         </div>
-        <div class="help-docs">
-          <h3>Documentation</h3>
-          <ul class="official-links">
-            <li><a href="https://docs.index-education.com/docs_fr/fr-pronote-support-fiche-149-4379-saisir-les-appreciations.php"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>PRONOTE · Saisir les appréciations</span></a></li>
-            <li><a href="https://github.com/jossmair/Voxcalibur/blob/main/docs/UTILISATION.md"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Guide d’utilisation</span></a></li>
-            <li><a href="https://github.com/jossmair/Voxcalibur/releases/tag/v1.4.2"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Notes de version</span></a></li>
-            <li><a href="https://github.com/jossmair/Voxcalibur/releases/tag/v1.4.2"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Fichiers et empreintes SHA-256</span></a></li>
-            <li><a href="https://github.com/jossmair/Voxcalibur"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Dépôt Voxcalibur</span></a></li>
-          </ul>
+        <div class="help-docs boss-doc-panel">
+          <h3><img src="../../assets/documentation-livre.png" alt="" width="44" height="44" loading="lazy" decoding="async">Documentation</h3>
+          <p>Les guides, directement sur cette fiche.</p>
+          <ul class="official-links doc-list"><li><a class="doc-open" data-doc-open="guide" href="https://github.com/jossmair/Voxcalibur/blob/main/docs/UTILISATION.md"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#micro"></use></svg><span class="doc-link-text"><strong>Guide d’utilisation</strong><small>Première dictée, préférences et dictionnaire</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="pronote" href="https://docs.index-education.com/docs_fr/fr-pronote-support-fiche-149-4379-saisir-les-appreciations.php"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span class="doc-link-text"><strong>PRONOTE · Saisir les appréciations</strong><small>Dicter des appréciations dans les champs de saisie</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="versions" href="https://github.com/jossmair/Voxcalibur/releases/tag/v1.4.2"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span class="doc-link-text"><strong>Notes de version</strong><small>Retrouver les nouveautés publiées</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="fichiers" href="https://github.com/jossmair/Voxcalibur/releases/tag/v1.4.2"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span class="doc-link-text"><strong>Fichiers et empreintes SHA-256</strong><small>Installer, conserver et vérifier les fichiers</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="source" href="https://github.com/jossmair/Voxcalibur"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span class="doc-link-text"><strong>Dépôt Voxcalibur</strong><small>Code source, ressources et signalements</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li></ul>
         </div>
       </div>
     </section>
@@ -279,6 +280,72 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
+    <header class="doc-banner">
+      <img class="doc-software-icon" src="../../assets/icones-dorees/voxcalibur.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+      <div><p>Documentation</p><h2 id="boss-doc-title">Voxcalibur</h2></div>
+      <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="guide" aria-controls="doc-guide"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#micro"></use></svg><span>Guide d’utilisation</span></button><button type="button" data-doc-chapter="pronote" aria-controls="doc-pronote"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span>PRONOTE · Saisir les appréciations</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Notes de version</span></button><button type="button" data-doc-chapter="fichiers" aria-controls="doc-fichiers"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span>Fichiers et empreintes SHA-256</span></button><button type="button" data-doc-chapter="source" aria-controls="doc-source"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span>Dépôt Voxcalibur</span></button></nav>
+      <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-guide" class="doc-article" >
+        <h2 tabindex="-1">Guide d’utilisation</h2><p class="doc-intro">Première dictée, préférences et dictionnaire</p>
+        <p class="doc-lead">Parlez, puis retrouvez votre texte dans le logiciel de votre choix.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Préférences</h3><p>Choisissez la langue de l’interface dans les préférences et enregistrez. La langue de dictée se règle séparément. Redimensionnez la fenêtre par un coin pour garder ses proportions.</p><h3>Votre première dictée</h3>
+<ol>
+<li>Autorisez votre microphone dans les paramètres Windows et vérifiez le microphone par défaut.</li>
+<li>Ouvrez Voxcalibur et attendez l’état <strong>Prêt</strong>.</li>
+<li>Placez le curseur dans l’application où vous voulez écrire.</li>
+<li>Appuyez puis relâchez <strong>Maj gauche</strong>, puis parlez lorsque l’écoute commence.</li>
+<li>Appuyez puis relâchez à nouveau <strong>Maj gauche</strong> pour terminer.</li>
+</ol>
+<p>Le texte complet est copié et collé dans la fenêtre active au moment où il est prêt. Il reste dans le presse-papiers. Vous pouvez changer de fenêtre pendant la dictée ; le collage suit le focus courant de Windows.</p>
+<h3>Les réglages</h3>
+<div class="doc-table"><table><thead><tr><th scope="col">Réglage</th><th scope="col">Ce qu’il change</th></tr></thead><tbody>
+<tr><td><strong>Touche de déclenchement</strong></td><td>Maj gauche/droite, Ctrl gauche/droite ou une touche de F1 à F12. Appuyez sur la touche seule pour déclencher.</td></tr>
+<tr><td><strong>Langue de dictée</strong></td><td>Une palette avec recherche et navigation clavier. Votre choix est conservé au prochain lancement.</td></tr>
+<tr><td><strong>Booster avec la carte graphique</strong></td><td>Active l’accélération CUDA/Vulkan compatible. Désactivé, le moteur utilise le CPU. Le bouton est indisponible si aucun GPU compatible n’est détecté.</td></tr>
+<tr><td><strong>Écriture des nombres</strong></td><td>En français : <strong>Sortie du moteur</strong> (défaut, sans conversion), <strong>En chiffres</strong> ou <strong>En lettres</strong>.</td></tr>
+<tr><td><strong>Unités abrégées</strong></td><td>Désactivé par défaut. En français, abrège les unités accompagnées d’une quantité si vous l’activez.</td></tr>
+<tr><td><strong>Dictées courtes sans ponctuation</strong></td><td>Coché par défaut : retire la ponctuation de phrase sur une dictée de 1 à 4 mots. Décoché : conserve celle du moteur. À 5 mots exactement, cette règle ne retire rien.</td></tr>
+<tr><td><strong>Démarrage Windows</strong></td><td>Active ou désactive le lancement avec votre session Windows.</td></tr>
+</tbody></table></div>
+<p>Parakeet Ultra détecte la langue de l’audio. Le sélecteur de langue ne force pas le décodeur natif ; il conserve votre préférence et règle l’application des corrections françaises. Pour une autre langue ou la détection automatique, ces corrections françaises ne sont pas appliquées.</p>
+<p>En cas d’échec au chargement GPU, le moteur réessaie sur CPU. Ce repli peut être mémorisé pendant dix minutes afin d’éviter des échecs répétés ; un changement de matériel ou de runtime invalide ce cache.</p>
+<h3>Votre dictionnaire</h3>
+<p>Ouvrez <strong>Dictionnaire</strong>, ajoutez un mot, puis choisissez sa catégorie : noms propres, villes, produits ou mots techniques. La colonne <strong>Erreurs habituelles</strong> permet d’indiquer les variantes à remplacer.</p>
+<p>Exemple : saisissez <strong>Voxcalibur</strong> dans la colonne « Mot ou nom correct » et choisissez la catégorie « Produits ». Cliquez sur <strong>Enregistrer</strong> pour conserver les modifications. Fermer avec la croix les abandonne.</p>
+<p>Sur le runtime CUDA de guidage compatible, les noms propres et les villes peuvent aussi guider la reconnaissance. Les autres catégories conservent leurs corrections finales en français.</p>
+<h3>L’orbe et le menu</h3>
+<p>L’orbe distingue la préparation, l’écoute et le traitement. Vous pouvez le déplacer. Le microphone reste fermé en dehors d’une dictée.</p>
+<p>Pour le masquer, faites un clic droit sur l’orbe et choisissez <strong>Masquer l’orbe</strong>. Pour le retrouver, ouvrez le menu de l’icône Voxcalibur dans la zone de notification, près de l’horloge. Votre choix est conservé au prochain lancement. Le menu permet également de récupérer le dernier texte.</p>
+<h3>Si le texte n’apparaît pas</h3>
+<p>Le texte reste dans le presse-papiers : essayez de le coller manuellement. Le menu propose également la récupération du texte conservé. Windows peut empêcher le collage dans une fenêtre ayant des droits supérieurs à ceux de Voxcalibur.</p>
+<p>Si le microphone n’est pas disponible, vérifiez son autorisation Windows et le périphérique d’entrée par défaut. Si les modèles ou les runtimes sont signalés comme absents, décompressez à nouveau l’archive complète en conservant tous ses dossiers.</p><h3>Vos données</h3><p>La transcription a lieu sur le PC. Les préférences et le dictionnaire restent locaux ; l’édition Store dispose de son propre emplacement de données.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Voxcalibur/blob/main/docs/UTILISATION.md" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-pronote" class="doc-article" hidden>
+        <h2 tabindex="-1">PRONOTE · Saisir les appréciations</h2><p class="doc-intro">Dicter des appréciations dans les champs de saisie</p>
+        <p class="doc-lead">Une dictée locale pour préparer vos appréciations de bulletin.</p><ol><li>Ouvrez la saisie des appréciations dans PRONOTE et placez le curseur dans le champ souhaité.</li><li>Déclenchez Voxcalibur avec votre touche de dictée (Maj gauche par défaut), puis dictez l’appréciation.</li><li>Arrêtez la dictée avec la même touche. Vérifiez le texte inséré, en particulier les noms et la ponctuation.</li><li>Validez l’appréciation dans PRONOTE selon votre procédure habituelle.</li></ol><p>La documentation officielle ci-dessous explique la saisie dans PRONOTE. Voxcalibur n’est pas une extension de PRONOTE et n’envoie pas la dictée à un service distant.</p>
+        <footer class="doc-source"><a href="https://docs.index-education.com/docs_fr/fr-pronote-support-fiche-149-4379-saisir-les-appreciations.php" target="_blank" rel="noopener noreferrer">Ouvrir l’aide officielle PRONOTE <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-versions" class="doc-article" hidden>
+        <h2 tabindex="-1">Notes de version</h2><p class="doc-intro">Retrouver les nouveautés publiées</p>
+        <h3>Historique des versions</h3><p>La fiche propose les fichiers GitHub de la version 1.4.2. L’édition Microsoft Store peut être plus récente : lisez sa fiche pour connaître le canal disponible. Retrouvez le détail de chaque mise à jour dans la publication GitHub correspondante.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Voxcalibur/releases/tag/v1.4.2" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-fichiers" class="doc-article" hidden>
+        <h2 tabindex="-1">Fichiers et empreintes SHA-256</h2><p class="doc-intro">Installer, conserver et vérifier les fichiers</p>
+        <p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Vérifier un fichier téléchargé</h3><p>Une empreinte SHA-256 permet de comparer le fichier reçu à celui publié. Dans PowerShell, exécutez :</p><pre><code>Get-FileHash -Algorithm SHA256 "chemin\vers\fichier"</code></pre><p>Comparez les 64 caractères de l’empreinte au fichier de sommes de la version correspondante. Une correspondance ne remplace pas une signature numérique.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Voxcalibur/releases/tag/v1.4.2" target="_blank" rel="noopener noreferrer">Voir les fichiers de la version <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-source" class="doc-article" hidden>
+        <h2 tabindex="-1">Dépôt Voxcalibur</h2><p class="doc-intro">Code source, ressources et signalements</p>
+        <p>Le dépôt rassemble les sources, les ressources, la documentation technique et le suivi des versions.</p><p>Pour signaler un problème, indiquez la version, les étapes et un exemple ne contenant aucune donnée personnelle : <a href="https://github.com/jossmair/Voxcalibur/issues" target="_blank" rel="noopener">ouvrir le suivi des problèmes</a>.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Voxcalibur" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article></div>
+    </div>
+  </dialog>
 
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">

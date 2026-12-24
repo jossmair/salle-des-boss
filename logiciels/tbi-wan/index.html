@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
+  <link rel="stylesheet" href="../../documentation.css?v=1">
+  <script src="../../documentation.js?v=1" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="tbi-wan" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -177,12 +179,12 @@
           <details><summary>Quel fichier garder pour modifier la séance plus tard ?</summary><p>Gardez le fichier .tbiwan pour retrouver vos pages et objets modifiables. Utilisez le PDF pour diffuser la trace de séance.</p></details>
           <details><summary>Le logiciel ouvre-t-il mes tableaux ActivInspire ?</summary><p>Il accepte les fichiers .flipchart. Consultez le rapport d’ouverture pour voir les éléments qui ont été reconstruits et vérifiez les pages avant de les projeter.</p></details>
         </div>
-        <div class="help-docs">
-          <h3>Documentation</h3>
-          <ul class="official-links">
-            <li><a href="https://github.com/jossmair/TBI-Wan/releases/latest"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Téléchargements et licence</span></a></li>
-            <li><a href="https://github.com/jossmair/TBI-Wan"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Dépôt TBI-Wan</span></a></li>
-          </ul>
+        <div class="help-docs boss-doc-panel">
+          <h3><img src="../../assets/documentation-livre.png" alt="" width="44" height="44" loading="lazy" decoding="async">Documentation</h3>
+          <p>Les guides, directement sur cette fiche.</p>
+          <ul class="official-links doc-list"><li><a class="doc-open" data-doc-open="guide" href="https://github.com/jossmair/TBI-Wan/blob/v0.31.4/README.md#utiliser-le-tableau"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span class="doc-link-text"><strong>Guide d’utilisation</strong><small>Tableau, outils, pages et raccourcis</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="versions" href="https://github.com/jossmair/TBI-Wan/releases/latest"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span class="doc-link-text"><strong>Téléchargements et licence</strong><small>Éditions Windows, historique et conditions</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="source" href="https://github.com/jossmair/TBI-Wan"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span class="doc-link-text"><strong>Dépôt TBI-Wan</strong><small>Code source et liste des fonctionnalités</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li></ul>
         </div>
       </div>
     </section>
@@ -213,6 +215,50 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
+    <header class="doc-banner">
+      <img class="doc-software-icon" src="../../assets/icones-dorees/tbi-wan.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+      <div><p>Documentation</p><h2 id="boss-doc-title">TBI-Wan</h2></div>
+      <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="guide" aria-controls="doc-guide"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span>Guide d’utilisation</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Téléchargements et licence</span></button><button type="button" data-doc-chapter="source" aria-controls="doc-source"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span>Dépôt TBI-Wan</span></button></nav>
+      <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-guide" class="doc-article" >
+        <h2 tabindex="-1">Guide d’utilisation</h2><p class="doc-intro">Tableau, outils, pages et raccourcis</p>
+        <p class="doc-lead">Préparez vos séances et utilisez le tableau directement en classe.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><p>Lancez TBI-Wan depuis le menu Démarrer ou son dossier portable. Le premier tableau s’ouvre sur un fond blanc, dans une fenêtre maximisée. Les onglets et les commandes de fenêtre partagent la bande blanche. La palette rassemble les fichiers, la navigation, les outils, les encres et les épaisseurs. Faire glisser sa poignée vers un bord pour l’y ancrer, ou cliquer dessus pour changer de côté.</p>
+<ul>
+<li>Les tracés, formes et textes restent des objets sélectionnables, déplaçables et effaçables dans le format <code>.tbiwan</code>.</li>
+<li>En mode Sélection, faire glisser l’objet pour le déplacer et la poignée <strong>↻</strong> pour le faire pivoter autour de son coin supérieur gauche. Le cadre et ses poignées suivent l’objet pendant la rotation, y compris pour plusieurs objets sélectionnés. Glisser sur une zone vide permet de sélectionner plusieurs objets, puis de les grouper ou de les verrouiller. Maintenir <strong>Maj</strong> permet de tracer cette sélection au-dessus d’un objet. Les poignées d’angle redimensionnent l’objet en conservant ses proportions. La petite palette permet de copier, dupliquer, mettre au premier plan, mettre à l’arrière-plan, supprimer et éditer l’objet. <strong>Ctrl+C</strong> puis <strong>Ctrl+V</strong> permettent aussi de copier un objet entre pages ou onglets.</li>
+<li>Avec l’outil Texte, cliquer pour écrire directement ou tracer un rectangle à la souris pour fixer la largeur et la hauteur initiales. Un cadre léger repère la zone de saisie. <strong>Entrée</strong> ou un clic à côté valide la création. En mode Sélection, un double-clic ou <strong>F2</strong> modifie le texte sur place, avec <strong>Ctrl+Entrée</strong> ou un clic à côté pour valider. <strong>Échap</strong> annule.</li>
+<li>Le bouton <strong>Formes</strong> donne accès aux segments, aux flèches en pointillé et à l’insertion de tableaux. Choisir le nombre de lignes et de colonnes, puis tracer le tableau. Choisir la couleur et le motif de remplissage dans le volet, ou sélectionner la dernière pastille pour laisser l’intérieur transparent. Les couleurs et l’épaisseur de tracé se règlent entre les boutons d’annulation et les outils de dessin.</li>
+<li>Dans la palette, le bouton <strong>Miniatures des pages</strong> déplie et replie le volet. Faire glisser une miniature change l’ordre des pages. Deux boutons insèrent une page blanche avant ou après la page active. <strong>Suivant</strong> crée une page blanche quand le tableau est sur sa dernière page.</li>
+<li>Les poignées de la règle, de l’équerre, du rapporteur et du compas servent à déplacer, pivoter et redimensionner les instruments. En mode Sélection, saisir le corps de l’instrument le déplace aussi. Le stylo peut suivre un bord gradué. Sur le compas, la poignée <strong>↔</strong> règle l’ouverture, la mine trace un arc en la faisant glisser et le bouton <strong>○</strong> trace le cercle entier.</li>
+<li>L’icône <strong>Minuteur</strong> de la palette ouvre le compte à rebours. Dans les réglages, faire glisser une icône de la liste pour changer sa position. La roue dentée donne aussi accès à la visibilité des icônes, au côté de la palette, au lissage du stylo et à l’affichage initial des miniatures. La version portable conserve ses réglages dans TBI-Wan.conf. L’édition Store utilise un dossier utilisateur accessible en écriture.</li>
+<li>Dans <strong>Réglages → Couleurs</strong>, choisir une pastille à modifier ou ajouter une couleur par son code hexadécimal. Sous Windows, <strong>Choisir…</strong> ouvre aussi un sélecteur visuel. La palette peut contenir jusqu’à 16 couleurs, également proposées pour le remplissage des formes.</li>
+<li>Les onglets en haut de la fenêtre permettent de passer d’un cours à l’autre et <strong>+</strong> crée un tableau. Chaque tableau conserve ses pages et son historique. Le menu de la palette donne accès aux pages, aux fonds pédagogiques, à l’export et au rapport d’ouverture.</li>
+<li><strong>Ouvrir</strong> accepte les fichiers <code>.flipchart</code> d’ActivInspire. On peut aussi déposer un fichier sur la fenêtre. Le rapport d’ouverture indique les pages reconstruites, les pages en aperçu et les objets non reconnus. Le menu de la palette propose <strong>Enregistrer en Flipchart…</strong> avec le raccourci <strong>Ctrl+Maj+S</strong>.</li>
+<li>Le clic droit ouvre les commandes de la page ou de l’objet sélectionné. Sous Windows, <strong>Ctrl+V</strong> colle une capture du presse-papiers. <strong>Ctrl+I</strong> insère une image PNG, JPEG ou BMP comme objet sur la page active. <strong>Ouvrir</strong> peut aussi charger un PNG ou un JPEG comme fond dans un onglet. <strong>Réglages → Général</strong> donne accès à l’import PDF en pages annotables, à l’export PDF et aux outils de présentation.</li>
+<li>Dans le volet <strong>Calques</strong>, faire glisser une ligne pour modifier la superposition. Le premier calque de la liste est au premier plan, le dernier à l’arrière-plan. <strong>Ctrl+Z</strong> annule le déplacement.</li>
+<li>Les cellules d’un tableau s’éditent par double-clic en mode Sélection. Après une sélection multiple, le clic droit propose <strong>Aligner et répartir…</strong>.</li>
+<li>Sur une image, le double-clic en mode Sélection lance l’OCR local de Windows. L’application remplace les zones reconnues par un fond estimé et ajoute des blocs de texte éditables. <strong>Ctrl+Z</strong> restaure l’image originale.</li>
+<li>Sur un PDF importé, <strong>Ctrl+F</strong> cherche dans le texte d’origine et passe à la page correspondante. L’export PDF conserve les flux vectoriels, le texte et les liens de ses pages. Les objets ajoutés dans le tableau s’exportent par-dessus.</li>
+<li>Le bouton <strong>Raccourcis</strong> affiche les commandes clavier. <code>Ctrl+S</code> enregistre le tableau et <code>Ctrl+Z</code> annule la dernière modification.</li>
+</ul>
+        <footer class="doc-source"><a href="https://github.com/jossmair/TBI-Wan/blob/v0.31.4/README.md#utiliser-le-tableau" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-versions" class="doc-article" hidden>
+        <h2 tabindex="-1">Téléchargements et licence</h2><p class="doc-intro">Éditions Windows, historique et conditions</p>
+        <p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Format de travail</h3><p>Le fichier <code>.tbiwan</code> conserve les pages et les objets modifiables. Utilisez PDF pour distribuer la trace de séance.</p><h3>Licence et sources</h3><p>Le dépôt publie le code sous GPL-3.0 et inclut les notices des composants. Consultez-les avec les notes de version.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/TBI-Wan/releases/latest" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-source" class="doc-article" hidden>
+        <h2 tabindex="-1">Dépôt TBI-Wan</h2><p class="doc-intro">Code source et liste des fonctionnalités</p>
+        <p>Le dépôt comprend la documentation du tableau, les fonctionnalités, les sources et les fichiers de chaque version.</p><h3>Import ActivInspire</h3><p>Le rapport d’ouverture indique les pages reconstruites, les pages en aperçu et les objets non reconnus. Vérifiez toujours votre séance importée avant de la projeter.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/TBI-Wan" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article></div>
+    </div>
+  </dialog>
 
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">

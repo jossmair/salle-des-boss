@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
+  <link rel="stylesheet" href="../../documentation.css?v=1">
+  <script src="../../documentation.js?v=1" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="gandalfabet" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -177,13 +179,13 @@
           <details><summary>Où sont stockés mes réglages et mes brouillons ?</summary><p>La version portable les garde dans le sous-dossier data. Avec l’installateur, ils se trouvent dans %LOCALAPPDATA%\Gandalfabet.</p></details>
           <details><summary>Puis-je réutiliser toutes les images ?</summary><p>Les crédits et les conditions accompagnent chaque collection. Les ressources INSEI sont réservées à un usage non commercial.</p></details>
         </div>
-        <div class="help-docs">
-          <h3>Documentation</h3>
-          <ul class="official-links">
-            <li><a href="https://github.com/jossmair/Gandalfabet"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Code source de Gandalfabet</span></a></li>
-            <li><a href="https://github.com/jossmair/Gandalfabet/releases/tag/v0.39.2"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Notes de version</span></a></li>
-            <li><a href="https://github.com/jossmair/Gandalfabet/releases/download/v0.39.2/SHA256SUMS-0.39.2.txt"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Empreintes SHA-256</span></a></li>
-          </ul>
+        <div class="help-docs boss-doc-panel">
+          <h3><img src="../../assets/documentation-livre.png" alt="" width="44" height="44" loading="lazy" decoding="async">Documentation</h3>
+          <p>Les guides, directement sur cette fiche.</p>
+          <ul class="official-links doc-list"><li><a class="doc-open" data-doc-open="guide" href="https://github.com/jossmair/Gandalfabet/blob/v0.39.2/LIRE-MOI.txt"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#classeur"></use></svg><span class="doc-link-text"><strong>Guide d’utilisation</strong><small>Créer, structurer et retrouver un cours</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="versions" href="https://github.com/jossmair/Gandalfabet/releases/tag/v0.39.2"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span class="doc-link-text"><strong>Notes de version</strong><small>Dernière publication GitHub</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="fichiers" href="https://github.com/jossmair/Gandalfabet/releases/download/v0.39.2/SHA256SUMS-0.39.2.txt"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span class="doc-link-text"><strong>Empreintes SHA-256</strong><small>Vérifier les téléchargements 0.39.2</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="source" href="https://github.com/jossmair/Gandalfabet"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span class="doc-link-text"><strong>Code source de Gandalfabet</strong><small>Développement et ressources</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li></ul>
         </div>
       </div>
     </section>
@@ -214,6 +216,37 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
+    <header class="doc-banner">
+      <img class="doc-software-icon" src="../../assets/icones-dorees/gandalfabet.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+      <div><p>Documentation</p><h2 id="boss-doc-title">Gandalfabet</h2></div>
+      <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="guide" aria-controls="doc-guide"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#classeur"></use></svg><span>Guide d’utilisation</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Notes de version</span></button><button type="button" data-doc-chapter="fichiers" aria-controls="doc-fichiers"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span>Empreintes SHA-256</span></button><button type="button" data-doc-chapter="source" aria-controls="doc-source"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span>Code source de Gandalfabet</span></button></nav>
+      <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-guide" class="doc-article" >
+        <h2 tabindex="-1">Guide d’utilisation</h2><p class="doc-intro">Créer, structurer et retrouver un cours</p>
+        <p class="doc-lead">Un traitement de texte scolaire conçu pour les cours de collège.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Préparer sa page</h3><ol><li>Choisissez votre matière, puis renseignez le bandeau de chapitre.</li><li>Rédigez le cours. Utilisez les encadrés pour distinguer définition, propriété et exemple.</li><li>En mathématiques, choisissez un modèle de formule, renseignez ses champs et vérifiez l’aperçu.</li><li>Adaptez les réglages DYS selon vos besoins de lecture.</li><li>Enregistrez en ODT ou exportez une copie PDF ou DOCX.</li></ol><h3>Retrouver son travail</h3><p>Le bouton Ouvrir accepte les anciens fichiers ECR et ODT. Dans la version portable, les préférences et brouillons sont dans le sous-dossier <code>data</code>. Avec l’installateur, ils restent dans <code>%LOCALAPPDATA%\Gandalfabet</code>.</p><h3>Ressources pédagogiques</h3><p>Consultez les crédits et licences des banques d’images. Certaines ressources réservées à un usage non commercial ne sont disponibles que dans les distributions classiques qui les incluent.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Gandalfabet/blob/v0.39.2/LIRE-MOI.txt" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-versions" class="doc-article" hidden>
+        <h2 tabindex="-1">Notes de version</h2><p class="doc-intro">Dernière publication GitHub</p>
+        <h3>Gandalfabet 0.39.2</h3><p>La version GitHub comprend l’installateur, le portable et les sources. Retrouvez les détails et les licences dans les notes officielles.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Gandalfabet/releases/tag/v0.39.2" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-fichiers" class="doc-article" hidden>
+        <h2 tabindex="-1">Empreintes SHA-256</h2><p class="doc-intro">Vérifier les téléchargements 0.39.2</p>
+        <h3>Vérifier un fichier téléchargé</h3><p>Une empreinte SHA-256 permet de comparer le fichier reçu à celui publié. Dans PowerShell, exécutez :</p><pre><code>Get-FileHash -Algorithm SHA256 "chemin\vers\fichier"</code></pre><p>Comparez les 64 caractères de l’empreinte au fichier de sommes de la version correspondante. Une correspondance ne remplace pas une signature numérique.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Gandalfabet/releases/download/v0.39.2/SHA256SUMS-0.39.2.txt" target="_blank" rel="noopener noreferrer">Télécharger le fichier des empreintes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-source" class="doc-article" hidden>
+        <h2 tabindex="-1">Code source de Gandalfabet</h2><p class="doc-intro">Développement et ressources</p>
+        <p>Le dépôt contient les sources Rust, les notices des ressources, les instructions de compilation et les éditions publiées. Pour contribuer, consultez le README et les licences.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/Gandalfabet" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article></div>
+    </div>
+  </dialog>
 
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">

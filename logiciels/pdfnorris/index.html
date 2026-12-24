@@ -31,6 +31,8 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
+  <link rel="stylesheet" href="../../documentation.css?v=1">
+  <script src="../../documentation.js?v=1" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="pdfnorris" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -160,14 +162,13 @@
           <details><summary>Que faut-il contrôler après export ?</summary><p>Relisez le texte reconnu et vérifiez la mise en page, les tableaux et les formules dans le document exporté.</p></details>
           <details><summary>Quelle taille de document puis-je ouvrir ?</summary><p>La version documentée accepte des fichiers jusqu’à 256 Mio.</p></details>
         </div>
-        <div class="help-docs">
-          <h3>Documentation</h3>
-          <ul class="official-links">
-            <li><a href="https://github.com/jossmair/PDFnorris#bien-démarrer"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Guide de démarrage</span></a></li>
-            <li><a href="https://github.com/jossmair/PDFnorris/blob/main/PAGES.md"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Gestion des pages</span></a></li>
-            <li><a href="https://github.com/jossmair/PDFnorris/blob/main/VALIDATION.md"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Validation et limites</span></a></li>
-            <li><a href="https://github.com/jossmair/PDFnorris/releases/latest"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Versions et fichiers</span></a></li>
-          </ul>
+        <div class="help-docs boss-doc-panel">
+          <h3><img src="../../assets/documentation-livre.png" alt="" width="44" height="44" loading="lazy" decoding="async">Documentation</h3>
+          <p>Les guides, directement sur cette fiche.</p>
+          <ul class="official-links doc-list"><li><a class="doc-open" data-doc-open="demarrer" href="https://github.com/jossmair/PDFnorris#bien-démarrer"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span class="doc-link-text"><strong>Guide de démarrage</strong><small>Ouvrir, modifier et enregistrer un PDF</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="pages" href="https://github.com/jossmair/PDFnorris/blob/main/PAGES.md"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#pages"></use></svg><span class="doc-link-text"><strong>Gestion des pages</strong><small>Sélection, déplacement et extraction de pages</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="limites" href="https://github.com/jossmair/PDFnorris/blob/main/VALIDATION.md"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ocr"></use></svg><span class="doc-link-text"><strong>Validation et limites</strong><small>Ce que le format PDF permet réellement</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="versions" href="https://github.com/jossmair/PDFnorris/releases/latest"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span class="doc-link-text"><strong>Versions et fichiers</strong><small>Téléchargements et historique</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li></ul>
         </div>
       </div>
     </section>
@@ -198,6 +199,51 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
+    <header class="doc-banner">
+      <img class="doc-software-icon" src="../../assets/icones-dorees/pdfnorris.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+      <div><p>Documentation</p><h2 id="boss-doc-title">PDFnorris</h2></div>
+      <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="demarrer" aria-controls="doc-demarrer"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span>Guide de démarrage</span></button><button type="button" data-doc-chapter="pages" aria-controls="doc-pages"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#pages"></use></svg><span>Gestion des pages</span></button><button type="button" data-doc-chapter="limites" aria-controls="doc-limites"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ocr"></use></svg><span>Validation et limites</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Versions et fichiers</span></button></nav>
+      <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-demarrer" class="doc-article" >
+        <h2 tabindex="-1">Guide de démarrage</h2><p class="doc-intro">Ouvrir, modifier et enregistrer un PDF</p>
+        <p class="doc-lead">Corrigez et annotez vos PDF directement sur votre PC.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Votre premier PDF</h3><ol><li>Depuis l’accueil, ouvrez un document ou glissez-le dans la fenêtre.</li><li>En mode <strong>Lecture</strong>, recherchez un passage ou annotez le cours.</li><li>Passez en <strong>Modifier</strong>, sélectionnez un bloc et utilisez le panneau de droite pour retoucher son contenu ou sa mise en forme.</li><li>Enregistrez une copie et vérifiez le résultat avant de diffuser le document.</li></ol><h3>OCR et export</h3><p>Pour un scan, l’OCR utilise les langues disponibles dans Windows. Relisez le texte reconnu et vérifiez les formules et tableaux dans l’export DOCX ou ODT.</p><h3>Adapter l’affichage</h3><p>Le globe permet de choisir la langue. <kbd>F1</kbd> ouvre l’aide, les réglages de taille d’interface et la récupération des brouillons ; <kbd>F11</kbd> active le plein écran.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/PDFnorris#bien-démarrer" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-pages" class="doc-article" hidden>
+        <h2 tabindex="-1">Gestion des pages</h2><p class="doc-intro">Sélection, déplacement et extraction de pages</p>
+        <p>Dans les miniatures de Lecture, Modifier ou Pages :</p>
+<ul>
+<li>Un clic sélectionne une page.</li>
+<li><strong>Ctrl + clic</strong> ajoute ou retire une page de la sélection.</li>
+<li><strong>Maj + clic</strong> sélectionne une plage depuis la dernière page choisie.</li>
+<li><strong>Ctrl + Maj + clic</strong> ajoute cette plage à la sélection existante.</li>
+<li>Les cadres bleus indiquent les pages sélectionnées.</li>
+</ul>
+<p>Glissez une miniature sélectionnée : les pages sélectionnées se déplacent ensemble, dans leur ordre d'origine. Le repère d'insertion indique leur place ; l'aperçu indique leur nombre. Glisser une page extérieure à la sélection repart de cette page seule. Échap annule un glissement.</p>
+<p>Le clic droit conserve le groupe si la page en fait partie, sinon il sélectionne uniquement la page visée. Le menu propose duplication, suppression, rotation, déplacement et <strong>Extraire vers un nouveau PDF</strong>. Une page blanche s'insère après la page visée, même quand plusieurs pages sont sélectionnées.</p>
+<p>Les copies sont insérées ensemble après la dernière page sélectionnée. Les déplacements numériques désignent la position de la première page du groupe dans le document obtenu. Chaque opération groupée s'annule en une seule fois. Après annulation ou rétablissement, la sélection revient à la page active pour éviter de réutiliser des indices qui désigneraient d'autres pages.</p>
+<p>En mode Pages, <strong>Ctrl+A</strong> sélectionne toutes les pages, <strong>Maj+flèche gauche/droite</strong> étend une plage, <strong>Échap</strong> revient à la page active et <strong>Suppr</strong> supprime la sélection. Le document conserve toujours au moins une page. Les raccourcis ne suppriment pas de pages pendant la saisie dans un champ de texte.</p>
+<p>L'extraction ouvre un nouvel onglet non enregistré ; <strong>Ctrl+S</strong> permet de choisir son fichier. Le document source et son historique restent intacts. La sélection de pages est indépendante pour chaque onglet pendant la session ; elle n'est pas enregistrée dans les brouillons de récupération. Les permissions PDF de copie s'appliquent à l'extraction ; les mutations respectent les permissions et la confirmation de modification des documents signés.</p>
+<h3>Périmètre vérifié</h3>
+<p>Les tests synthétiques couvrent les pages non consécutives, les rotations et formats mixtes, les liens internes explicites, un signet, les commentaires, un champ AcroForm simple lors du déplacement, les copies indépendantes, la réouverture et l'historique. Les rendus des copies et extractions sont comparés pixel par pixel à leurs sources. Cela ne valide pas toutes les structures de formulaires, actions JavaScript, portfolios, liens externes ou documents balisés. Pour copier des pages dans un autre PDF ouvert, glissez les miniatures vers son onglet et maintenez le pointeur dessus un court instant. Le PDF cible s’ouvre sans perdre les pages en main. Déposez ensuite avant ou après une miniature, en suivant le repère d’insertion bleu. Le source ne perd aucune page et le groupe reste sélectionné à l’arrivée. Déposer directement sur un onglet ajoute en fin. Le clic droit propose aussi « Copier vers un autre PDF ». Annuler dans le PDF d’arrivée retire l’ajout en une fois. Échap ou un dépôt hors cible annule le transfert et revient au source, sans valider les brouillons du document survolé.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/PDFnorris/blob/main/PAGES.md" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-limites" class="doc-article" hidden>
+        <h2 tabindex="-1">Validation et limites</h2><p class="doc-intro">Ce que le format PDF permet réellement</p>
+        <p class="doc-lead">Le résultat dépend de la structure interne de chaque PDF.</p><h3>Édition et OCR</h3><ul><li>Les polices intégrées, les images ou les tracés peuvent limiter l’édition directe.</li><li>Un scan demande parfois une reconnaissance de texte. Relisez toujours le résultat.</li><li>Une exportation Word ou LibreOffice n’est pas garantie identique à la mise en page originale.</li></ul><h3>Contrôles</h3><p>Conservez le document d’origine, contrôlez la page modifiée et vérifiez la réouverture avant la diffusion. Le journal de validation détaille les essais, leurs dates, les critères et les limites restant à vérifier ; il ne constitue pas une garantie universelle.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/PDFnorris/blob/main/VALIDATION.md" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-versions" class="doc-article" hidden>
+        <h2 tabindex="-1">Versions et fichiers</h2><p class="doc-intro">Téléchargements et historique</p>
+        <p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Quelle édition choisir ?</h3><p>Le Microsoft Store fournit le paquet signé par le Store. Les éditions GitHub sont destinées à l’installation classique ou à un dossier portable. Les versions des deux canaux peuvent différer.</p><p>Les nouveautés, fichiers et empreintes de chaque version sont disponibles dans l’historique officiel.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/PDFnorris/releases/latest" target="_blank" rel="noopener noreferrer">Voir les versions GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article></div>
+    </div>
+  </dialog>
 
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">

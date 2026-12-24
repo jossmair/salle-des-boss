@@ -35,6 +35,8 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
+  <link rel="stylesheet" href="../../documentation.css?v=1">
+  <script src="../../documentation.js?v=1" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="keygolas" id="haut">
   <a class="skip" href="#fiche">Aller à la fiche</a>
@@ -196,13 +198,13 @@
           <details><summary>Comment retrouver ou déplacer le clavier ?</summary><p>Cliquez sur l’orbe pour ouvrir le clavier, ou faites glisser l’orbe verticalement pour le déplacer.</p></details>
           <details><summary>Où sont enregistrés les profils ?</summary><p>Les profils et réglages restent sur le PC.</p></details>
         </div>
-        <div class="help-docs">
-          <h3>Documentation</h3>
-          <ul class="official-links">
-            <li><a href="https://github.com/jossmair/KeyGolas"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Code source et documentation</span></a></li>
-            <li><a href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/SHA256SUMS-1.3.11.txt"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Empreintes SHA-256</span></a></li>
-            <li><a href="confidentialite.html"><span class="glyph glyph-documentation" aria-hidden="true"></span><span>Confidentialité</span></a></li>
-          </ul>
+        <div class="help-docs boss-doc-panel">
+          <h3><img src="../../assets/documentation-livre.png" alt="" width="44" height="44" loading="lazy" decoding="async">Documentation</h3>
+          <p>Les guides, directement sur cette fiche.</p>
+          <ul class="official-links doc-list"><li><a class="doc-open" data-doc-open="guide" href="https://github.com/jossmair/KeyGolas#guide-dutilisation"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#raccourci"></use></svg><span class="doc-link-text"><strong>Guide d’utilisation</strong><small>Remapper clavier et souris, clavier virtuel</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="fichiers" href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/SHA256SUMS-1.3.11.txt"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span class="doc-link-text"><strong>Empreintes SHA-256</strong><small>Vérifier les fichiers de la version 1.3.11</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="confidentialite" href="confidentialite.html"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span class="doc-link-text"><strong>Confidentialité</strong><small>Traitement local, profils et presse-papiers</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li>
+<li><a class="doc-open" data-doc-open="source" href="https://github.com/jossmair/KeyGolas"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span class="doc-link-text"><strong>Code source et documentation</strong><small>Sources, versions et suivi des problèmes</small></span><svg class="doc-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></a></li></ul>
         </div>
       </div>
     </section>
@@ -233,6 +235,87 @@
       </nav>
     </div>
   </footer>
+
+  <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
+    <header class="doc-banner">
+      <img class="doc-software-icon" src="../../assets/icones-dorees/keygolas.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+      <div><p>Documentation</p><h2 id="boss-doc-title">KeyGolas</h2></div>
+      <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="guide" aria-controls="doc-guide"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#raccourci"></use></svg><span>Guide d’utilisation</span></button><button type="button" data-doc-chapter="fichiers" aria-controls="doc-fichiers"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span>Empreintes SHA-256</span></button><button type="button" data-doc-chapter="confidentialite" aria-controls="doc-confidentialite"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span>Confidentialité</span></button><button type="button" data-doc-chapter="source" aria-controls="doc-source"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span>Code source et documentation</span></button></nav>
+      <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-guide" class="doc-article" >
+        <h2 tabindex="-1">Guide d’utilisation</h2><p class="doc-intro">Remapper clavier et souris, clavier virtuel</p>
+        <p class="doc-lead">Adaptez les gestes au clavier et à la souris selon vos besoins.</p><p>Les adaptations sont actives à chaque lancement. Les touches, actions et options enregistrées sont conservées. L’interrupteur <strong>Actif</strong>, en haut, permet de mettre les adaptations en pause sans les effacer.</p>
+<ul>
+<li><strong>Ajouter une touche</strong> : choisir une touche, puis son action. Par exemple : clic gauche maintenu, double-clic, Ctrl + C ou un texte.</li>
+<li><strong>Ctrl + V</strong> : le collage reste prioritaire lorsque Ctrl gauche ou droit sert au clic souris. Le clic est relâché et Ctrl agit comme modificateur jusqu’à son relâchement ; les adaptations du clavier sont conservées.</li>
+<li><strong>Clic gauche</strong> et <strong>Clic droit</strong> : comme une vraie souris, le bouton reste enfoncé tant que la touche est appuyée, pour cliquer ou glisser.</li>
+<li><strong>Clic gauche maintenu</strong> : garder la touche appuyée pour glisser, puis la relâcher pour déposer.</li>
+<li><strong>Clic droit maintenu</strong> : même fonctionnement avec le bouton droit.</li>
+<li><strong>Poubelle</strong>, à droite d’une ligne : supprimer cette ligne. Les autres touches et profils sont conservés. Une sauvegarde est créée avant la suppression.</li>
+<li><strong>Suite de touches</strong> : enchaîner plusieurs touches ou raccourcis avec un seul appui. Ajouter les étapes dans l’ordre, puis enregistrer. Par exemple : Ctrl + A → Tabulation → Entrée. F12 interrompt la suite.</li>
+<li><strong>Inverser chiffres et caractères</strong> : taper directement les chiffres de la rangée supérieure. Utiliser Maj pour les symboles AZERTY.</li>
+<li><strong>Flèches de défilement</strong> : cliquer dans la zone à faire défiler, puis rester sur l’une des flèches en croissant autour de l’orbe. Leur zone de survol mesure 54 × 28 pixels logiques pour faciliter le maintien du pointeur. Le défilement suit la dernière zone cliquée ; survoler une autre zone ne change pas la cible. Quitter la flèche arrête le défilement. Décocher l’option sur l’accueil pour masquer les flèches ; ce choix est mémorisé. La pause arrête aussi le défilement.</li>
+<li><strong>Clavier virtuel</strong> : afficher ou masquer l’orbe turquoise, au-dessus de celle de Transcrinator.</li>
+<li><strong>Options → Au démarrage → Démarrer avec Windows</strong> : lancer KeyGolas à l’ouverture de la session.</li>
+<li><strong>Actif / En pause</strong> : désactiver l’interrupteur pour retrouver le clavier d’origine ; le réactiver pour reprendre les adaptations.</li>
+<li><strong>Tout réinitialiser</strong> : retrouver tous les réglages d’origine, après confirmation.</li>
+</ul>
+<p>Le bouton <strong>Mettre en pause · F12</strong> arrête immédiatement les adaptations et libère les touches et clics maintenus. <strong>F12</strong> fait la même chose depuis le clavier physique. Le bouton affiche <strong>En pause</strong> une fois les adaptations arrêtées.</p>
+<p><strong>Options</strong> regroupe les aides de frappe, la vitesse de la souris et les sauvegardes. <strong>Sauvegarder mes réglages</strong> crée un fichier ; <strong>Charger une sauvegarde</strong> ajoute les claviers sauvegardés et sélectionne celui qui était utilisé, en conservant les claviers déjà présents.</p>
+<p><strong>Claviers enregistrés</strong> permet de garder plusieurs réglages, de les copier ou de changer leur nom. <strong>Dépannage → Relancer les commandes souris</strong> redémarre le service sans changer les affectations. Les remises à zéro sont regroupées dans cette fenêtre.</p>
+<p>La fenêtre principale mesure <strong>680 × 550 pixels</strong>, comme Transcrinator, et peut être réduite à 600 × 480. Les fenêtres de réglage ont le même en-tête turquoise ; Échap les ferme.</p>
+<h3>Clavier virtuel</h3>
+<p><strong>Clic droit sur l’orbe</strong> : retrouver le même menu que près de l’horloge, avec Ouvrir KeyGolas, Mettre en pause / Activer et Quitter KeyGolas.</p>
+<p><strong>Effacer</strong>, en bas du clavier, supprime le caractère avant le curseur dans le champ choisi. Le bouton reste disponible sur toutes les pages et fonctionne même sans texte préparé. Il conserve le texte préparé dans le clavier. <strong>Vider</strong>, en haut, efface ce texte préparé.</p>
+<p><strong>Un champ est caché derrière le clavier ?</strong> Cliquer sur <strong>Choisir où écrire</strong> : le clavier disparaît. Cliquer dans le champ souhaité, ou faire glisser pour sélectionner du texte. Après le relâchement de la souris, le clavier revient automatiquement avec le texte préparé intact. Cliquer ensuite sur <strong>Insérer</strong>. L’orbe permet aussi de revenir au clavier sans choisir un nouveau champ.</p>
+<ol>
+<li>Cliquer dans votre document et placer le curseur, ou sélectionner le texte à remplacer.</li>
+<li>Cliquer sur l’orbe turquoise en bas à droite.</li>
+<li>Préparer le texte avec les touches, les accents, les signes ou les emojis.</li>
+<li>Cliquer <strong>Insérer</strong> : le texte est collé dans le dernier champ sélectionné.</li>
+</ol>
+<p>Le clavier et l’orbe ne prennent pas le focus du document. Vous pouvez sélectionner un autre champ ou une autre application après l’ouverture du clavier, même avec un texte déjà préparé : <strong>Insérer</strong> suit ce nouveau choix, sans rouvrir le clavier. Le texte remplace la sélection du champ choisi. Le presse-papiers est restauré après le collage ; une nouvelle copie effectuée entre-temps est conservée. Si la cible est fermée ou si Windows refuse l’insertion, le brouillon reste dans le clavier.</p>
+<ul>
+<li><strong>Clavier</strong> : lettres AZERTY, chiffres directs, Maj, Verr. Maj et AltGr. Entrée et Tab ajoutent un saut de ligne ou une tabulation au texte préparé.</li>
+<li><strong>Caractères</strong> : accents, symboles et emojis en un clic ; <strong>Unicode</strong> permet d’ajouter un caractère par son code, par exemple 20AC pour € ou 1F600 pour 😀.</li>
+<li><strong>Touches</strong> : navigation, fonctions F1 à F24, pavé numérique, volume et lecture. Ces touches agissent directement dans le document.</li>
+<li><strong>Ctrl, Alt ou Win puis une touche</strong> : exécuter le raccourci directement dans le document. Les modificateurs se relâchent après la combinaison.</li>
+<li><strong>F12</strong> garde son rôle de pause des adaptations, y compris sur le clavier virtuel.</li>
+</ul>
+<p>Faites glisser la barre <strong>⠿ Clavier</strong> pour déplacer le clavier, y compris sur un autre écran. Les onglets sont à gauche et les actions à droite pour réduire la hauteur. Son format est limité à <strong>900 × 320 pixels logiques</strong> et se réajuste au moniteur pour conserver des rangées rapprochées. Son fond légèrement transparent laisse voir le document, tandis que les touches restent opaques et lisibles. Le document garde le focus et sa sélection. La position choisie sur chaque écran est retrouvée à la réouverture pendant la session.</p>
+<p>Le bouton × masque le clavier en conservant le texte préparé. L’option <strong>Clavier virtuel</strong> est mémorisée. L’orbe mesure <strong>36 × 36 pixels</strong>, comme celle de Transcrinator, et suit le pointeur d’un écran à l’autre, y compris lorsque les écrans ont des échelles différentes. Son cœur s’anime en turquoise, sans anneaux autour. Elle se place au-dessus de l’orbe de Transcrinator lorsqu’elle est détectée sur cet écran. Le démarrage Windows est réglé séparément dans <strong>Options → Au démarrage</strong>.</p>
+<p>La croix masque la fenêtre près de l’horloge. Le menu de l’icône permet de la rouvrir ou de quitter KeyGolas.</p>
+<p>Les réglages sont enregistrés automatiquement dans <code>%APPDATA%/Fortinatus/settings.json</code>. Les remises à zéro et le chargement d’une sauvegarde créent une copie dans le sous-dossier <code>sauvegardes</code>. <strong>Options → Charger une sauvegarde</strong> permet de récupérer les touches enregistrées. L’ouverture masquée et le démarrage Windows conservent leurs réglages actuels.</p>
+<p>Pour conserver le fonctionnement habituel d’une touche malgré l’inversion des chiffres et caractères ou les aides de frappe, choisir l’action <strong>Fonction normale</strong> dans sa fenêtre de modification.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/KeyGolas#guide-dutilisation" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-fichiers" class="doc-article" hidden>
+        <h2 tabindex="-1">Empreintes SHA-256</h2><p class="doc-intro">Vérifier les fichiers de la version 1.3.11</p>
+        <h3>Vérifier un fichier téléchargé</h3><p>Une empreinte SHA-256 permet de comparer le fichier reçu à celui publié. Dans PowerShell, exécutez :</p><pre><code>Get-FileHash -Algorithm SHA256 "chemin\vers\fichier"</code></pre><p>Comparez les 64 caractères de l’empreinte au fichier de sommes de la version correspondante. Une correspondance ne remplace pas une signature numérique.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/KeyGolas/releases/download/v1.3.11/SHA256SUMS-1.3.11.txt" target="_blank" rel="noopener noreferrer">Télécharger le fichier des empreintes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-confidentialite" class="doc-article" hidden>
+        <h2 tabindex="-1">Confidentialité</h2><p class="doc-intro">Traitement local, profils et presse-papiers</p>
+        
+<p>KeyGolas est édité par JossTice. Le logiciel fonctionne localement sur votre PC Windows : aucun compte n’est nécessaire et le logiciel n’envoie pas vos données à un serveur.</p>
+<h3>Clavier, souris et presse-papiers</h3>
+<p>Quand les adaptations sont actives, KeyGolas traite les événements du clavier et de la souris nécessaires aux fonctions choisies. Il ne conserve pas d’historique des frappes. Le clavier virtuel peut utiliser temporairement le presse-papiers pour insérer le texte que vous lui demandez d’écrire.</p>
+<h3>Réglages et profils</h3>
+<p>Les profils, raccourcis et textes que vous choisissez d’enregistrer, ainsi que leurs sauvegardes, restent sur votre PC. Vous pouvez les modifier ou les retirer dans le logiciel. Si vous exportez un profil, conservez ou partagez ce fichier comme vous le feriez pour tout fichier contenant vos réglages personnels.</p>
+<h3>Questions</h3>
+<p>Pour une question sur le fonctionnement du logiciel, consultez le <a href="https://github.com/jossmair/KeyGolas/issues">suivi public du projet</a>. N’y publiez pas de données personnelles ni de profils non anonymisés.</p>
+
+        <footer class="doc-source"><a href="confidentialite.html">Lire la politique de confidentialité <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article>
+<article id="doc-source" class="doc-article" hidden>
+        <h2 tabindex="-1">Code source et documentation</h2><p class="doc-intro">Sources, versions et suivi des problèmes</p>
+        <p>Retrouvez le guide d’utilisation, les captures, les fichiers de version et le code du logiciel dans le dépôt.</p><p>Pour signaler un problème, précisez la version et les actions configurées, sans communiquer de profils ou textes personnels.</p>
+        <footer class="doc-source"><a href="https://github.com/jossmair/KeyGolas" target="_blank" rel="noopener noreferrer">Consulter le document d’origine <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+      </article></div>
+    </div>
+  </dialog>
 
   <dialog class="capture-viewer" aria-labelledby="viewer-title">
     <header class="cv-toolbar">
