@@ -35,3 +35,7 @@ body[data-film] main.product .smartscreen-help .smart-credit { font-size:.78rem;
 .smart-mark { position:absolute; border:clamp(2px,.35vw,4px) solid #ff1d22; box-shadow:0 0 0 1px #fff9; border-radius:3px; pointer-events:none; box-sizing:border-box; }
 .smart-shot-info .smart-mark { left:3.03%; top:27.37%; width:40.23%; height:5.01%; }
 .smart-shot-run .smart-mark { left:32.67%; top:87.03%; width:34.16%; height:9.23%; }
+
+/* Coins doux des deux captures, sans modification de l’image d’origine. */
+.smart-shot { border-radius:.65rem; overflow:hidden; }
+.smart-shot img { border-radius:inherit; }
