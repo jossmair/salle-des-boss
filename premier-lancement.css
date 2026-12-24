@@ -1,0 +1,30 @@
+/* Aide au premier lancement : conseils de sécurité et captures Microsoft non retouchées. */
+body[data-film] main.product .smartscreen-help {
+  margin:1.35rem 0 0; padding:1.1rem 0 0; border-top:1px solid color-mix(in srgb,var(--tone) 24%,#263849);
+}
+body[data-film] main.product .smartscreen-help h3 {
+  display:flex; align-items:center; gap:.6rem; font-size:clamp(1.05rem,2.1vw,1.35rem); line-height:1.25; color:var(--tone); margin:0 0 .65rem;
+}
+.smart-shield { width:1.65rem; height:1.65rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+body[data-film] main.product .smartscreen-help p { margin:.45rem 0 .7rem; max-width:76ch; color:#d5e4ef; line-height:1.55; }
+.smart-check { border-left:3px solid var(--tone); background:color-mix(in srgb,var(--tone) 5%,#142639); padding:.75rem .9rem; border-radius:.4rem; margin:.9rem 0; }
+.smart-check strong { color:#f1f7fc; }
+.smart-check ul { margin:.55rem 0; padding-left:1.2rem; }
+.smart-check li { margin:.3rem 0; line-height:1.5; color:#d5e4ef; }
+.smart-check li::marker { color:var(--tone); }
+body[data-film] main.product .smartscreen-help .smart-subtitle { font-weight:700; color:#eef5fb; margin-top:1rem; }
+.smart-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:.75rem 0 .85rem; max-width:63rem; }
+body[data-film] main.product .smart-step { display:grid; align-content:start; grid-template-rows:auto 1fr; gap:.75rem; min-width:0; margin:0; padding:.9rem; border:1px solid color-mix(in srgb,var(--tone) 24%,#263849); border-radius:.7rem; background:linear-gradient(145deg,#172b3b,#102030); }
+.smart-step figcaption { display:grid; grid-template-columns:1.8rem minmax(0,1fr); align-items:start; gap:.6rem; }
+.smart-step .smart-number { width:1.8rem; height:1.8rem; display:grid; place-items:center; font-weight:800; color:var(--tone); border:1px solid color-mix(in srgb,var(--tone) 55%,#263849); border-radius:50%; background:#0b1726; }
+.smart-step h4 { margin:.1rem 0 .3rem; font-family:var(--heading); font-size:1.03rem; color:#f0f7ff; line-height:1.3; }
+body[data-film] main.product .smartscreen-help .smart-step p { margin:0; font-size:.94rem; line-height:1.5; }
+.smart-step img { display:block; width:auto; height:auto; max-width:100%; max-height:21rem; object-fit:contain; margin:auto; }
+.smart-stop { margin:.9rem 0 .6rem; padding:.8rem .9rem; background:#321c22; border:1px solid #a25456; border-radius:.5rem; color:#ffe6e4; line-height:1.5; font-size:.93rem; }
+body[data-film] main.product .smartscreen-help .smart-credit { font-size:.78rem; color:#aebfd0; line-height:1.45; }
+.smart-credit a { color:var(--tone); text-decoration:underline; text-underline-offset:.16em; }
+@media (max-width:760px) {
+  .smart-steps { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+  body[data-film] main.product .smart-step { padding:.75rem; }
+  .smart-step img { max-height:none; }
+}
