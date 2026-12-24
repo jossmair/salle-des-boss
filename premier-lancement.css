@@ -61,3 +61,17 @@ body[data-film] main.product .smartscreen-help .smart-credit { font-size:.78rem;
     .smart-steps::after { transform:translateY(3.2rem); }
   }
 }
+
+/* Un seul indicateur d’ouverture : le pictogramme coloré remplace le marqueur natif. */
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) > summary {
+  display:flex; align-items:center; gap:.55rem; list-style:none;
+}
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) > summary::-webkit-details-marker { display:none; }
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) > summary::marker { content:""; }
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run) > summary .first-run-picto {
+  flex:none; margin:0; transform:rotate(0deg);
+}
+body[data-film] main.product :is(.fiche-first-run,.vox-first-run)[open] > summary .first-run-picto { transform:rotate(90deg); }
+@media (prefers-reduced-motion:no-preference) {
+  body[data-film] main.product :is(.fiche-first-run,.vox-first-run) > summary .first-run-picto { transition:transform .18s ease; }
+}
