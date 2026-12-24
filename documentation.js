@@ -2,6 +2,7 @@
   const dialog = document.getElementById("boss-documentation");
   if (!dialog || typeof dialog.showModal !== "function") return;
   const reader = dialog.querySelector(".doc-reader");
+  const mobileChoice = dialog.querySelector(".doc-mobile-select");
   const chapters = [...dialog.querySelectorAll("[data-doc-chapter]")];
   const articles = [...dialog.querySelectorAll(".doc-article")];
   let opener = null;
@@ -13,6 +14,7 @@
       if (b.dataset.docChapter === id) b.setAttribute("aria-current","true");
       else b.removeAttribute("aria-current");
     });
+    if (mobileChoice) mobileChoice.value = id;
     reader.scrollTop = 0;
     if (focus) article.querySelector("h2").focus({preventScroll:true});
     const active = chapters.find(b => b.dataset.docChapter === id);
@@ -35,6 +37,7 @@
     });
   });
   chapters.forEach(button => button.addEventListener("click", () => select(button.dataset.docChapter)));
+  mobileChoice?.addEventListener("change", () => select(mobileChoice.value));
   dialog.querySelector(".doc-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => {
     if (e.target === dialog) {
