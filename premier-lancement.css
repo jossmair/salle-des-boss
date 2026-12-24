@@ -42,3 +42,22 @@ body[data-film] main.product .smartscreen-help .smart-credit { font-size:.78rem;
 
 /* Retire le mince liseré blanc natif en haut et à gauche de la seconde capture. */
 .smart-shot-run { clip-path:inset(.6% 0 0 .6% round .65rem); }
+
+/* Sur ordinateur, les deux légendes partagent la même rangée puis les
+   captures aussi. La flèche est décorative et reste absente sur mobile. */
+@media (min-width:761px) {
+  .smart-steps { grid-template-columns:minmax(0,1fr) clamp(2rem,3.8vw,2.8rem) minmax(0,1fr); column-gap:.45rem; row-gap:.75rem; position:relative; }
+  body[data-film] main.product .smart-step:first-child { grid-column:1; }
+  body[data-film] main.product .smart-step:last-child { grid-column:3; }
+  .smart-steps::after { content:""; display:block; width:clamp(1.7rem,3vw,2.2rem); height:2.2rem; background:var(--tone); justify-self:center; align-self:center; grid-column:2; grid-row:1; pointer-events:none; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .smart-shot-run { transform:translateY(-.6%); }
+  @supports (grid-template-rows:subgrid) {
+    .smart-steps { grid-template-rows:auto auto; }
+    body[data-film] main.product .smart-step { grid-row:1 / span 2; grid-template-rows:subgrid; row-gap:.75rem; align-content:stretch; }
+    .smart-steps::after { grid-row:2; }
+  }
+  @supports not (grid-template-rows:subgrid) {
+    .smart-step figcaption { min-height:8rem; }
+    .smart-steps::after { transform:translateY(3.2rem); }
+  }
+}
