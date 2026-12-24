@@ -28,3 +28,10 @@ body[data-film] main.product .smartscreen-help .smart-credit { font-size:.78rem;
   body[data-film] main.product .smart-step { padding:.75rem; }
   .smart-step img { max-height:none; }
 }
+
+/* Encadrements superposés : les captures d’origine restent exactes. */
+.smart-shot { position:relative; width:min(100%,27rem); max-width:100%; align-self:start; justify-self:center; line-height:0; }
+.smart-shot img { width:100%; max-height:none; height:auto; display:block; margin:0; }
+.smart-mark { position:absolute; border:clamp(2px,.35vw,4px) solid #ff1d22; box-shadow:0 0 0 1px #fff9; border-radius:3px; pointer-events:none; box-sizing:border-box; }
+.smart-shot-info .smart-mark { left:3.03%; top:27.37%; width:40.23%; height:5.01%; }
+.smart-shot-run .smart-mark { left:32.67%; top:87.03%; width:34.16%; height:9.23%; }
