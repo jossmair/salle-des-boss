@@ -75,3 +75,8 @@ body[data-film] main.product :is(.fiche-first-run,.vox-first-run)[open] > summar
 @media (prefers-reduced-motion:no-preference) {
   body[data-film] main.product :is(.fiche-first-run,.vox-first-run) > summary .first-run-picto { transition:transform .18s ease; }
 }
+
+/* Nom de fichier anonymisé hors de la fiche PDFnorris : il s’agit d’une
+   capture illustrative, pas d’une capture du logiciel présenté. */
+.smart-shot-run { container-type:inline-size; }
+.smart-file-redacted { position:absolute; left:19.8%; top:30.9%; width:19.5%; height:3.85%; display:grid; place-items:center; box-sizing:border-box; background:#074b82; color:#fff; font:500 clamp(8px,2.4cqw,14px)/1 "Segoe UI",sans-serif; border-radius:2px; white-space:nowrap; pointer-events:none; }
