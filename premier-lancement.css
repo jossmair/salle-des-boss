@@ -39,3 +39,6 @@ body[data-film] main.product .smartscreen-help .smart-credit { font-size:.78rem;
 /* Coins doux des deux captures, sans modification de l’image d’origine. */
 .smart-shot { border-radius:.65rem; overflow:hidden; }
 .smart-shot img { border-radius:inherit; }
+
+/* Retire le mince liseré blanc natif en haut et à gauche de la seconde capture. */
+.smart-shot-run { clip-path:inset(.6% 0 0 .6% round .65rem); }
