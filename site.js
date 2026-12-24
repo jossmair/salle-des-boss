@@ -11,7 +11,49 @@ if (viewer?.showModal) {
   const navigation = viewer.querySelector(".cv-navigation");
   const count = viewer.querySelector(".cv-count");
   const links = [...document.querySelectorAll("a.capture, a[data-capture]")];
-  const gallerySelector = "[data-carousel], .keygolas-capture-grid, .cards";
+  const gallerySelector = "[data-carousel], .keygolas-capture-grid";
+  let homeGalleries = {};
+  try {
+    const data = document.querySelector("#home-gallery-data");
+    if (data) homeGalleries = JSON.parse(data.textContent);
+  } catch {
+    // The clicked capture remains available even if gallery metadata is missing.
+  }
+
+  function captureRecord(link) {
+    const image = link.querySelector("img");
+    return {
+      href: link.href,
+      alt: image?.alt || "",
+      title: link.dataset.viewerTitle
+        || link.closest(".card")?.querySelector("h3")?.textContent?.trim()
+        || link.getAttribute("aria-label")?.replace(/^Agrandir\s*:\s*/, "")
+        || image?.alt || "Aperçu",
+    };
+  }
+
+  function galleryFor(link) {
+    const card = link.closest(".cards .card[id]");
+    if (card) {
+      const current = captureRecord(link);
+      const name = card.querySelector("h3")?.textContent?.trim() || current.title;
+      const entries = homeGalleries[card.id];
+      if (!Array.isArray(entries) || !entries.length) return {entries: [current], index: 0};
+      const items = entries.map(item => ({
+        href: new URL(item.href, document.baseURI).href,
+        alt: item.alt,
+        title: name + " · " + item.title,
+      }));
+      const index = items.findIndex(item => item.href === current.href);
+      // Start on the enlarged cover capture, then show all the other
+      // captures of this software in their fiche order.
+      if (index >= 0) return {entries: [items[index], ...items.filter((_, i) => i !== index)], index: 0};
+      return {entries: [current, ...items], index: 0};
+    }
+    const group = link.closest(gallerySelector);
+    const members = group ? links.filter(item => item.closest(gallerySelector) === group) : [link];
+    return {entries: members.map(captureRecord), index: members.indexOf(link)};
+  }
   let gallery = [];
   let active = 0;
   let opener;
@@ -43,20 +85,16 @@ if (viewer?.showModal) {
 
   function show(index) {
     active = (index + gallery.length) % gallery.length;
-    const link = gallery[active];
-    const image = link.querySelector("img");
-    title.textContent = link.dataset.viewerTitle
-      || link.closest(".card")?.querySelector("h3")?.textContent
-      || link.getAttribute("aria-label")?.replace(/^Agrandir\s*:\s*/, "")
-      || image.alt || "Aperçu";
+    const capture = gallery[active];
+    title.textContent = capture.title;
     navigation.hidden = gallery.length < 2;
     count.textContent = `${active + 1} / ${gallery.length}`;
     setZoom(false);
     error.hidden = true;
     preview.hidden = true;
     zoom.disabled = true;
-    preview.alt = image.alt;
-    preview.src = link.href;
+    preview.alt = capture.alt;
+    preview.src = capture.href;
     if (preview.complete && preview.naturalWidth) {
       preview.hidden = false;
       zoom.disabled = false;
@@ -80,9 +118,9 @@ if (viewer?.showModal) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || viewer.open) return;
       event.preventDefault();
       opener = link;
-      const group = link.closest(gallerySelector);
-      gallery = group ? links.filter(item => item.closest(gallerySelector) === group) : [link];
-      show(gallery.indexOf(link));
+      const selection = galleryFor(link);
+      gallery = selection.entries;
+      show(selection.index);
       viewer.showModal();
     });
   }
