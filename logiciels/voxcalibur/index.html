@@ -112,7 +112,7 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
-  <link rel="stylesheet" href="../../documentation.css?v=4">
+  <link rel="stylesheet" href="../../documentation.css?v=5">
   <script src="../../documentation.js?v=3" defer></script>
 </head>
 <body data-film="voxcalibur" id="haut">
@@ -284,7 +284,7 @@
   <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
     <header class="doc-banner">
       <img class="doc-software-icon" src="../../assets/icones-dorees/voxcalibur.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
-      <div><p>Documentation</p><h2 id="boss-doc-title">Voxcalibur</h2></div>
+      <div><p>Documentation</p><h2 id="boss-doc-title">Voxcalibur</h2><p class="doc-updated">Mis à jour le <time datetime="2026-12-24">24 décembre 2026</time></p></div>
       <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="doc-layout">
@@ -292,7 +292,9 @@
       <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="guide" aria-controls="doc-guide"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#micro"></use></svg><span>Guide d’utilisation</span></button><button type="button" data-doc-chapter="pronote" aria-controls="doc-pronote"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span>PRONOTE · Saisir les appréciations</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Notes de version</span></button><button type="button" data-doc-chapter="fichiers" aria-controls="doc-fichiers"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#local"></use></svg><span>Fichiers et empreintes SHA-256</span></button><button type="button" data-doc-chapter="source" aria-controls="doc-source"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#processeur"></use></svg><span>Dépôt Voxcalibur</span></button></nav>
       <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-guide" class="doc-article" >
         <h2 tabindex="-1">Guide d’utilisation</h2><p class="doc-intro">Première dictée, préférences et dictionnaire</p>
-        <p class="doc-lead">Parlez, puis retrouvez votre texte dans le logiciel de votre choix.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Préférences</h3><p>Choisissez la langue de l’interface dans les préférences et enregistrez. La langue de dictée se règle séparément. Redimensionnez la fenêtre par un coin pour garder ses proportions.</p><h3>Votre première dictée</h3>
+        <p class="doc-lead">Parlez, puis retrouvez votre texte dans le logiciel de votre choix.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Préférences</h3><p>Choisissez la langue de l’interface dans les préférences et enregistrez. La langue de dictée se règle séparément. Redimensionnez la fenêtre par un coin pour garder ses proportions.</p>
+<figure class="doc-illustration"><img src="../../assets/voxcalibur-interface-seule.png" alt="Interface principale de Voxcalibur et état Prêt" loading="lazy" decoding="async"><figcaption>Sur l’écran principal, vérifiez l’état de préparation et retrouvez les préférences.</figcaption></figure>
+<h3>Votre première dictée</h3>
 <ol>
 <li>Autorisez votre microphone dans les paramètres Windows et vérifiez le microphone par défaut.</li>
 <li>Ouvrez Voxcalibur et attendez l’état <strong>Prêt</strong>.</li>
@@ -301,6 +303,8 @@
 <li>Appuyez puis relâchez à nouveau <strong>Maj gauche</strong> pour terminer.</li>
 </ol>
 <p>Le texte complet est copié et collé dans la fenêtre active au moment où il est prêt. Il reste dans le presse-papiers. Vous pouvez changer de fenêtre pendant la dictée ; le collage suit le focus courant de Windows.</p>
+
+<figure class="doc-illustration"><img src="https://raw.githubusercontent.com/jossmair/Voxcalibur/a47a0d96d0d8a5f0522c803f2cdda441d8a657d9/docs/media/voxcalibur-1.4.0-ecoute.webp" alt="État d’écoute de Voxcalibur" loading="lazy" decoding="async"><figcaption>Pendant une dictée, l’état « Écoute… » confirme que le microphone est actif.</figcaption></figure>
 <h3>Les réglages</h3>
 <div class="doc-table"><table><thead><tr><th scope="col">Réglage</th><th scope="col">Ce qu’il change</th></tr></thead><tbody>
 <tr><td><strong>Touche de déclenchement</strong></td><td>Maj gauche/droite, Ctrl gauche/droite ou une touche de F1 à F12. Appuyez sur la touche seule pour déclencher.</td></tr>

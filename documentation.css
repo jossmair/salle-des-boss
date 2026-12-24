@@ -89,3 +89,15 @@ html.boss-doc-active { overflow:hidden; }
   .doc-table :is(th,td):first-child { width:35%; overflow-wrap:break-word; }
   .doc-table :is(th,td) { padding:.55rem .45rem; line-height:1.45; }
 }
+
+/* Date éditoriale et illustrations insérées dans les guides. */
+.doc-banner .doc-updated { margin:.3rem 0 0; color:#c7d7e5; font-size:.75rem; font-weight:500; line-height:1.35; letter-spacing:0; text-transform:none; }
+.doc-article .doc-illustration { margin:1.05rem 0 1.4rem; border:1px solid color-mix(in srgb,var(--doc-accent) 24%,#263849); border-radius:.65rem; overflow:hidden; background:#0b1726; }
+.doc-article .doc-illustration img { display:block; max-width:100%; width:auto; height:auto; max-height:23rem; margin-inline:auto; object-fit:contain; }
+.doc-article .doc-illustration figcaption { margin:0; padding:.7rem .85rem; color:#c7d7e5; font-size:.89rem; line-height:1.45; background:color-mix(in srgb,var(--doc-accent) 6%,#142639); }
+@media(max-width:640px) {
+  .doc-banner .doc-updated { font-size:.7rem; }
+  .doc-article .doc-illustration { margin:.85rem 0 1.15rem; }
+  .doc-article .doc-illustration img { max-height:none; }
+  .doc-article .doc-illustration figcaption { padding:.55rem .65rem; font-size:.82rem; }
+}

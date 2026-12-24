@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
-  <link rel="stylesheet" href="../../documentation.css?v=4">
+  <link rel="stylesheet" href="../../documentation.css?v=5">
   <script src="../../documentation.js?v=3" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="keygolas" id="haut">
@@ -239,7 +239,7 @@
   <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
     <header class="doc-banner">
       <img class="doc-software-icon" src="../../assets/icones-dorees/keygolas.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
-      <div><p>Documentation</p><h2 id="boss-doc-title">KeyGolas</h2></div>
+      <div><p>Documentation</p><h2 id="boss-doc-title">KeyGolas</h2><p class="doc-updated">Mis à jour le <time datetime="2026-12-24">24 décembre 2026</time></p></div>
       <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="doc-layout">
@@ -248,6 +248,8 @@
       <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-guide" class="doc-article" >
         <h2 tabindex="-1">Guide d’utilisation</h2><p class="doc-intro">Remapper clavier et souris, clavier virtuel</p>
         <p class="doc-lead">Adaptez les gestes au clavier et à la souris selon vos besoins.</p><p>Les adaptations sont actives à chaque lancement. Les touches, actions et options enregistrées sont conservées. L’interrupteur <strong>Actif</strong>, en haut, permet de mettre les adaptations en pause sans les effacer.</p>
+
+<figure class="doc-illustration"><img src="../../assets/keygolas-1.3.11-interface.webp" alt="Liste des raccourcis et actions de souris de KeyGolas" loading="lazy" decoding="async"><figcaption>Les touches et actions configurées apparaissent dans la fenêtre principale.</figcaption></figure>
 <ul>
 <li><strong>Ajouter une touche</strong> : choisir une touche, puis son action. Par exemple : clic gauche maintenu, double-clic, Ctrl + C ou un texte.</li>
 <li><strong>Ctrl + V</strong> : le collage reste prioritaire lorsque Ctrl gauche ou droit sert au clic souris. Le clic est relâché et Ctrl agit comme modificateur jusqu’à son relâchement ; les adaptations du clavier sont conservées.</li>
@@ -258,7 +260,9 @@
 <li><strong>Suite de touches</strong> : enchaîner plusieurs touches ou raccourcis avec un seul appui. Ajouter les étapes dans l’ordre, puis enregistrer. Par exemple : Ctrl + A → Tabulation → Entrée. F12 interrompt la suite.</li>
 <li><strong>Inverser chiffres et caractères</strong> : taper directement les chiffres de la rangée supérieure. Utiliser Maj pour les symboles AZERTY.</li>
 <li><strong>Flèches de défilement</strong> : cliquer dans la zone à faire défiler, puis rester sur l’une des flèches en croissant autour de l’orbe. Leur zone de survol mesure 54 × 28 pixels logiques pour faciliter le maintien du pointeur. Le défilement suit la dernière zone cliquée ; survoler une autre zone ne change pas la cible. Quitter la flèche arrête le défilement. Décocher l’option sur l’accueil pour masquer les flèches ; ce choix est mémorisé. La pause arrête aussi le défilement.</li>
-<li><strong>Clavier virtuel</strong> : afficher ou masquer l’orbe turquoise, au-dessus de celle de Transcrinator.</li>
+</ul>
+<figure class="doc-illustration"><img src="../../assets/keygolas-1.3.11-defiler-sans-molette.webp" alt="Exemple de configuration du défilement dans KeyGolas" loading="lazy" decoding="async"><figcaption>Exemple : attribuer à F10 le défilement vers le bas.</figcaption></figure>
+<ul><li><strong>Clavier virtuel</strong> : afficher ou masquer l’orbe turquoise, au-dessus de celle de Transcrinator.</li>
 <li><strong>Options → Au démarrage → Démarrer avec Windows</strong> : lancer KeyGolas à l’ouverture de la session.</li>
 <li><strong>Actif / En pause</strong> : désactiver l’interrupteur pour retrouver le clavier d’origine ; le réactiver pour reprendre les adaptations.</li>
 <li><strong>Tout réinitialiser</strong> : retrouver tous les réglages d’origine, après confirmation.</li>
@@ -277,6 +281,8 @@
 <li>Préparer le texte avec les touches, les accents, les signes ou les emojis.</li>
 <li>Cliquer <strong>Insérer</strong> : le texte est collé dans le dernier champ sélectionné.</li>
 </ol>
+
+<figure class="doc-illustration"><img src="../../assets/keygolas-1.3.11-accents-et-symboles.webp" alt="Clavier à l’écran avec accents et symboles" loading="lazy" decoding="async"><figcaption>Clavier virtuel : préparez le texte et utilisez Insérer dans le champ choisi.</figcaption></figure>
 <p>Le clavier et l’orbe ne prennent pas le focus du document. Vous pouvez sélectionner un autre champ ou une autre application après l’ouverture du clavier, même avec un texte déjà préparé : <strong>Insérer</strong> suit ce nouveau choix, sans rouvrir le clavier. Le texte remplace la sélection du champ choisi. Le presse-papiers est restauré après le collage ; une nouvelle copie effectuée entre-temps est conservée. Si la cible est fermée ou si Windows refuse l’insertion, le brouillon reste dans le clavier.</p>
 <ul>
 <li><strong>Clavier</strong> : lettres AZERTY, chiffres directs, Maj, Verr. Maj et AltGr. Entrée et Tab ajoutent un saut de ligne ou une tabulation au texte préparé.</li>

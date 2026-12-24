@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
-  <link rel="stylesheet" href="../../documentation.css?v=4">
+  <link rel="stylesheet" href="../../documentation.css?v=5">
   <script src="../../documentation.js?v=3" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="mandalens" id="haut">
@@ -222,7 +222,7 @@
   <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
     <header class="doc-banner">
       <img class="doc-software-icon" src="../../assets/icones-dorees/mandalens.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
-      <div><p>Documentation</p><h2 id="boss-doc-title">MandaLens</h2></div>
+      <div><p>Documentation</p><h2 id="boss-doc-title">MandaLens</h2><p class="doc-updated">Mis à jour le <time datetime="2026-12-24">24 décembre 2026</time></p></div>
       <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="doc-layout">
@@ -235,8 +235,12 @@
 <p>Les panneaux se replient via leur icône, la croix ou <strong>Échap</strong>. L’aperçu occupe alors l’espace disponible et garde les proportions de l’image.</p>
 <h3>Améliorer les écritures</h3>
 <p>Cliquez sur l’icône <strong>Réglages d’image</strong> dans la barre du haut, puis sur <strong>Profils</strong>. Trois profils sont visibles à l’ouverture. Les autres profils sont accessibles dans les rubriques repliables. Les réglages changent sur l’image affichée au fil du flux. <strong>Crayon à papier</strong> combine correction du fond, filtre bilatéral, CLAHE et accentuation. <strong>Noir et blanc</strong> applique le seuil de Sauvola. Pour contrôler les petites écritures, comparez avec le profil <strong>Original</strong> ou ouvrez un mode de comparaison. La correction logicielle ne peut récupérer un texte masqué ou saturé.</p>
+
+<figure class="doc-illustration"><img src="../../assets/mandalens/profil-cahier-hd.jpg" alt="Panneau d’amélioration avec profil Cahier HD sélectionné" loading="lazy" decoding="async"><figcaption>Réglages d’image : choisissez un profil et adaptez son intensité.</figcaption></figure>
 <p>L’onglet <strong>Image</strong> du panneau <strong>Réglages</strong> contient les curseurs et les réglages experts. Le CLAHE agit localement sur la luminance. Réduisez son intensité s’il amplifie le grain du papier. Les réglages experts donnent accès au seuil et au rayon de l’accentuation, aux méthodes de seuillage, aux contrôles des couleurs et aux interpolations bicubique ou Lanczos. Un agrandissement interpole les pixels existants. Le programme limite la taille des images agrandies à environ 32 mégapixels.</p>
 <p>Les corrections automatiques utilisent l’histogramme et les pixels clairs proches du gris. Le verrouillage conserve les paramètres estimés pour cette source. Dans <strong>Perspective</strong>, vous pouvez tenter une détection d’une feuille claire sur un fond sombre. Après la détection, les coins restent fixes. Vous pouvez saisir leurs coordonnées normalisées ou rétablir la géométrie d’origine.</p>
+
+<figure class="doc-illustration"><img src="../../assets/mandalens/coins-feuille.jpg" alt="Quatre poignées de redressement placées sur une feuille" loading="lazy" decoding="async"><figcaption>Perspective : déplacez les poignées sur les quatre coins de la feuille.</figcaption></figure>
 <h3>Afficher et projeter</h3>
 <p>Dans <strong>Paramètres → Projection</strong>, choisissez l’écran avant d’activer <strong>Projection</strong>. En classe, utilisez le mode <strong>Étendre</strong> de Windows. La fenêtre de projection affiche l’image sans commandes. Le gel et le zoom de projection sont indépendants de ceux de la fenêtre principale. Les rideaux noir et blanc masquent momentanément l’image. La commande <strong>Actualiser les écrans</strong> permet de relancer l’inventaire.</p>
 <h3>Annoter et capturer</h3>
@@ -266,6 +270,8 @@
 <article id="doc-ocr" class="doc-article" hidden>
         <h2 tabindex="-1">Téléphone Android et OCR</h2><p class="doc-intro">Lecture de texte, formules et photo HD</p>
         <p class="doc-lead">Figez l’image pour l’examiner, reconnaître le texte ou agrandir un détail.</p><p>Fige l’image avec <strong>Espace</strong> ou <strong>Pause</strong>, puis utilise la palette à droite de l’icône Pause. Le chevron sous cette icône replie ou déplie la palette sans relancer le direct. Survole une icône grisée pour savoir quel composant manque. Les dossiers <code>ocr</code> et <code>neural</code> doivent se trouver à côté de <code>MandaLens.exe</code>.</p>
+
+<figure class="doc-illustration"><img src="../../assets/mandalens/fiche-figee.jpg" alt="Fiche de révision figée avec palette d’outils ouverte" loading="lazy" decoding="async"><figcaption>Après avoir figé l’image, la palette d’outils devient disponible.</figcaption></figure>
 <div class="doc-table"><table><thead><tr><th scope="col">Outil</th><th scope="col">Résultat</th></tr></thead><tbody>
 <tr><td><strong>Lire et copier</strong></td><td>Reconnaît la page ou un rectangle de texte. Tu peux corriger le résultat et le copier.</td></tr>
 <tr><td><strong>Lire une formule</strong></td><td>Sélectionne une seule expression avec ses exposants et ses dénominateurs. La transcription en LaTeX conserve la structure des fractions et des racines. Relis les nombres et les symboles avant de l’utiliser.</td></tr>

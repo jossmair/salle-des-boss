@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
-  <link rel="stylesheet" href="../../documentation.css?v=4">
+  <link rel="stylesheet" href="../../documentation.css?v=5">
   <script src="../../documentation.js?v=3" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="pdfnorris" id="haut">
@@ -203,7 +203,7 @@
   <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
     <header class="doc-banner">
       <img class="doc-software-icon" src="../../assets/icones-dorees/pdfnorris.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
-      <div><p>Documentation</p><h2 id="boss-doc-title">PDFnorris</h2></div>
+      <div><p>Documentation</p><h2 id="boss-doc-title">PDFnorris</h2><p class="doc-updated">Mis à jour le <time datetime="2026-12-24">24 décembre 2026</time></p></div>
       <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="doc-layout">
@@ -211,7 +211,9 @@
       <nav class="doc-nav" aria-label="Chapitres de la documentation"><button type="button" data-doc-chapter="demarrer" aria-controls="doc-demarrer"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#edition"></use></svg><span>Guide de démarrage</span></button><button type="button" data-doc-chapter="pages" aria-controls="doc-pages"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#pages"></use></svg><span>Gestion des pages</span></button><button type="button" data-doc-chapter="limites" aria-controls="doc-limites"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#ocr"></use></svg><span>Validation et limites</span></button><button type="button" data-doc-chapter="versions" aria-controls="doc-versions"><svg class="doc-picto" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../../assets/pictogrammes-fonctions.svg?v=usages-et-telechargements#export"></use></svg><span>Versions et fichiers</span></button></nav>
       <div class="doc-reader" tabindex="0" aria-label="Contenu du guide"><article id="doc-demarrer" class="doc-article" >
         <h2 tabindex="-1">Guide de démarrage</h2><p class="doc-intro">Ouvrir, modifier et enregistrer un PDF</p>
-        <p class="doc-lead">Corrigez et annotez vos PDF directement sur votre PC.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Votre premier PDF</h3><ol><li>Depuis l’accueil, ouvrez un document ou glissez-le dans la fenêtre.</li><li>En mode <strong>Lecture</strong>, recherchez un passage ou annotez le cours.</li><li>Passez en <strong>Modifier</strong>, sélectionnez un bloc et utilisez le panneau de droite pour retoucher son contenu ou sa mise en forme.</li><li>Enregistrez une copie et vérifiez le résultat avant de diffuser le document.</li></ol><h3>OCR et export</h3><p>Pour un scan, l’OCR utilise les langues disponibles dans Windows. Relisez le texte reconnu et vérifiez les formules et tableaux dans l’export DOCX ou ODT.</p><h3>Adapter l’affichage</h3><p>Le globe permet de choisir la langue. <kbd>F1</kbd> ouvre l’aide, les réglages de taille d’interface et la récupération des brouillons ; <kbd>F11</kbd> active le plein écran.</p>
+        <p class="doc-lead">Corrigez et annotez vos PDF directement sur votre PC.</p><p>Retrouvez les éditions disponibles dans la <a href="#telechargements" data-doc-jump>section Téléchargements</a> de cette fiche. Extrayez entièrement les archives portables avant de lancer le logiciel.</p><h3>Votre premier PDF</h3><ol><li>Depuis l’accueil, ouvrez un document ou glissez-le dans la fenêtre.</li><li>En mode <strong>Lecture</strong>, recherchez un passage ou annotez le cours.</li><li>Passez en <strong>Modifier</strong>, sélectionnez un bloc et utilisez le panneau de droite pour retoucher son contenu ou sa mise en forme.</li><li>Enregistrez une copie et vérifiez le résultat avant de diffuser le document.</li></ol>
+<figure class="doc-illustration"><img src="../../assets/pdfnorris-v127-modifier.webp" alt="Bloc de texte sélectionné et propriétés d’édition dans PDFnorris" loading="lazy" decoding="async"><figcaption>Mode Modifier : sélectionnez le bloc de texte, puis ajustez ses propriétés dans le panneau latéral.</figcaption></figure>
+<h3>OCR et export</h3><p>Pour un scan, l’OCR utilise les langues disponibles dans Windows. Relisez le texte reconnu et vérifiez les formules et tableaux dans l’export DOCX ou ODT.</p><h3>Adapter l’affichage</h3><p>Le globe permet de choisir la langue. <kbd>F1</kbd> ouvre l’aide, les réglages de taille d’interface et la récupération des brouillons ; <kbd>F11</kbd> active le plein écran.</p>
       </article>
 <article id="doc-pages" class="doc-article" hidden>
         <h2 tabindex="-1">Gestion des pages</h2><p class="doc-intro">Sélection, déplacement et extraction de pages</p>
@@ -224,6 +226,8 @@
 <li>Les cadres bleus indiquent les pages sélectionnées.</li>
 </ul>
 <p>Glissez une miniature sélectionnée : les pages sélectionnées se déplacent ensemble, dans leur ordre d'origine. Le repère d'insertion indique leur place ; l'aperçu indique leur nombre. Glisser une page extérieure à la sélection repart de cette page seule. Échap annule un glissement.</p>
+
+<figure class="doc-illustration"><img src="../../assets/pdfnorris-v127-pages.webp" alt="Miniatures de pages dans le mode Pages de PDFnorris" loading="lazy" decoding="async"><figcaption>Mode Pages : les miniatures permettent de sélectionner les pages et de les réorganiser.</figcaption></figure>
 <p>Le clic droit conserve le groupe si la page en fait partie, sinon il sélectionne uniquement la page visée. Le menu propose duplication, suppression, rotation, déplacement et <strong>Extraire vers un nouveau PDF</strong>. Une page blanche s'insère après la page visée, même quand plusieurs pages sont sélectionnées.</p>
 <p>Les copies sont insérées ensemble après la dernière page sélectionnée. Les déplacements numériques désignent la position de la première page du groupe dans le document obtenu. Chaque opération groupée s'annule en une seule fois. Après annulation ou rétablissement, la sélection revient à la page active pour éviter de réutiliser des indices qui désigneraient d'autres pages.</p>
 <p>En mode Pages, <strong>Ctrl+A</strong> sélectionne toutes les pages, <strong>Maj+flèche gauche/droite</strong> étend une plage, <strong>Échap</strong> revient à la page active et <strong>Suppr</strong> supprime la sélection. Le document conserve toujours au moins une page. Les raccourcis ne suppriment pas de pages pendant la saisie dans un champ de texte.</p>

@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../../assets/statistiques.css?v=1">
   <script src="../../assets/statistiques.js?v=1" defer></script>
   <link rel="stylesheet" href="../../statuts-logiciels.css?v=1">
-  <link rel="stylesheet" href="../../documentation.css?v=4">
+  <link rel="stylesheet" href="../../documentation.css?v=5">
   <script src="../../documentation.js?v=3" defer></script>
 </head>
 <body class="fiche-harmonisee" data-film="tbi-wan" id="haut">
@@ -219,7 +219,7 @@
   <dialog class="boss-doc-dialog" id="boss-documentation" aria-labelledby="boss-doc-title">
     <header class="doc-banner">
       <img class="doc-software-icon" src="../../assets/icones-dorees/tbi-wan.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
-      <div><p>Documentation</p><h2 id="boss-doc-title">TBI-Wan</h2></div>
+      <div><p>Documentation</p><h2 id="boss-doc-title">TBI-Wan</h2><p class="doc-updated">Mis à jour le <time datetime="2026-12-24">24 décembre 2026</time></p></div>
       <button class="doc-close" type="button" aria-label="Fermer la documentation" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <div class="doc-layout">
@@ -233,9 +233,15 @@
 <li>En mode Sélection, faire glisser l’objet pour le déplacer et la poignée <strong>↻</strong> pour le faire pivoter autour de son coin supérieur gauche. Le cadre et ses poignées suivent l’objet pendant la rotation, y compris pour plusieurs objets sélectionnés. Glisser sur une zone vide permet de sélectionner plusieurs objets, puis de les grouper ou de les verrouiller. Maintenir <strong>Maj</strong> permet de tracer cette sélection au-dessus d’un objet. Les poignées d’angle redimensionnent l’objet en conservant ses proportions. La petite palette permet de copier, dupliquer, mettre au premier plan, mettre à l’arrière-plan, supprimer et éditer l’objet. <strong>Ctrl+C</strong> puis <strong>Ctrl+V</strong> permettent aussi de copier un objet entre pages ou onglets.</li>
 <li>Avec l’outil Texte, cliquer pour écrire directement ou tracer un rectangle à la souris pour fixer la largeur et la hauteur initiales. Un cadre léger repère la zone de saisie. <strong>Entrée</strong> ou un clic à côté valide la création. En mode Sélection, un double-clic ou <strong>F2</strong> modifie le texte sur place, avec <strong>Ctrl+Entrée</strong> ou un clic à côté pour valider. <strong>Échap</strong> annule.</li>
 <li>Le bouton <strong>Formes</strong> donne accès aux segments, aux flèches en pointillé et à l’insertion de tableaux. Choisir le nombre de lignes et de colonnes, puis tracer le tableau. Choisir la couleur et le motif de remplissage dans le volet, ou sélectionner la dernière pastille pour laisser l’intérieur transparent. Les couleurs et l’épaisseur de tracé se règlent entre les boutons d’annulation et les outils de dessin.</li>
-<li>Dans la palette, le bouton <strong>Miniatures des pages</strong> déplie et replie le volet. Faire glisser une miniature change l’ordre des pages. Deux boutons insèrent une page blanche avant ou après la page active. <strong>Suivant</strong> crée une page blanche quand le tableau est sur sa dernière page.</li>
-<li>Les poignées de la règle, de l’équerre, du rapporteur et du compas servent à déplacer, pivoter et redimensionner les instruments. En mode Sélection, saisir le corps de l’instrument le déplace aussi. Le stylo peut suivre un bord gradué. Sur le compas, la poignée <strong>↔</strong> règle l’ouverture, la mine trace un arc en la faisant glisser et le bouton <strong>○</strong> trace le cercle entier.</li>
-<li>L’icône <strong>Minuteur</strong> de la palette ouvre le compte à rebours. Dans les réglages, faire glisser une icône de la liste pour changer sa position. La roue dentée donne aussi accès à la visibilité des icônes, au côté de la palette, au lissage du stylo et à l’affichage initial des miniatures. La version portable conserve ses réglages dans TBI-Wan.conf. L’édition Store utilise un dossier utilisateur accessible en écriture.</li>
+</ul>
+<figure class="doc-illustration"><img src="../../assets/tbi-wan-formes.webp" alt="Palette des formes et réglages dans TBI-Wan" loading="lazy" decoding="async"><figcaption>Formes : sélectionnez les figures et ajustez leur contour ou leur remplissage.</figcaption></figure>
+<ul><li>Dans la palette, le bouton <strong>Miniatures des pages</strong> déplie et replie le volet. Faire glisser une miniature change l’ordre des pages. Deux boutons insèrent une page blanche avant ou après la page active. <strong>Suivant</strong> crée une page blanche quand le tableau est sur sa dernière page.</li>
+</ul>
+<figure class="doc-illustration"><img src="../../assets/tbi-wan-pages.webp" alt="Volet de miniatures de pages dans TBI-Wan" loading="lazy" decoding="async"><figcaption>Pages : déplacez les miniatures pour réorganiser la séance.</figcaption></figure>
+<ul><li>Les poignées de la règle, de l’équerre, du rapporteur et du compas servent à déplacer, pivoter et redimensionner les instruments. En mode Sélection, saisir le corps de l’instrument le déplace aussi. Le stylo peut suivre un bord gradué. Sur le compas, la poignée <strong>↔</strong> règle l’ouverture, la mine trace un arc en la faisant glisser et le bouton <strong>○</strong> trace le cercle entier.</li>
+</ul>
+<figure class="doc-illustration"><img src="../../assets/tbi-wan-compas.webp" alt="Compas sur le tableau de TBI-Wan" loading="lazy" decoding="async"><figcaption>Géométrie : réglez l’écartement du compas et tracez l’arc.</figcaption></figure>
+<ul><li>L’icône <strong>Minuteur</strong> de la palette ouvre le compte à rebours. Dans les réglages, faire glisser une icône de la liste pour changer sa position. La roue dentée donne aussi accès à la visibilité des icônes, au côté de la palette, au lissage du stylo et à l’affichage initial des miniatures. La version portable conserve ses réglages dans TBI-Wan.conf. L’édition Store utilise un dossier utilisateur accessible en écriture.</li>
 <li>Dans <strong>Réglages → Couleurs</strong>, choisir une pastille à modifier ou ajouter une couleur par son code hexadécimal. Sous Windows, <strong>Choisir…</strong> ouvre aussi un sélecteur visuel. La palette peut contenir jusqu’à 16 couleurs, également proposées pour le remplissage des formes.</li>
 <li>Les onglets en haut de la fenêtre permettent de passer d’un cours à l’autre et <strong>+</strong> crée un tableau. Chaque tableau conserve ses pages et son historique. Le menu de la palette donne accès aux pages, aux fonds pédagogiques, à l’export et au rapport d’ouverture.</li>
 <li><strong>Ouvrir</strong> accepte les fichiers <code>.flipchart</code> d’ActivInspire. On peut aussi déposer un fichier sur la fenêtre. Le rapport d’ouverture indique les pages reconstruites, les pages en aperçu et les objets non reconnus. Le menu de la palette propose <strong>Enregistrer en Flipchart…</strong> avec le raccourci <strong>Ctrl+Maj+S</strong>.</li>
