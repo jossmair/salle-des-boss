@@ -85,11 +85,6 @@
     @media (hover: hover) { .app-sommaire a:hover span { display: block; } }
     #logiciels .card[id] { scroll-margin-top: 4.65rem; }
     #logiciels .card[id]:target { outline: 1px solid #ffc872; outline-offset: 3px; }
-    /* Une seule rangée centrée sur ordinateur ; repli naturel sur mobile. */
-    @media (min-width: 760px) {
-      #logiciels .section-head { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
-      #logiciels .app-sommaire { flex-wrap: nowrap; width: max-content; max-width: 100%; gap: clamp(.65rem, 1.8vw, 1.7rem); }
-    }
     @media (max-width: 380px) {
       body #logiciels.programs { width: min(100% - 1.25rem, 79rem); }
     }
