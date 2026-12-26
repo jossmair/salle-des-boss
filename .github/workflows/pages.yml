@@ -18,8 +18,9 @@ jobs:
       - name: Préparer uniquement les fichiers publics
         run: |
           mkdir public
-          cp -r assets logiciels a-propos index.html *.css site.js documentation.js public/
+          cp -r assets logiciels a-propos index.html sitemap.xml *.css site.js documentation.js public/
           python3 scripts/sync-home-galleries.py public
+          python3 scripts/check-seo.py public
           test -s public/documentation.js
           test -s public/logiciels/pdfnorris/index.html
           test -s public/a-propos/index.html

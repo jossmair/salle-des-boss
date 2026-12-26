@@ -1,11 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jossmair.github.io/salle-des-boss/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/logiciels/pdfnorris/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/logiciels/voxcalibur/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/logiciels/keygolas/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/logiciels/mandalens/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/logiciels/tbi-wan/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/logiciels/gandalfabet/</loc></url>
-  <url><loc>https://jossmair.github.io/salle-des-boss/a-propos/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/sagas.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/logiciels/pdfnorris/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/pdfnorris-v127-modifier.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/logiciels/voxcalibur/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/voxcalibur-1.4.0-pret.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/logiciels/mandalens/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/mandalens/comparaison.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/logiciels/gandalfabet/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/gandalfabet-capture.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/logiciels/tbi-wan/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/tbi-wan-capture.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/logiciels/keygolas/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/keygolas-1.3.11-interface.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://jossmair.github.io/salle-des-boss/a-propos/</loc>
+    <image:image><image:loc>https://jossmair.github.io/salle-des-boss/assets/a-propos-atelier.png</image:loc></image:image>
+  </url>
 </urlset>
